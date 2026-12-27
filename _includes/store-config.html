@@ -11,13 +11,19 @@ var FIXNOW_OS = (function (ua) {
   return "other";
 })(navigator.userAgent || "");
 
-// Transmet les paramètres UTM des pubs Meta/TikTok à Google Play (attribution des installations)
-function fixnowPlayUrl() {
+// Étiquette les liens vers Google Play, sans cookie : les paramètres UTM des pubs Meta/TikTok s'ils existent,
+// sinon le nom de la page du site. utm_… dans le lien : rapports de la Play Console. referrer : attribution des installations.
+function fixnowPlayUrl(page) {
   var p = new URLSearchParams(location.search), ref = [];
   ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"].forEach(function (k) {
     if (p.get(k)) ref.push(k + "=" + p.get(k));
   });
-  return ref.length ? PLAY_STORE_URL + "&referrer=" + encodeURIComponent(ref.join("&")) : PLAY_STORE_URL;
+  if (!ref.length) {
+    page = page || location.pathname.replace(/index\.html$/, "").replace(/^\/+|\/+$/g, "").replace(/\//g, "-") || "accueil";
+    ref = ["utm_source=fixnowapp.com", "utm_medium=site", "utm_campaign=" + page];
+  }
+  var direct = ref.map(function (r) { var i = r.indexOf("="); return r.slice(0, i + 1) + encodeURIComponent(r.slice(i + 1)); });
+  return PLAY_STORE_URL + "&" + direct.join("&") + "&referrer=" + encodeURIComponent(ref.join("&"));
 }
 
 // Arrivée depuis fixnowapp.com/download (?store=1) sur téléphone : le store s'ouvre tout de suite, avant même
@@ -30,6 +36,6 @@ function fixnowPlayUrl() {
   var rest = q.toString();
   history.replaceState(null, "", location.pathname + (rest ? "?" + rest : "") + location.hash);
   if (FIXNOW_OS === "ios") location.href = APP_STORE_URL;
-  else if (FIXNOW_OS === "android") location.href = fixnowPlayUrl();
+  else if (FIXNOW_OS === "android") location.href = fixnowPlayUrl("download");
 })();
 </script>

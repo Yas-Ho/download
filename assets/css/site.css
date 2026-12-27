@@ -486,6 +486,7 @@ video.screen-map { height: 63%; object-fit: cover; object-position: center top; 
 .prose li::marker { color: var(--ink); }
 .prose a { color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .prose strong { color: var(--ink); }
+.prose a { overflow-wrap: anywhere; } /* les adresses longues ne font plus défiler la page */
 
 /* Lien vers /prestataires/ en bas des pages de services */
 .cta-band .cta-pro { margin-top: 26px; padding-top: 18px; border-top: 1px solid rgba(10,10,10,.15); font-size: .9375rem; font-weight: 600; }
@@ -540,6 +541,13 @@ video.screen-map { height: 63%; object-fit: cover; object-position: center top; 
   .steps-4 { grid-template-columns: repeat(4, 1fr); gap: 32px; }
   .hero-text .hero-inner { padding-bottom: 72px; }
 }
+/* Tuiles des services : « Électroménager » et « Déménagement » tiennent dans leur case */
+@media (max-width: 430px) { .tile { gap: 8px; padding: 12px 10px; font-size: .875rem; } }
+@media (min-width: 600px) and (max-width: 767px) {
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .footer-cols { gap: 20px; } /* téléphone tourné : le pied de page ne fait plus défiler la page */
+}
+@media (max-width: 389px) { .tile { flex-direction: column; align-items: flex-start; justify-content: center; } }
 @media (max-width: 340px) {
   .nav .brand { gap: 6px; font-size: 1.125rem; }
   .nav .btn { padding: 0 9px; font-size: .8125rem; }

@@ -14,7 +14,7 @@ FixNow (site officiel : https://fixnowapp.com) n'a aucun lien avec d'autres entr
 - Vérification des prestataires : chaque prestataire envoie sa pièce d'identité, contrôlée par l'équipe FixNow avant l'activation de son profil. Les notes des clients sont visibles sur son profil.
 - Paiement : au prix de l'offre acceptée dans l'app, en espèces, directement au prestataire, une fois le travail terminé
 - Gratuité : FixNow est gratuite pour les clients, qui ne paient que le prix convenu avec le prestataire. L'inscription est aussi gratuite pour les prestataires, et les nouveaux inscrits reçoivent 1 000 DH de crédit sur leur solde FixNow, utilisable dans l'application.
-- Annulation : gratuite à tout moment, FixNow ne facture aucun frais. En cas d'empêchement, le client prévient son prestataire au plus tôt par le chat.
+- Annulation : gratuite à tout moment, FixNow ne facture aucun frais. En cas d'empêchement, le client prévient son prestataire au plus tôt par le chat. Si le travail a déjà commencé, l'article 9 des CGU s'applique.
 - Support : equipe.fixnow@gmail.com, réponse en général en moins de 30 minutes
 - Prestataires : artisans indépendants et agences de services (compte agence pour répartir les demandes entre techniciens). Même application, profil Prestataire ou Agence à l'inscription.
 
