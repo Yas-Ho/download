@@ -34,11 +34,16 @@ layout: null
     // Les paramètres UTM suivent : la vitrine les transmet à Google Play.
     // location.replace : le bouton « retour » ne ramène pas sur cette page vide.
     var p = new URLSearchParams(location.search);
+    // Page du site où l'on a cliqué : la vitrine la garde dans l'étiquette Google Play, à la place de « download ».
+    try {
+      var from = new URL(document.referrer);
+      if (from.origin === location.origin && !/^\/download\b/.test(from.pathname)) p.set("origine", from.pathname);
+    } catch (e) {} // arrivée directe : pas de page d'origine
     if (isAndroid || isIOS) {
       p.set("store", "1");
       location.replace("/?" + p.toString());
     } else {
-      location.replace("/" + location.search + "#telecharger"); // ordinateur : vitrine avec les deux stores
+      location.replace("/" + (p.toString() ? "?" + p.toString() : "") + "#telecharger"); // ordinateur : vitrine avec les deux stores
     }
   })();
 </script>

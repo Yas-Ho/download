@@ -1,0 +1,143 @@
+<!-- Menu des liens e-mail, sur ordinateur seulement. Téléphone, tablette ou sans JavaScript : le lien mailto direct. -->
+<style>
+  .mail-menu {
+    position: absolute; z-index: 90; width: 232px; padding: 6px; border: 1px solid #E2E2E2; border-radius: 14px;
+    background: #FFFFFF; color: #0A0A0A; box-shadow: 0 16px 32px -12px rgba(0,0,0,.45); text-align: left;
+  }
+  .mail-menu a, .mail-menu button {
+    display: flex; align-items: center; width: 100%; min-height: 44px; margin: 0; padding: 0 12px; border: 0; border-radius: 9px;
+    background: none; color: inherit; font: 700 .9375rem/1.2 "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    text-align: left; text-decoration: none; cursor: pointer;
+  }
+  .mail-menu a:hover, .mail-menu button:hover { background: #F2F2F2; }
+  .mail-menu a:focus-visible, .mail-menu button:focus-visible { outline: 3px solid #0A0A0A; outline-offset: -3px; border-radius: 9px; }
+  .mail-status { position: absolute; top: 0; left: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+<script>
+(function () {
+  var ua = navigator.userAgent || "";
+  var mobile = /android|iphone|ipad|ipod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  if (mobile || !window.matchMedia || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+
+  var links = document.querySelectorAll('a[href^="mailto:"]');
+  var box = null, opener = null, timer = null;
+
+  function close(giveFocus) {
+    if (!box) return;
+    clearTimeout(timer);
+    box.remove();
+    opener.setAttribute("aria-expanded", "false");
+    if (giveFocus) opener.focus();
+    box = opener = null;
+  }
+
+  function item(tag, text) {
+    var el = document.createElement(tag);
+    el.setAttribute("role", "menuitem");
+    el.tabIndex = -1;
+    el.textContent = text;
+    box.appendChild(el);
+    return el;
+  }
+
+  // Navigateurs qui refusent navigator.clipboard
+  function oldCopy(text) {
+    var field = document.createElement("textarea"), ok = false;
+    field.value = text;
+    field.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+    document.body.appendChild(field);
+    field.select();
+    try { ok = document.execCommand("copy"); } catch (e) {}
+    field.remove();
+    return ok;
+  }
+
+  function open(link) {
+    var address = link.getAttribute("href").slice(7).split("?")[0];
+    opener = link;
+    box = document.createElement("div");
+    box.className = "mail-menu";
+    box.setAttribute("role", "menu");
+    box.setAttribute("aria-label", "Écrire à " + address);
+
+    var gmail = item("a", "Ouvrir dans Gmail");
+    gmail.href = "https://mail.google.com/mail/?view=cm&fs=1&to=" + address;
+    gmail.target = "_blank";
+    gmail.rel = "noopener";
+    gmail.addEventListener("click", function () { close(true); });
+
+    var other = item("a", "Autre messagerie");
+    other.href = link.href;
+    other.addEventListener("click", function () { close(true); });
+
+    var copy = item("button", "Copier l'adresse");
+    copy.type = "button";
+    copy.addEventListener("click", function () {
+      var current = box;
+      var done = function (ok) {
+        if (box !== current) return; // menu fermé entre-temps
+        copy.textContent = status.textContent = ok ? "Adresse copiée" : "Copie impossible";
+        copy.focus();
+        clearTimeout(timer);
+        timer = setTimeout(function () { close(current.contains(document.activeElement)); }, 2000);
+      };
+      if (navigator.clipboard) navigator.clipboard.writeText(address).then(function () { done(true); }, function () { done(oldCopy(address)); });
+      else done(oldCopy(address));
+    });
+
+    document.body.appendChild(box);
+
+    // Sous le lien, ou au-dessus s'il n'y a pas la place ; jamais hors de l'écran
+    var r = link.getBoundingClientRect(), width = document.documentElement.clientWidth;
+    var below = r.bottom + 8 + box.offsetHeight <= innerHeight || r.top < box.offsetHeight + 8;
+    box.style.top = (below ? r.bottom + 8 : r.top - 8 - box.offsetHeight) + pageYOffset + "px";
+    box.style.left = Math.max(8, Math.min(r.left, width - box.offsetWidth - 8)) + pageXOffset + "px";
+
+    link.setAttribute("aria-expanded", "true");
+    gmail.focus({ preventScroll: true });
+  }
+
+  // Lu par les lecteurs d'écran quand l'adresse est copiée
+  var status = document.createElement("div");
+  status.className = "mail-status";
+  status.setAttribute("role", "status");
+  document.body.appendChild(status);
+
+  links.forEach(function (link) {
+    link.setAttribute("aria-haspopup", "menu");
+    link.setAttribute("aria-expanded", "false");
+    link.addEventListener("click", function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      var again = opener === link;
+      close();
+      status.textContent = "";
+      if (!again) open(link);
+    });
+  });
+
+  document.addEventListener("click", function (e) {
+    if (box && !box.contains(e.target) && !opener.contains(e.target)) close();
+  });
+  window.addEventListener("resize", function () { close(); });
+  document.addEventListener("keydown", function (e) {
+    if (!box) return;
+    if (e.key === "Escape") { close(true); return; }
+    if (e.key === "Tab") { close(true); return; } // la touche Tab repart ensuite du lien
+    if (e.key === "Enter" && e.repeat) { e.preventDefault(); return; } // touche restée enfoncée : ne choisit rien
+    if (e.key === " " && e.target.closest(".mail-menu a")) { // Espace choisit aussi, au lieu de faire défiler la page
+      e.preventDefault();
+      if (!e.repeat) e.target.click();
+      return;
+    }
+    var items = box.querySelectorAll('[role="menuitem"]'), i = Array.prototype.indexOf.call(items, document.activeElement), n = items.length;
+    if (e.key === "ArrowDown") i = (i + 1) % n;
+    else if (e.key === "ArrowUp") i = (i - 1 + n) % n;
+    else if (e.key === "Home") i = 0;
+    else if (e.key === "End") i = n - 1;
+    else return;
+    e.preventDefault();
+    items[i].focus();
+  });
+})();
+</script>
