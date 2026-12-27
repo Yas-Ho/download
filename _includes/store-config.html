@@ -11,6 +11,13 @@ var FIXNOW_OS = (function (ua) {
   return "other";
 })(navigator.userAgent || "");
 
+// Page d'origine d'un clic passé par /download/ (?origine=…). Vide sinon.
+var FIXNOW_ORIGINE = "";
+
+function fixnowPageName(path) {
+  return path.replace(/index\.html$/, "").replace(/^\/+|\/+$/g, "").replace(/\//g, "-") || "accueil";
+}
+
 // Étiquette les liens vers Google Play, sans cookie : les paramètres UTM des pubs Meta/TikTok s'ils existent,
 // sinon le nom de la page du site. utm_… dans le lien : rapports de la Play Console. referrer : attribution des installations.
 function fixnowPlayUrl(page) {
@@ -19,7 +26,7 @@ function fixnowPlayUrl(page) {
     if (p.get(k)) ref.push(k + "=" + p.get(k));
   });
   if (!ref.length) {
-    page = page || location.pathname.replace(/index\.html$/, "").replace(/^\/+|\/+$/g, "").replace(/\//g, "-") || "accueil";
+    page = page || FIXNOW_ORIGINE || fixnowPageName(location.pathname);
     ref = ["utm_source=fixnowapp.com", "utm_medium=site", "utm_campaign=" + page];
   }
   var direct = ref.map(function (r) { var i = r.indexOf("="); return r.slice(0, i + 1) + encodeURIComponent(r.slice(i + 1)); });
@@ -28,14 +35,17 @@ function fixnowPlayUrl(page) {
 
 // Arrivée depuis fixnowapp.com/download (?store=1) sur téléphone : le store s'ouvre tout de suite, avant même
 // le chargement des polices et du reste de la page, qui continue de se charger derrière lui.
-// Le paramètre est retiré de l'adresse pour qu'un retour ou un rechargement ne relance pas le store.
+// Les paramètres store et origine sont retirés de l'adresse pour qu'un retour ou un rechargement ne relance pas le store.
 (function () {
-  var q = new URLSearchParams(location.search);
-  if (!q.has("store")) return;
+  var q = new URLSearchParams(location.search), store = q.has("store"), origine = q.get("origine");
+  if (!store && origine === null) return;
+  if (/^\/[a-z0-9\/.-]*$/.test(origine || "")) FIXNOW_ORIGINE = fixnowPageName(origine);
   q.delete("store");
+  q.delete("origine");
   var rest = q.toString();
   history.replaceState(null, "", location.pathname + (rest ? "?" + rest : "") + location.hash);
+  if (!store) return;
   if (FIXNOW_OS === "ios") location.href = APP_STORE_URL;
-  else if (FIXNOW_OS === "android") location.href = fixnowPlayUrl("download");
+  else if (FIXNOW_OS === "android") location.href = fixnowPlayUrl(FIXNOW_ORIGINE || "download");
 })();
 </script>
