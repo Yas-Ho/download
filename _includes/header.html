@@ -10,6 +10,18 @@
       <a href="{{ home }}#comment-ca-marche">Comment ça marche</a>
       <a href="/prestataires/">Prestataires</a>
     </nav>
-    <a class="btn btn-ink" href="#telecharger" data-store="auto">Télécharger</a>
+    <div class="nav-actions">
+      <a class="btn btn-ink" href="#telecharger" data-store="auto">Télécharger</a>
+      <!-- Menu sous 960 px : <details> s'ouvre au doigt et au clavier, même sans JavaScript -->
+      <details class="menu" id="menu">
+        <summary><span class="menu-label">Menu</span><span class="menu-bars" aria-hidden="true"></span></summary>
+        <nav class="menu-panel" aria-label="Menu">
+          <a href="{{ home }}#services">Services</a>
+          <a href="{{ home }}#comment-ca-marche">Comment ça marche</a>
+          <a href="/prestataires/">Prestataires</a>
+          <a href="/guides/">Guides</a>
+        </nav>
+      </details>
+    </div>
   </div>
 </header>
