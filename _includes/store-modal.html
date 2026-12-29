@@ -1,0 +1,15 @@
+{%- comment -%}
+  Fenêtre « Télécharger » : QR code et deux stores. Ouverte par scripts.html sur ordinateur et sur appareil inconnu.
+  iPhone et Android vont droit au store. Sans JavaScript, les boutons mènent à /download/.
+{%- endcomment -%}
+<dialog class="modale" id="modale-telecharger" aria-labelledby="modale-titre">
+  <div class="modale-corps">
+    <form method="dialog"><button class="modale-fermer" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form>
+    <h2 id="modale-titre">Téléchargez FixNow</h2>
+    <div class="modale-qr">
+      <img src="/assets/img/qr-telecharger.svg" alt="QR code vers fixnowapp.com/download" width="190" height="190" loading="lazy">
+      <p>Scannez ce code avec l'appareil photo de votre téléphone : le bon store s'ouvre tout seul.</p>
+    </div>
+    {% include stores.html %}
+  </div>
+</dialog>

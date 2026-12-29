@@ -1,0 +1,20 @@
+      <img class="e-plan e-plan-fond" src="/assets/img/plan-telephone.svg" alt="" width="411" height="700">
+      <div class="e-feuille e-demande">
+        <span class="e-tuile"><svg><use href="#fx-mark"/></svg></span>
+        <p class="e-titre">Décrivez votre besoin</p>
+        <div class="e-saisie{% if include.medias %} e-saisie-medias{% endif %}">
+{%- if include.medias %}
+          <p class="e-texte">{{ site.data.chiffres.exemple.besoin }}</p>
+          <span class="e-media e-photo"><img src="/assets/img/fuite-lavabo.svg" alt="" width="160" height="160"></span>
+          <span class="e-media e-video"><img src="/assets/img/fuite-lavabo.svg" alt="" width="160" height="160"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13l10.5-6.5z"/></svg><b>0:06</b></span>
+          <span class="e-media e-vocal"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13l10.5-6.5z"/></svg><svg class="e-onde" viewBox="0 0 150 30" preserveAspectRatio="none"><path d="M3 12v6M9 8v14M15 11v8M21 4v22M27 9v12M33 2v26M39 7v16M45 12v6M51 6v18M57 3v24M63 10v10M69 5v20M75 12v6M81 8v14M87 2v26M93 7v16M99 11v8M105 5v20M111 9v12M117 12v6M123 7v16M129 10v10M135 4v22M141 11v8M147 13v4"/></svg><b>0:08</b></span>
+{%- else %}
+          <img src="/assets/img/fuite-lavabo.svg" alt="" width="160" height="160">
+          <p>{{ site.data.chiffres.exemple.besoin }}</p>
+{%- endif %}
+          <i class="e-rond e-cam"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M9 3 7.2 5H4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.2L15 3H9zm3 14a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg></i>
+          <i class="e-rond e-mic"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5.3-3a5.3 5.3 0 0 1-10.6 0H5a7 7 0 0 0 6 6.9V21h2v-3.1a7 7 0 0 0 6-6.9h-1.7z"/></svg></i>
+        </div>
+        <span class="e-cta">Rechercher un plombier</span>
+        <span class="e-barre"></span>
+      </div>

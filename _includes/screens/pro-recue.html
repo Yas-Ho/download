@@ -1,0 +1,21 @@
+{%- comment -%} Demandes reçues. fond=true : même écran derrière la feuille « Votre offre », sans les cartes qu'elle cache. {%- endcomment -%}
+{%- assign ex = site.data.chiffres.exemple_electricite %}
+      <div class="p-ecran">
+      <div class="p-notif"><span class="p-logo"><svg><use href="#fx-mark"/></svg></span><p><b>Nouvelle demande de service</b>Demande d'électricité à proximité</p></div>
+      <div class="p-actif"><span>Inactif</span><b>Actif</b></div>
+      <p class="p-titre">Nouvelles demandes</p>
+{%- unless include.fond %}
+      <div class="p-demandes">
+{%- for d in ex.demandes %}
+        <div class="p-demande">
+          <span class="p-rond">{{ d.initiale }}</span>
+          <p class="p-client"><b>{{ d.client }}</b>{{ d.quand }}</p>
+          <p class="p-besoin"><img src="/assets/img/{{ d.image }}" alt="" width="160" height="160"><span><b>{{ d.besoin }}</b>{{ ex.metier }}, à {{ d.km }} km</span></p>
+{%- if forloop.first %}
+          <p class="p-btns"><span>Détails</span><span class="p-vert">Faire une offre</span></p>
+{%- endif %}
+        </div>
+{%- endfor %}
+      </div>
+{%- endunless %}
+      </div>

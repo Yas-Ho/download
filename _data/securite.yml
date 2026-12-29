@@ -1,0 +1,58 @@
+# Textes de la page /securite/ : les quatre onglets et les étapes en cas de problème.
+protections:
+  - titre: "Choisissez votre pro"
+    texte: "Sa photo, sa note et les avis des clients, avant d'accepter. Un seul compte par personne."
+    image: carte-identite
+    largeur: 399
+    hauteur: 390
+    ecran: profil
+    alt: "Écran du profil dans l'app : Youssef A., plombier, vérifié, note 4,9, avec les avis des clients."
+  - titre: "Suivez son arrivée"
+    texte: "En direct sur la carte. Partagez l'intervention avec un proche."
+    image: suivi-carte
+    largeur: 422
+    hauteur: 440
+    ecran: suivi-partage
+    alt: "Écran de suivi dans l'app : Youssef A. est en route, arrivée dans 8 minutes, trajet sur la carte et bouton Partager."
+  - titre: "Votre numéro reste caché"
+    texte: "Les appels passent par l'app. Votre numéro n'est jamais affiché."
+    image: messages
+    largeur: 314
+    hauteur: 440
+    ecran: appel
+    alt: "Écran d'appel dans l'app : appel en cours avec Youssef A., numéro masqué."
+  - titre: "Payez après"
+    texte: "En espèces, une fois le travail terminé, avec un reçu à imprimer ou à partager."
+    image: note
+    largeur: 361
+    hauteur: 440
+    ecran: fin
+    alt: "Écran de fin dans l'app : service terminé, reçu FN-261229-3H6P, plomberie par Youssef A., 120 DH en espèces, et cinq étoiles pour donner une note."
+
+secours:
+  - titre: "Vous nous écrivez"
+    texte: "Dans l'app, ouvrez Aide et parlez directement au support."
+  - titre: "On répond"
+    texte: "En général en moins de 5 minutes, et on contacte le prestataire."
+  - titre: "On agit"
+    texte: "Un prestataire qui accumule les plaintes est retiré de FixNow."
+support_alt: "Chat du support dans l'app. Salma : « Bonjour, mon prestataire n'est pas arrivé. » Équipe FixNow : « Bonjour Salma, on le contacte tout de suite. » Puis : « Il arrive dans 6 min. On reste avec vous. »"
+
+# Section noire « Pendant le travail » : une mesure par onglet. bouton : l'élément mis en valeur dans l'interface (_includes/securite-app.html).
+mesures:
+  - titre: "Partager avec un proche"
+    bouton: "Partager"
+    texte: "Une personne de confiance sait qui intervient chez vous."
+    icone: "M12 15V3.5M7.5 8 12 3.5 16.5 8M5 12.5V20h14v-7.5"
+  - titre: "Alerter l'équipe FixNow"
+    bouton: "Assistance"
+    texte: "Quelque chose vous inquiète ? Prévenez-nous depuis l'app."
+    icone: "M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15zM10 21h4M12 5V3"
+  - titre: "Contacts d'urgence"
+    bouton: "Contacts"
+    texte: "Enregistrez les personnes à prévenir en premier."
+    icone: "M9 11.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 19.5c0-3 2.8-5 6.5-5s6.5 2 6.5 5M18.5 8v6M15.5 11h6"
+  - titre: "Appeler la police"
+    bouton: "Appeler le 190"
+    texte: "L'appel se lance depuis l'app."
+    icone: "M6.5 3.5 9.5 4l1.3 4-2 1.7a12 12 0 0 0 5.5 5.5l1.7-2 4 1.3.5 3a2 2 0 0 1-2 2.5A15 15 0 0 1 4 5.5a2 2 0 0 1 2.5-2z"

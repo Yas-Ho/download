@@ -17,6 +17,19 @@ var SOCIAL_URLS = {
     else if (os === "android") a.href = playUrl();
     else a.href = document.getElementById("telecharger") ? "#telecharger" : "/download/"; // ordinateur : boutons de la page, sinon ceux de l'accueil
   });
+  // Ordinateur ou appareil inconnu : fenêtre avec QR code et deux stores (Échap, bouton Fermer ou clic à côté pour la fermer)
+  var modale = document.getElementById("modale-telecharger");
+  if (os === "other" && modale && modale.showModal) {
+    document.querySelectorAll('a[data-store="auto"], a[href="/download/"]').forEach(function (a) {
+      a.setAttribute("aria-haspopup", "dialog");
+      a.addEventListener("click", function (e) {
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault();
+        modale.showModal();
+      });
+    });
+    modale.addEventListener("click", function (e) { if (e.target === modale) modale.close(); });
+  }
   if (os === "android") document.querySelectorAll(".stores").forEach(function (s) { s.classList.add("android-first"); });
 
   // Réseaux sociaux : masque les liens non renseignés
@@ -26,81 +39,6 @@ var SOCIAL_URLS = {
   });
 
   document.getElementById("year").textContent = new Date().getFullYear();
-
-  // Carte 3D animée du hero : chargée après la page, jamais si l'utilisateur réduit les animations
-  // ou économise ses données (l'affiche hero-map.webp reste alors affichée).
-  var heroMap = document.getElementById("hero-map");
-  var calm = matchMedia("(prefers-reduced-motion: reduce)").matches ||
-             (navigator.connection && navigator.connection.saveData);
-  if (heroMap && !calm) {
-    var startMap = function () {
-      heroMap.src = heroMap.getAttribute("data-src");
-      var p = heroMap.play();
-      if (p && p.catch) p.catch(function () {}); // lecture auto refusée (mode économie d'énergie) : l'affiche reste
-    };
-    if (document.readyState === "complete") startMap(); else window.addEventListener("load", startMap);
-  }
-
-  // Carrousel hologramme des services dans le mockup : défile seul, la carte du milieu est sélectionnée (jaune)
-  // et le bouton suit le service. Icônes reprises de la grille des services. Arrêté hors écran et onglet masqué.
-  var holo = document.getElementById("holo");
-  var holoCta = document.getElementById("holo-cta");
-  if (holo && holoCta) {
-    var SERVICES = [
-      ["Plomberie", "un plombier"], ["Ménage", "une aide ménagère"], ["Lavage auto", "un pro du lavage"],
-      ["Serrurier", "un serrurier"], ["Électricité", "un électricien"], ["Peinture", "un peintre"],
-      ["Électroménager", "un réparateur"], ["Menuiserie", "un menuisier"], ["Jardinage", "un jardinier"],
-      ["Déménagement", "un déménageur"], ["Mécanique", "un mécanicien"], ["Coiffure", "un coiffeur"]
-    ];
-    var icons = {};
-    document.querySelectorAll(".grid .tile").forEach(function (t) { icons[t.textContent.trim()] = t.querySelector("svg"); });
-    var track = document.createElement("div");
-    track.className = "holo-track";
-    holo.appendChild(track);
-    var n = SERVICES.length, active = 0, timer = null, swapTimer = null, inView = true;
-    var cards = SERVICES.map(function (s, i) {
-      var c = document.createElement("div");
-      c.className = "holo-card";
-      if (icons[s[0]]) c.appendChild(icons[s[0]].cloneNode(true));
-      var label = document.createElement("span");
-      label.textContent = s[0];
-      c.appendChild(label);
-      c.addEventListener("click", function () { select(i); restart(); });
-      track.appendChild(c);
-      return c;
-    });
-    var layout = function () {
-      cards.forEach(function (c, i) {
-        var d = ((i - active) % n + n) % n;
-        if (d > n / 2) d -= n;
-        var ad = Math.abs(d);
-        c.style.setProperty("--d", d);
-        c.style.setProperty("--ad", ad);
-        c.style.zIndex = 10 - ad;
-        c.classList.toggle("is-active", d === 0);
-        c.classList.toggle("is-far", ad > 2);
-      });
-    };
-    var select = function (i) {
-      active = (i + n) % n;
-      layout();
-      var text = "Rechercher " + SERVICES[active][1];
-      holoCta.classList.add("is-swapping");
-      clearTimeout(swapTimer);
-      swapTimer = setTimeout(function () { holoCta.textContent = text; holoCta.classList.remove("is-swapping"); }, 180);
-    };
-    var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var restart = function () {
-      clearInterval(timer);
-      if (!still && inView && !document.hidden) timer = setInterval(function () { select(active + 1); }, 2400);
-    };
-    layout();
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver(function (e) { inView = e[0].isIntersecting; restart(); }).observe(holo);
-    }
-    document.addEventListener("visibilitychange", restart);
-    restart();
-  }
 
   // Menu mobile : se ferme après un choix, avec Échap, ou en touchant ailleurs
   var menu = document.getElementById("menu");

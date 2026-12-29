@@ -1,5 +1,7 @@
 ---
 layout: base
+refonte: true
+style: apropos
 title: "À propos de FixNow : services à domicile à Casablanca"
 description: "FixNow, application marocaine de services à domicile : décrivez votre besoin et recevez plusieurs offres de pros vérifiés à Casablanca et Bouskoura."
 jsonld: jsonld/webpage.html
@@ -7,39 +9,106 @@ webpage_type: AboutPage
 breadcrumb: "À propos"
 h1: "À propos de FixNow"
 intro: "Trouver facilement un pro de confiance, au bon prix, grâce aux offres : c'est ce que FixNow rend possible à Casablanca et à Bouskoura."
-updated: "27 décembre 2026"
-date_modified: "2026-12-27"
+a_publier: true
 ---
-{% include page-hero.html %}
+{%- assign c = site.data.chiffres %}{% assign ex = c.exemple %}{% assign choisi = ex.offres | where: "id", ex.choisi | first %}{% assign bientot = site.data.metiers | where: "bientot", true %}
+  <!-- EN-TÊTE : le logo en relief suit le curseur (fixnowRelief, assets/js/refonte.js) -->
+  <section class="hero hero-page ap-hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <nav class="crumbs" aria-label="Fil d'Ariane">
+          <ol>
+            <li><a href="/">Accueil</a></li>
+            <li aria-current="page">{{ page.breadcrumb }}</li>
+          </ol>
+        </nav>
+        <h1 id="hero-title">{{ page.h1 }}</h1>
+        <p class="hero-sub">{{ page.intro }}</p>
+      </div>
+      <div class="ap-logo" id="logo-3d" aria-hidden="true"><span class="garde-halo"></span><span class="halo-fondu"><i></i></span><div class="coeur"><div class="coeur-bloc"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span><svg><use href="#fx-mark"/></svg></span></div></div></div>
+      <dl class="ap-chiffres">
+        <div><dt>prestataires</dt><dd>+{{ c.prestataires }}</dd></div>
+        <div><dt>métiers</dt><dd>{{ site.data.metiers.size | minus: bientot.size }}</dd></div>
+        <div><dt>d'arrivée, en général</dt><dd><span class="invisible">moins de </span><span aria-hidden="true">&lt;&nbsp;</span>{{ c.arrivee_heures }}&nbsp;h</dd></div>
+        <div><dt>de réponse, en général</dt><dd><span class="invisible">moins de </span><span aria-hidden="true">&lt;&nbsp;</span>{{ c.support_minutes }}&nbsp;min</dd></div>
+      </dl>
+      <p class="ap-date">Dernière mise à jour&nbsp;: {% include maj.html %}</p>
+    </div>
+  </section>
 
-  <section class="section" aria-label="Présentation">
-    <div class="wrap">
-      <div class="prose">
-        <h2>Qu'est-ce que FixNow ?</h2>
-        <p>FixNow est une application mobile de services à domicile au Maroc, disponible depuis mars 2025 sur iOS et Android. Elle met en relation les particuliers avec des prestataires vérifiés dans 12 métiers, de la plomberie à la coiffure à domicile.</p>
-
+  <!-- FIXNOW ET SA MISSION : les réponses en désordre deviennent une demande, puis trois offres. Joue une fois, finit sur les offres -->
+  <section class="section" aria-label="FixNow et sa mission">
+    <div class="wrap ap-mission">
+      <div class="ap-textes">
+        <h2>Qu'est-ce que FixNow ?</h2>
+        <p>FixNow est une application mobile de services à domicile au Maroc, disponible depuis 2026 sur iOS et Android. Elle met en relation les particuliers avec des prestataires vérifiés dans 11 métiers, de la plomberie à la coiffure à domicile. Le déménagement arrive bientôt.</p>
         <h2>Notre mission</h2>
-        <p>Trouver un pro de confiance ne devrait pas demander des heures d'appels ni des devis à rallonge. FixNow rend cette recherche simple : vous décrivez votre besoin une fois, des prestataires vérifiés proches de chez vous vous font une offre, et vous choisissez celle qui vous convient, au bon prix.</p>
-
-        <h2>Comment ça marche</h2>
-        <ol>
-          <li>Vous décrivez votre besoin dans l'application, avec du texte, une photo ou une note vocale.</li>
-          <li>Vous recevez plusieurs offres chiffrées de prestataires proches de chez vous.</li>
-          <li>Vous comparez les offres (prix, note, délai), puis vous choisissez la meilleure ou faites une contre-offre.</li>
-          <li>Le prestataire intervient. Vous le payez en espèces, directement, une fois le travail terminé, puis vous notez l'intervention.</li>
-        </ol>
-
-        <h2>Des prestataires vérifiés</h2>
-        <p>Chaque prestataire envoie sa pièce d'identité à l'inscription, et l'équipe FixNow la contrôle avant d'activer son profil. Les notes laissées après chaque intervention sont visibles sur son profil.</p>
+        <p>Trouver un pro de confiance ne devrait pas demander des heures d'appels ni des devis à rallonge. FixNow rend cette recherche simple : vous décrivez votre besoin une fois, des prestataires vérifiés proches de chez vous vous font une offre, et vous choisissez celle qui vous convient, au bon prix.</p>
+      </div>
+      <div class="ap-scene" id="mission" role="img" aria-label="Au lieu de réponses en désordre, « Appel sans réponse », « Devis à venir », « Rappelez demain », une seule demande, « {{ ex.besoin }} », et trois offres : {% for o in ex.offres %}{{ o.nom }} {{ o.prix }} DH{% unless forloop.last %}, {% endunless %}{% endfor %}">
+        <div class="scene-corps" aria-hidden="true">
+          <p class="gris gris-1"><svg viewBox="0 0 24 24"><path d="M6 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4 5.7a2 2 0 0 1 2-2.2zM15.5 4l5 5M20.5 4l-5 5"/></svg>Appel sans réponse</p>
+          <p class="gris gris-2"><svg viewBox="0 0 24 24"><path d="M6 3h8.5L19 7.5V21H6zM9.5 12h6M9.5 16h4"/></svg>Devis à venir</p>
+          <p class="gris gris-3"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Rappelez demain</p>
+          <p class="une"><img src="/assets/img/fuite-lavabo.svg" alt="" width="160" height="160"><span><b>{{ ex.besoin }}</b>Une seule demande</span></p>
+          <ul class="trois">
+{%- for o in ex.offres %}
+            <li><img src="/assets/img/visage-{{ o.id }}.webp" alt="" width="144" height="144" loading="lazy"><span><b>{{ o.nom }}</b><small><svg viewBox="0 0 24 24"><path d="{{ c.etoile }}"/></svg>{{ o.note }}</small></span><span class="trois-prix"><b>{{ o.prix }}&nbsp;DH</b><small>{{ o.minutes }}&nbsp;min</small></span></li>
+{%- endfor %}
+          </ul>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="section steps-section" id="metiers" aria-labelledby="metiers-title">
+  <!-- COMMENT ÇA MARCHE : quatre étapes reliées, avec un morceau de l'app -->
+  <section class="section ap-etapes" id="etapes" aria-labelledby="etapes-title">
+    <div class="wrap">
+      <h2 id="etapes-title">Comment ça marche</h2>
+      <ol class="ap-fil">
+        <li>
+          <div class="morceau" aria-hidden="true"><div class="m-demande"><img src="/assets/img/fuite-lavabo.svg" alt="" width="160" height="160" loading="lazy"><b>{{ ex.besoin }}</b><p><i><svg viewBox="0 0 24 24"><path d="M9 4 7.5 6H4v13h16V6h-3.5L15 4z"/><circle cx="12" cy="12.3" r="3.4"/></svg></i><i><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></i></p></div></div>
+          <p>Vous décrivez votre besoin dans l'application, avec du texte, une photo ou une note vocale.</p>
+        </li>
+        <li>
+          <div class="morceau" aria-hidden="true"><ul class="m-offres">{% for o in ex.offres %}<li><img src="/assets/img/visage-{{ o.id }}.webp" alt="" width="144" height="144" loading="lazy"><span>{{ o.nom }}</span><b>{{ o.prix }}&nbsp;DH</b></li>{% endfor %}</ul></div>
+          <p>Vous recevez plusieurs offres chiffrées de prestataires proches de chez vous.</p>
+        </li>
+        <li>
+          <div class="morceau" aria-hidden="true"><div class="m-choix"><p><img src="/assets/img/visage-{{ choisi.id }}.webp" alt="" width="144" height="144" loading="lazy"><span><b>{{ choisi.nom }}</b><small><svg viewBox="0 0 24 24"><path d="{{ c.etoile }}"/></svg>{{ choisi.note }}</small></span><span class="trois-prix"><b>{{ choisi.prix }}&nbsp;DH</b><small>{{ choisi.minutes }}&nbsp;min</small></span></p><u>Rejeter</u><u class="ap-oui">Accepter</u></div></div>
+          <p>Vous comparez les offres (prix, note, délai), puis vous choisissez la meilleure ou faites une contre-offre.</p>
+        </li>
+        <li>
+          <div class="morceau" aria-hidden="true"><div class="m-fin"><span class="m-visage"><img src="/assets/img/visage-{{ choisi.id }}.webp" alt="" width="144" height="144" loading="lazy"><i><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i></span><b>Service terminé</b><span class="m-etoiles">{% for e in (1..5) %}<svg viewBox="0 0 24 24"><path d="{{ c.etoile }}"/></svg>{% endfor %}</span></div></div>
+          <p>Le prestataire intervient. Vous le payez en espèces, directement, une fois le travail terminé, puis vous notez l'intervention.</p>
+        </li>
+      </ol>
+      <p class="ap-lien"><a class="cta-link" href="/clients/">Voir le parcours en images</a></p>
+    </div>
+  </section>
+
+  <!-- DES PRESTATAIRES VÉRIFIÉS : les quatre contrôles se cochent, puis « Profil vérifié ». Joue une fois -->
+  <section class="section lueur on-dark" aria-labelledby="verif-title">
+    {% include glow.html %}
+    <div class="wrap ap-verif">
+      <div>
+        <h2 id="verif-title">Des prestataires vérifiés</h2>
+        <p class="lueur-lead">Chaque prestataire envoie sa carte nationale, son casier judiciaire et un selfie avec sa carte, puis passe une vérification en direct. L'équipe FixNow contrôle tout avant d'activer son profil. Les notes laissées après chaque intervention sont visibles sur son profil.</p>
+        <a class="cta-link" href="/securite/">Voir la page Sécurité</a>
+      </div>
+      <div class="fiche" id="verif" role="img" aria-label="Profil de {{ choisi.nom }}, {{ ex.artisan | downcase }}, noté {{ choisi.note }}. Carte nationale, casier judiciaire, selfie avec la carte et vérification en direct : contrôlés. Profil vérifié">
+        <div class="fiche-tete" aria-hidden="true"><img src="/assets/img/visage-{{ choisi.id }}-grand.webp" alt="" width="360" height="360" loading="lazy"><p><b>{{ choisi.nom }}</b>{{ ex.artisan }}<span><svg viewBox="0 0 24 24"><path d="{{ c.etoile }}"/></svg>{{ choisi.note }}</span></p></div>
+        <ul class="fiche-controles" aria-hidden="true">{% assign controles = "Carte nationale,Casier judiciaire,Selfie avec la carte,Vérification en direct" | split: "," %}{% for k in controles %}<li style="--d:{{ forloop.index0 | times: 0.45 | plus: 0.3 }}s"><i><svg viewBox="0 0 24 24"><path pathLength="24" d="m5 12.5 4.5 4.5L19 7.5"/></svg></i>{{ k }}</li>{% endfor %}</ul>
+        <p class="fiche-ok" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5 4.5 5.5v5.8c0 4.7 3.1 8.5 7.5 10.2 4.4-1.7 7.5-5.5 7.5-10.2V5.5z"/><path d="m8.5 12 2.5 2.5 4.8-5"/></svg>Profil vérifié</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="metiers" aria-labelledby="metiers-title">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="metiers-title">Nos 12 métiers</h2>
-        <p>Choisissez un métier pour voir les besoins les plus courants et le fonctionnement de FixNow</p>
+        <h2 id="metiers-title">Nos métiers</h2>
+        <p>Choisissez un métier pour voir les besoins les plus courants et le fonctionnement de FixNow.</p>
       </div>
       <ul class="grid">
 {% include service-tiles.html %}
@@ -47,19 +116,54 @@ date_modified: "2026-12-27"
     </div>
   </section>
 
-  <section class="section steps-section" aria-label="Zone, prestataires et contact">
-    <div class="wrap">
-      <div class="prose">
-        <h2>Zone couverte</h2>
-        <p>FixNow est disponible à Casablanca et Bouskoura, et arrivera progressivement dans d'autres villes du Maroc. Quartiers couverts, notamment : {{ site.data.zone.quartiers | join: ", " }}.</p>
-
-        <h2>Vous êtes artisan ou agence ?</h2>
-        <p>Artisans indépendants et agences de services utilisent la même application : ils reçoivent les demandes de leur zone, voient le besoin avant de se déplacer et envoient leur offre au prix qu'ils fixent. L'application et l'inscription sont gratuites pour les prestataires.</p>
-        <p><a href="/prestataires/">Devenir prestataire</a></p>
-
-        <h2>Nous contacter</h2>
-        <p>Une question, une suggestion ou un problème avec une intervention ? Écrivez-nous à <a href="mailto:equipe.fixnow@gmail.com">equipe.fixnow@gmail.com</a>. Notre équipe vous répond en général en moins de 30 minutes.</p>
-        <p>Vous pouvez aussi nous suivre et nous écrire sur nos réseaux officiels : <a href="https://www.instagram.com/fixnow.app/" rel="noopener" target="_blank">Instagram</a>, <a href="https://www.facebook.com/fixnow.officiel" rel="noopener" target="_blank">Facebook</a> et <a href="https://www.linkedin.com/company/112291596/" rel="noopener" target="_blank">LinkedIn</a>.</p>
+  <!-- « Hay Mohammadi » passe au-dessus de son point, pour ne pas toucher « Sidi Moumen ». La carte de l'accueil garde son réglage (_data/zone.yml) -->
+  <!-- ZONE COUVERTE : les étiquettes allument le point du quartier sur la carte (assets/js/apropos.js). Sans JavaScript : de simples étiquettes -->
+  <section class="section ap-zone" id="zone" aria-labelledby="zone-title">
+    <div class="wrap zone-grille">
+      <div class="zone-texte">
+        <h2 id="zone-title">Zone couverte</h2>
+        <p>FixNow est disponible à Casablanca et Bouskoura, et arrivera progressivement dans d'autres villes du Maroc.</p>
+      </div>
+      <div class="zoom" id="zone-carte"><div class="zoom-plan">
+        <img src="/assets/img/carte-casablanca.webp" alt="Plan de Casablanca et Bouskoura : la zone couverte par FixNow est entourée de jaune" width="1400" height="1223" loading="lazy">
+        <ul class="points" aria-hidden="true">
+{%- for q in site.data.zone.carte %}
+          <li class="lieu lieu-{% if q.nom == "Hay Mohammadi" %}h{% else %}{{ q.cote }}{% endif %}{% if q.cle %} lieu-cle{% endif %}{% if q.ville %} lieu-ville{% endif %}" style="left:{{ q.x }}%;top:{{ q.y }}%"><i></i><span>{{ q.nom }}</span></li>
+{%- endfor %}
+        </ul>
+        <div class="repere" aria-hidden="true" hidden><svg viewBox="0 0 24 24"><path d="M12 1.5a8 8 0 0 0-8 8C4 15.5 12 22.5 12 22.5s8-7 8-13a8 8 0 0 0-8-8z"/><circle cx="12" cy="9.5" r="3"/></svg></div>
+        <p class="bulle" aria-hidden="true" hidden><b></b>Couvert par FixNow</p>
+        <a class="plan-source" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>
+      </div></div>
+      <div class="zone-noms">
+        <p>Quartiers couverts, notamment&nbsp;:</p>
+        <ul class="quartiers">
+{%- for q in site.data.zone.quartiers %}
+          <li>{{ q }}</li>
+{%- endfor %}
+        </ul>
       </div>
     </div>
   </section>
+
+  <!-- PRESTATAIRES ET CONTACT -->
+  <section class="section ap-suite" aria-label="Devenir prestataire et nous contacter">
+    <div class="wrap duo-cartes">
+      <article class="ap-duo duo-pro">
+        <div class="duo-image" aria-hidden="true"><div class="d-demande">{% assign d = c.exemple_electricite.demandes[0] %}<p><i><svg><use href="#fx-mark"/></svg></i><span><b>Nouvelle demande de service</b>Demande d'électricité à proximité</span></p><p class="d-besoin"><img src="/assets/img/prise-ampoule.svg" alt="" width="160" height="160" loading="lazy"><b>{{ d.besoin }}</b></p><u>Faire une offre</u></div></div>
+        <h2>Vous êtes artisan ou agence ?</h2>
+        <p>Artisans indépendants et agences de services utilisent la même application : ils reçoivent les demandes de leur zone, voient le besoin avant de se déplacer et envoient leur offre au prix qu'ils fixent. L'application et l'inscription sont gratuites pour les prestataires.</p>
+        <a class="btn btn-ink btn-lg" href="/prestataires/">Devenir prestataire</a>
+      </article>
+      <article class="ap-duo duo-contact">
+        <div class="duo-image" aria-hidden="true"><ul class="d-chat"><li class="moi">Bonjour, je peux réserver pour demain ?</li><li>Bonjour Salma. Oui, choisissez « Plus tard » dans l'app.</li></ul></div>
+        <h2>Nous contacter</h2>
+        <p>Une question, une suggestion ou un problème avec une intervention ? Écrivez-nous à <a href="mailto:equipe.fixnow@gmail.com">equipe.fixnow@gmail.com</a>. Notre équipe vous répond en général en moins de 5 minutes. L'équipe répond aussi dans l'app, via «&nbsp;Aide&nbsp;».</p>
+        <p>Vous pouvez aussi nous suivre et nous écrire sur nos réseaux officiels : <a href="https://www.instagram.com/fixnow.app/" rel="noopener" target="_blank">Instagram</a>, <a href="https://www.facebook.com/fixnow.officiel" rel="noopener" target="_blank">Facebook</a> et <a href="https://www.linkedin.com/company/112291596/" rel="noopener" target="_blank">LinkedIn</a>.</p>
+        <a class="btn btn-ink btn-lg" href="/contact/">Voir tous nos contacts</a>
+      </article>
+    </div>
+  </section>
+
+{% include bloc-telecharger.html titre="Téléchargez FixNow" texte="L'application est gratuite pour les clients : vous ne payez que le prix convenu avec le prestataire." %}
+  <script src="/assets/js/apropos.js?v=2" defer></script>

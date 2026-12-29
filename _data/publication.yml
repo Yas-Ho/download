@@ -1,0 +1,4 @@
+# Jour de mise en ligne de la refonte, au format AAAA-MM-JJ. À changer ici seulement, si la publication est avancée ou repoussée.
+# Il remplit « Dernière mise à jour », le JSON-LD et le sitemap des pages nouvelles ou au contenu modifié : celles qui ont « a_publier: true ».
+# Ensuite, une page modifiée plus tard reçoit ses propres dates (updated et date_modified) à la place de « a_publier », et sa date dans sitemap.xml.
+date: "2026-12-29"

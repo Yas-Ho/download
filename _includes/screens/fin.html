@@ -1,0 +1,20 @@
+{%- assign ex = site.data.chiffres.exemple %}{% assign choisi = ex.offres | where: "id", ex.choisi | first %}
+      <div class="s-tete"><b>Avis</b></div>
+      <div class="s-termine">
+        <span class="s-visage"><img src="/assets/img/visage-{{ choisi.id }}.webp" alt="" width="144" height="144" loading="lazy"><i><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i></span>
+        <b>Service terminé</b>
+      </div>
+      <div class="s-recu">
+        <p><b>Reçu</b><span>{{ ex.numero }}</span></p>
+        <dl>
+          <div><dt>Service</dt><dd>{{ ex.metier }}</dd></div>
+          <div><dt>Prestataire</dt><dd>{{ choisi.nom }}</dd></div>
+          <div><dt>Paiement</dt><dd>Espèces</dd></div>
+          <div class="s-total"><dt>Total</dt><dd>{{ choisi.prix }} DH</dd></div>
+        </dl>
+      </div>
+      <div class="s-noter">
+        <b>Comment était votre expérience ?</b>
+        <span class="s-etoiles">{% for e in (1..5) %}<svg viewBox="0 0 24 24"><path d="{{ site.data.chiffres.etoile }}"/></svg>{% endfor %}</span>
+      </div>
+      <span class="e-barre"></span>

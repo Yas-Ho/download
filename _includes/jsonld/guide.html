@@ -6,7 +6,7 @@
       "url": "{{ site.url }}{{ page.url }}",
       "inLanguage": "fr-MA",
       "datePublished": {{ page.date_published | jsonify }},
-      "dateModified": {{ page.date_modified | jsonify }},
+      "dateModified": {% assign modif = page.date_modified %}{% if page.a_publier %}{% assign modif = site.data.publication.date %}{% endif %}{{ modif | jsonify }},
       "image": "https://fixnowapp.com/og-image.png",
       "author": { "@id": "https://fixnowapp.com/#organization" },
       "publisher": { "@id": "https://fixnowapp.com/#organization" },

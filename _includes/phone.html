@@ -1,0 +1,17 @@
+{%- comment -%}
+  Téléphone FixNow. Paramètres : ecran (demande, lavage, offres, suivi, pro-recue, pro-offre, pro-acceptee, pro-revenus ; sur /securite/ : profil, suivi-partage, appel, fin, support), exemple (données des écrans, celles de l'accueil par défaut), alt (description lue par les lecteurs d'écran),
+  chat (messages de l'écran support, celui de /securite/ par défaut),
+  relief=true (épaisseur, reflet et ombre du bloc final de l'accueil, du haut de /clients/ et du haut de /prestataires/).
+  Les écrans sont dessinés d'après l'app, avec des données d'exemple.
+{%- endcomment -%}
+<div class="tel{% if include.relief %} tel-relief{% endif %}">
+{%- if include.relief %}
+  <span class="tel-tranche" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+{%- endif %}
+  <div class="phone" role="img" aria-label="{{ include.alt | escape }}">
+    <div class="screen" aria-hidden="true">
+      <div class="island"></div>
+{% if include.ecran == "demande" %}{% include screens/demande.html %}{% elsif include.ecran == "lavage" %}{% include screens/lavage.html %}{% elsif include.ecran == "offres" %}{% include screens/offres.html exemple=include.exemple %}{% elsif include.ecran == "suivi" %}{% include screens/suivi.html exemple=include.exemple %}{% elsif include.ecran == "pro-recue" %}{% include screens/pro-recue.html %}{% elsif include.ecran == "pro-offre" %}{% include screens/pro-offre.html %}{% elsif include.ecran == "pro-acceptee" %}{% include screens/pro-acceptee.html %}{% elsif include.ecran == "pro-revenus" %}{% include screens/pro-revenus.html %}{% elsif include.ecran == "profil" %}{% include screens/profil.html %}{% elsif include.ecran == "suivi-partage" %}{% include screens/suivi-partage.html %}{% elsif include.ecran == "appel" %}{% include screens/appel.html %}{% elsif include.ecran == "fin" %}{% include screens/fin.html %}{% elsif include.ecran == "support" %}{% include screens/support.html chat=include.chat %}{% endif %}
+    </div>
+  </div>
+</div>

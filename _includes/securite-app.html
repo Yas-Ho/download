@@ -1,0 +1,19 @@
+{%- comment -%}
+  Interface simplifiée, dans le style de l'app, pour « Pendant le travail » : un seul écran fixe, un élément par mesure (data-mesure).
+  Illustration : aucun bouton ne lance d'appel. Un clic sur un élément ouvre sa mesure (assets/js/securite.js), comme les onglets.
+{%- endcomment -%}
+{%- assign ex = site.data.chiffres.exemple %}{% assign choisi = ex.offres | where: "id", ex.choisi | first -%}
+<div class="appli" id="appli" role="img" aria-label="Illustration : intervention en cours dans l'app avec {{ choisi.nom }}, {{ ex.artisan | downcase }}. Boutons {% for m in site.data.securite.mesures %}{% unless forloop.last %}{{ m.bouton }}, {% else %}et {{ m.bouton }}{% endunless %}{% endfor %}.">
+          <div class="appli-carte" aria-hidden="true">
+            <img class="appli-plan" src="/assets/img/plan-trajet.svg" alt="" width="411" height="700" loading="lazy">
+            <span class="appli-maison"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 3 3 10.5V21h6.5v-6h5v6H21V10.5z"/></svg></span>
+            <img class="appli-visage" src="/assets/img/visage-{{ choisi.id }}-grand.webp" alt="" width="360" height="360" loading="lazy">
+          </div>
+          <div class="appli-panneau" aria-hidden="true">
+            <p class="appli-etat">Intervention en cours</p>
+            <p class="appli-pro"><b>{{ choisi.nom }}</b> {{ ex.artisan }}</p>
+{%- for m in site.data.securite.mesures %}
+            <span class="appli-bouton" data-mesure="{{ forloop.index }}"><svg viewBox="0 0 24 24"><path d="{{ m.icone }}"/></svg>{{ m.bouton }}</span>
+{%- endfor %}
+          </div>
+        </div>

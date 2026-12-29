@@ -1,0 +1,182 @@
+---
+layout: base
+refonte: true
+style: aide
+title: "Aide : demande, offres, paiement | FixNow"
+description: "Une question sur FixNow ? Trouvez la réponse sur votre demande, les offres, le paiement, l'annulation ou votre compte, ou écrivez à notre équipe."
+jsonld: jsonld/webpage.html
+breadcrumb: "Aide"
+a_publier: true
+themes:
+  - { nom: "Faire une demande", ecran: demande, alt: "Écran de l'app : la demande « Fuite sous le lavabo », avec une photo, et le bouton Rechercher un plombier", icone: '<path d="M4 5h16v11H9.5L5 20v-4H4z"/><path d="M8 9.2h8M8 12.5h5"/>' }
+  - { nom: "Choisir une offre", ecran: offres, alt: "Écran de l'app : trois offres. Mehdi R., 90 DH, 35 minutes, note 4,5. Youssef A., 120 DH, 8 minutes, note 4,9, offre acceptée. Karim B., 160 DH, 6 minutes, note 4,7", icone: '<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9-5.3-2.8-5.3 2.8 1.1-5.9-4.3-4.1 5.9-.8z"/>' }
+  - { nom: "Payer", ecran: historique, alt: "Écran de l'app : historique des réservations, avec le reçu FN-261229-3H6P, plomberie, Youssef A., 120 DH en espèces, terminée", icone: '<path d="M5.5 3h13v18l-2.2-1.6-2.1 1.6-2.2-1.6L9.8 21l-2.1-1.6L5.5 21z"/><path d="M9 8h6M9 12h6"/>' }
+  - { nom: "Annuler ou signaler", ecran: support, alt: "Chat du support dans l'app. Salma : « Bonjour, mon prestataire n'est pas arrivé. » Équipe FixNow : « Bonjour Salma, on le contacte tout de suite. » Puis : « Il arrive dans 6 min. On reste avec vous. »", icone: '<path d="M12 4 2.8 20h18.4z"/><path d="M12 10v4.5M12 17.2v.01"/>' }
+  - { nom: "Compte et application", ecran: compte, alt: "Menu du compte dans l'app : Accueil, Historique des réservations, Notifications, Sécurité, Paramètres et Aide", icone: '<circle cx="12" cy="8" r="4"/><path d="M4 20.5c0-3.9 3.3-6.5 8-6.5s8 2.6 8 6.5"/>' }
+  - { nom: "Prestataires", ecran: pro-recue, alt: "Écran de l'app côté prestataire : une nouvelle demande d'électricité à proximité, avec les boutons Détails et Faire une offre", icone: '<path d="M14.8 5.2a4.5 4.5 0 0 0-5.7 5.7L3.5 16.5a2.1 2.1 0 0 0 3 3l5.6-5.6a4.5 4.5 0 0 0 5.7-5.7l-2.7 2.7-2.5-.5-.5-2.5z"/>' }
+# mots : mots cherchés en plus de ceux de la question (assets/js/aide.js)
+faq:
+  - theme: "Faire une demande"
+    q: "Comment envoyer ma première demande ?"
+    a: "Ouvrez l'app, choisissez un service et décrivez votre besoin avec un texte, une photo ou une note vocale. Les prestataires proches de chez vous la reçoivent et vous répondent avec leur prix. Pour le lavage, le ménage et la coiffure, cochez simplement une formule."
+    lien: "/clients/"
+    texte: "Voir le parcours en images"
+  - theme: "Faire une demande"
+    q: "Quel métier choisir si j'hésite ?"
+    a: "Partez de ce que vous voyez : une fuite, c'est la plomberie ; un disjoncteur qui saute, l'électricité ; une porte claquée, la serrurerie ; un appareil en panne, l'électroménager. Une photo aide le prestataire à confirmer qu'il peut s'en charger."
+  - theme: "Faire une demande"
+    q: "Mon quartier est-il couvert ?"
+    a: "FixNow couvre tout Casablanca et Bouskoura. L'app arrivera progressivement dans d'autres villes du Maroc."
+  - theme: "Faire une demande"
+    q: "En combien de temps un prestataire arrive-t-il ?"
+    a: "En général en moins d'une heure. Chaque offre affiche son temps d'arrivée."
+    mots: "délai rapide urgence"
+  - theme: "Faire une demande"
+    q: "Je n'ai pas encore reçu d'offre, que faire ?"
+    a: "Le nombre d'offres dépend des prestataires connectés à ce moment dans votre zone. Ajoutez une photo ou plus de détails, ou choisissez « Plus tard » pour planifier l'intervention."
+  - theme: "Choisir une offre"
+    q: "Que regarder pour comparer deux offres ?"
+    a: "Le prix, la note laissée par les autres clients et le temps d'arrivée. Pour une urgence, l'arrivée compte souvent plus ; pour des travaux prévus, le prix et la note."
+    mots: "prix note avis"
+  - theme: "Choisir une offre"
+    q: "Le prestataire peut-il refuser ma contre-offre ?"
+    a: "Oui. Il est libre de l'accepter ou non, comme vous êtes libre d'accepter une autre offre."
+  - theme: "Choisir une offre"
+    q: "Où voir le profil d'un prestataire ?"
+    a: "Dans l'app, à partir de son offre : vous y trouvez sa photo et les notes laissées après ses interventions."
+    lien: "/securite/"
+    texte: "Comment FixNow contrôle les prestataires"
+  - theme: "Choisir une offre"
+    q: "Les prestataires sont-ils vérifiés ?"
+    a: "Oui. Chaque prestataire actif a fourni sa carte nationale et son casier judiciaire, contrôlés par l'équipe avant l'activation du profil."
+    mots: "casier identité confiance sécurité"
+  - theme: "Payer"
+    q: "Puis-je payer par carte bancaire ?"
+    a: "Non. Vous payez le prestataire en espèces, directement, une fois le travail terminé."
+    mots: "paiement espèces"
+  - theme: "Payer"
+    q: "Où retrouver une intervention passée ?"
+    a: "Dans l'app : chaque intervention est enregistrée avec son reçu et son numéro de réservation, au format FN-…"
+  - theme: "Payer"
+    q: "Puis-je imprimer ou partager mon reçu ?"
+    a: "Oui, depuis l'app, dans vos interventions passées."
+  - theme: "Annuler ou signaler"
+    q: "Une annulation me coûte-t-elle quelque chose ?"
+    a: "Non, FixNow ne facture aucun frais, à tout moment. Prévenez votre prestataire au plus tôt par le chat. Si le travail a déjà commencé, l'article 9 des CGU s'applique."
+    lien: "/cgu/"
+    texte: "Lire les CGU"
+  - theme: "Annuler ou signaler"
+    q: "Le prestataire tarde à arriver, que faire ?"
+    a: "Regardez où il se trouve sur la carte, puis écrivez-lui par le chat. S'il ne répond pas, vous pouvez annuler sans frais ou prévenir notre équipe avec votre numéro de réservation."
+  - theme: "Annuler ou signaler"
+    q: "Comment prévenir FixNow d'un problème ?"
+    a: "Dans l'app, ouvrez « Aide » : vous parlez directement à l'équipe. Vous pouvez aussi écrire à equipe.fixnow@gmail.com, avec votre numéro de réservation. Nous répondons en général en moins de 5 minutes."
+    lien: "/contact/"
+    texte: "Contacter l'équipe"
+  - theme: "Compte et application"
+    q: "FixNow fonctionne-t-il sur iPhone et sur Android ?"
+    a: "Oui. L'application est la même sur l'App Store et sur Google Play, pour les clients comme pour les prestataires."
+  - theme: "Compte et application"
+    q: "Comment supprimer mon compte ?"
+    a: "Écrivez à equipe.fixnow@gmail.com pour demander la suppression de votre compte et de vos données."
+    lien: "/confidentialite/"
+    texte: "Politique de confidentialité"
+  - theme: "Compte et application"
+    q: "Mon numéro de téléphone est-il visible ?"
+    a: "Non. Vous vous écrivez et vous vous appelez dans l'app : votre numéro n'est jamais affiché."
+    mots: "protégé caché appel"
+  - theme: "Prestataires"
+    q: "Je veux travailler avec FixNow, par où commencer ?"
+    a: "Téléchargez l'app, choisissez le profil Prestataire ou Agence, puis envoyez votre carte nationale, votre casier judiciaire et un selfie avec votre carte. Vous passez ensuite une vérification en direct. Votre profil est validé en 30 minutes maximum, et vous recevez les demandes de votre zone."
+    lien: "/prestataires/"
+    texte: "Devenir prestataire"
+  - theme: "Prestataires"
+    q: "Puis-je proposer plusieurs métiers ?"
+    a: "Oui. Vous choisissez votre ou vos métiers à l'inscription."
+  - theme: "Prestataires"
+    q: "Combien coûte FixNow pour un prestataire ?"
+    a: "L'application et l'inscription sont gratuites. La commission est de 9 % sur le prix du service. Vous recevez 1 000 DH de crédit pour payer vos premières commissions."
+    mots: "commission frais gratuit"
+---
+  <!-- EN-TÊTE : la recherche et le point d'interrogation en relief. Les résultats s'ouvrent sous le champ, par-dessus le visuel (assets/js/aide.js) -->
+  <section class="hero hero-page aide-hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <nav class="crumbs" aria-label="Fil d'Ariane">
+          <ol>
+            <li><a href="/">Accueil</a></li>
+            <li aria-current="page">Aide</li>
+          </ol>
+        </nav>
+        <h1 id="hero-title">Comment <span class="lie">pouvons-nous</span> vous aider ?</h1>
+        <noscript><style>.recherche { display: none; }</style></noscript>
+        <form class="recherche" id="aide-recherche" role="search">
+          <label class="invisible" for="aide-q">Rechercher dans l'aide</label>
+          <div class="recherche-champ">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+            <input id="aide-q" type="text" placeholder="Prix, annuler, reçu…" autocomplete="off" enterkeyhint="search" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="aide-resultats">
+            <ul class="resultats" id="aide-resultats" role="listbox" aria-label="Réponses trouvées" hidden></ul>
+          </div>
+          <p class="recherche-mots">{% assign mots = "Prix,Annuler,Reçu,Paiement,Compte" | split: "," %}{% for m in mots %}<button type="button">{{ m }}</button> {% endfor %}</p>
+          <p class="invisible" id="aide-etat" role="status"></p>
+        </form>
+      </div>
+      {% include interrogation.html %}
+    </div>
+  </section>
+
+  <!-- LES 6 THÈMES : des cartes, les questions du thème et l'écran qui correspond. Avant tout clic, ils défilent seuls (assets/js/aide.js). Sans JavaScript : toutes les questions, en liste -->
+  <section class="section aide-corps" id="faq" aria-label="Questions par thème">
+    <div class="wrap aide" id="aide-carte">
+      <nav class="themes" id="themes" aria-label="Thèmes">
+{%- for t in page.themes %}
+        <a class="theme-carte" href="#{{ t.nom | slugify: "latin" }}"><svg viewBox="0 0 24 24" aria-hidden="true">{{ t.icone }}</svg><span>{{ t.nom }}</span></a>
+{%- endfor %}
+      </nav>
+      <button type="button" class="visite-pause aide-pause" aria-label="Mettre la démonstration en pause" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p-pause" d="M9 6v12M15 6v12"/><path class="p-lecture" d="M8.5 5.5v13l10-6.500z"/></svg></button>
+      <div class="aide-questions">
+{%- for t in page.themes %}
+{%- assign i = forloop.index %}
+        <section class="aide-theme" id="{{ t.nom | slugify: "latin" }}" aria-labelledby="t-{{ i }}">
+          <h2 id="t-{{ i }}">{{ t.nom }}</h2>
+{%- assign questions = page.faq | where: "theme", t.nom %}
+{%- for item in questions %}
+          <details class="aide-item" id="q-{{ item.q | slugify: "latin" }}" name="aide-{{ i }}"{% if item.mots %} data-mots="{{ item.mots }}"{% endif %}{% if forloop.first %} open{% endif %}>
+            <summary>{{ item.q | escape }}<span class="plus" aria-hidden="true"></span></summary>
+            <div class="faq-body"><p>{{ item.a | escape }}</p>{% if item.lien %}<p class="suite"><a href="{{ item.lien }}">{{ item.texte }}</a></p>{% endif %}</div>
+          </details>
+{%- endfor %}
+        </section>
+{%- endfor %}
+      </div>
+      <template id="aide-tel">
+        <div class="aide-tel"><div class="trio solo"><div class="tel tel-relief">
+          <span class="tel-tranche" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <div class="phone" role="img"><div class="screen" aria-hidden="true"><div class="island"></div>
+{%- for t in page.themes %}
+            <div class="aide-ecran" data-alt="{{ t.alt | escape }}">
+{% if t.ecran == "demande" %}{% include screens/demande.html %}{% elsif t.ecran == "offres" %}{% include screens/offres.html %}{% elsif t.ecran == "historique" %}{% include screens/historique.html %}{% elsif t.ecran == "support" %}{% include screens/support.html %}{% elsif t.ecran == "compte" %}{% include screens/compte.html %}{% else %}{% include screens/pro-recue.html %}{% endif %}
+            </div>
+{%- endfor %}
+          </div></div>
+        </div></div></div>
+      </template>
+      <script>(function (d) { d.classList.add("en-themes"); var s = d.querySelectorAll(".aide-theme"), n = 0, h = decodeURIComponent(location.hash.slice(1)), e = h && document.getElementById(h); s.forEach(function (x, i) { if (e && x.contains(e)) n = i; }); s[n].classList.add("actif"); d.querySelectorAll(".theme-carte")[n].classList.add("actif"); if (!h && window.IntersectionObserver && !matchMedia("(prefers-reduced-motion: reduce)").matches) d.classList.add("defile", "scenes", "hors-ecran"); })(document.getElementById("aide-carte"));</script>
+    </div>
+  </section>
+
+  <!-- ÉCRIRE À L'ÉQUIPE -->
+  <section class="section cta-band aide-fin" aria-labelledby="ecrire-title">
+    <div class="wrap">
+      <div>
+        <h2 id="ecrire-title">Vous ne trouvez pas votre réponse ?</h2>
+        <p>Dans l'app, ouvrez «&nbsp;Aide&nbsp;» pour parler à l'équipe. Ou écrivez-nous : une personne vous répond, en général en moins de {{ site.data.chiffres.support_minutes }} minutes.</p>
+        <div class="cta-actions">
+          <a class="btn btn-ink btn-lg" href="mailto:equipe.fixnow@gmail.com">Écrire à l'équipe</a>
+          <a class="cta-link" href="/contact/">Tous nos contacts</a>
+        </div>
+      </div>
+{%- include bulles.html %}
+    </div>
+  </section>
+  <script src="/assets/js/aide.js?v=3" defer></script>

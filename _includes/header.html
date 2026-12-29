@@ -6,20 +6,20 @@
       <span class="brand-tile"><svg class="brand-mark" aria-hidden="true"><use href="#fx-mark"/></svg></span>FixNow
     </a>
     <nav class="nav-links" aria-label="Navigation principale">
-      <a href="{{ home }}#services">Services</a>
-      <a href="{{ home }}#comment-ca-marche">Comment ça marche</a>
-      <a href="/prestataires/">Prestataires</a>
+{%- for l in site.data.menu %}
+      <a href="{{ l.url }}"{% if page.url == l.url %} aria-current="page"{% endif %}>{{ l.nom }}</a>
+{%- endfor %}
     </nav>
     <div class="nav-actions">
-      <a class="btn btn-ink" href="#telecharger" data-store="auto">Télécharger</a>
+      <a class="btn btn-ink" href="/download/" data-store="auto">Télécharger</a>
       <!-- Menu sous 960 px : <details> s'ouvre au doigt et au clavier, même sans JavaScript -->
       <details class="menu" id="menu">
         <summary><span class="menu-label">Menu</span><span class="menu-bars" aria-hidden="true"></span></summary>
         <nav class="menu-panel" aria-label="Menu">
-          <a href="{{ home }}#services">Services</a>
-          <a href="{{ home }}#comment-ca-marche">Comment ça marche</a>
-          <a href="/prestataires/">Prestataires</a>
-          <a href="/guides/">Guides</a>
+{%- for l in site.data.menu %}
+          <a href="{{ l.url }}"{% if page.url == l.url %} aria-current="page"{% endif %}>{{ l.nom }}</a>
+{%- endfor %}
+          <a href="/guides/"{% if page.url == "/guides/" %} aria-current="page"{% endif %}>Guides</a>
         </nav>
       </details>
     </div>

@@ -1,0 +1,17 @@
+{%- assign ex = include.exemple | default: site.data.chiffres.exemple %}{% assign choisi = ex.offres | where: "id", ex.choisi | first %}
+      <img class="e-plan" src="/assets/img/plan-telephone.svg" alt="" width="411" height="700">
+      <svg class="e-trajet" viewBox="0 0 411 700"><path d="M120 509 175 298 179 280 185 272 193 249 205 230 208 206 217 192 234 182 263 178 284 186 305 179 321 153 349 159 371 106 387 75"/></svg>
+      <span class="e-moi"><svg viewBox="0 0 24 24"><path fill="#fff" d="m12 3 7 17-7-4-7 4z"/></svg></span>
+      <span class="e-maison"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 3 3 10.5V21h6.5v-6h5v6H21V10.5z"/></svg></span>
+      <div class="e-feuille e-suivi">
+        <span class="e-prise"></span>
+        <p class="e-route"><b>{{ choisi.nom }} est en route</b><span>Suivez son arrivée en direct</span></p>
+        <p class="e-min">{{ choisi.minutes }} min</p>
+        <span class="e-progres"><i></i></span>
+        <div class="e-pro">
+          <img src="/assets/img/visage-{{ choisi.id }}.webp" alt="" width="144" height="144">
+          <p><span>Votre prestataire</span><b>{{ choisi.nom }}</b></p>
+          <i class="e-rond"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm4 6.2a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8zm4 0a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8zm4 0a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8z"/></svg></i>
+        </div>
+        <span class="e-barre"></span>
+      </div>

@@ -1,7 +1,7 @@
 ---
 # Gabarit des guides pratiques (/guides/…/) : tout le contenu vient du front matter de la page.
 # Champs : order, breadcrumb, h1, intro (réponse courte), link_text (lien « Lire aussi » des pages de services),
-# summary (carte de /guides/), updated, date_published, date_modified,
+# summary (carte de /guides/), updated, date_published, date_modified (ou a_publier : voir _data/publication.yml),
 # steps_title, steps_intro, steps (t / p), mistakes (liste), call_title, call (liste),
 # service_url, service_name, box_title, need, pros, the_pro, delay (urgent | planifie), faq_title, faq (q / a).
 # Facultatifs : box_lead (phrase avant le texte de l'encadré), box_note (phrase après),
@@ -22,7 +22,7 @@ layout: base
         </nav>
         <h1 id="hero-title">{{ page.h1 }}</h1>
         <p class="hero-sub">{{ page.intro }}</p>
-        <p class="updated">Dernière mise à jour : {{ page.updated }}</p>
+        <p class="updated">Dernière mise à jour : {% include maj.html %}</p>
       </div>
     </div>
   </section>

@@ -1,0 +1,7 @@
+# Liens du menu principal, dans l'ordre. Le menu à trois traits ajoute les Guides.
+- { nom: "Clients", url: "/clients/" }
+- { nom: "Prestataires", url: "/prestataires/" }
+- { nom: "Sécurité", url: "/securite/" }
+- { nom: "À propos", url: "/a-propos/" }
+- { nom: "Contact", url: "/contact/" }
+- { nom: "Aide", url: "/aide/" }

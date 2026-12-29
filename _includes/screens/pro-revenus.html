@@ -1,0 +1,19 @@
+{%- comment -%} Écran « Revenus », onglet 30 jours. « Gagné » est le montant total, commission non retirée. Barres par semaine : l'app n'a pas été capturée sur cet onglet. {%- endcomment -%}
+{%- assign ex = site.data.chiffres.exemple_electricite %}
+      <div class="p-ecran r-ecran">
+        <span class="r-menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span>
+        <p class="r-titre">Revenus</p>
+        <ul class="r-onglets"><li>Aujourd'hui</li><li>7 jours</li><li class="oui">30 jours</li><li>Total</li></ul>
+        <div class="r-carte">
+          <p>Gagné sur 30 jours</p>
+          <p class="r-montant"><span data-compte>{{ ex.gagne }}</span> DH</p>
+          <p>{{ ex.missions }} missions</p>
+          <div class="r-barres">
+{%- for h in ex.semaines %}
+            <span><i style="height:{{ h }}%"></i>Sem. {{ forloop.index }}</span>
+{%- endfor %}
+          </div>
+          <dl><div><dt>Encaissé en cash</dt><dd>{{ ex.gagne }} DH</dd></div><div><dt>Dû par FixNow</dt><dd>0 DH</dd></div></dl>
+        </div>
+        <div class="r-solde">Solde FixNow<b>{{ ex.solde }}&nbsp;DH</b></div>
+      </div>

@@ -1,0 +1,14 @@
+{%- comment -%} Bandeau final : deux stores, et QR code sur ordinateur. Paramètres : titre, texte. {%- endcomment -%}
+  <section class="section cta-band final" aria-labelledby="final-title">
+    <div class="wrap final-inner">
+      <div>
+        <h2 id="final-title">{{ include.titre }}</h2>
+        <p>{{ include.texte }}</p>
+        {% include stores.html %}
+      </div>
+      <figure class="qr">
+        <img src="/assets/img/qr-telecharger.svg" alt="QR code vers fixnowapp.com/download" width="168" height="168" loading="lazy">
+        <figcaption>Scannez avec votre téléphone</figcaption>
+      </figure>
+    </div>
+  </section>

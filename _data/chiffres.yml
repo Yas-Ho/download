@@ -1,0 +1,67 @@
+# Chiffres publics de FixNow : à changer ici, jamais dans les pages.
+# Un chiffre « À CONFIRMER » n'est affiché sur aucune page tant que l'équipe ne l'a pas validé.
+
+support_minutes: 5         # réponse du support « en général en moins de … minutes »
+arrivee_heures: 1          # arrivée d'un pro « en général en moins de … heure »
+police: 190                # numéro de la police, appelé depuis l'app
+
+# Exemple des écrans dessinés de l'accueil.
+exemple:
+  besoin: "Fuite sous le lavabo"
+  metier: "Plomberie"
+  artisan: "Plombier"
+  numero: "FN-261229-3H6P"
+  offres:
+    - { id: mehdi,   nom: "Mehdi R.",   prix: 90,  minutes: 35, note: "4,5" }
+    - { id: youssef, nom: "Youssef A.", prix: 120, minutes: 8,  note: "4,9" }
+    - { id: karim,   nom: "Karim B.",   prix: 160, minutes: 6,  note: "4,7" }
+  choisi: youssef
+
+# Chat du support, sur /securite/
+support_chat:
+  - { client: true, de: "Salma", texte: "Bonjour, mon prestataire n'est pas arrivé." }
+  - { de: "Équipe FixNow", texte: "Bonjour Salma, on le contacte tout de suite." }
+  - { de: "Équipe FixNow", texte: "Il arrive dans 6 min. On reste avec vous." }
+
+# Chat de /contact/, en boucle (ecrit : l'équipe est en train d'écrire avant ce message), et numéro de réservation de la page
+contact_chat:
+  - { client: true, de: "Hicham", heure: "09:12", texte: "Bonjour, j'ai envoyé mes documents il y a 20 minutes. Tout est bon ?" }
+  - { ecrit: true, de: "Équipe FixNow", heure: "09:14", texte: "Bonjour Hicham. Oui, tout est contrôlé. Votre profil est validé, vous pouvez recevoir des demandes." }
+contact_numero: "FN-261228-7K4M"
+
+# Dessin de l'étoile des notes
+etoile: "m12 2.5 2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.5l-5.9 3.2 1.2-6.6L2.5 9.5l6.6-.9z"
+
+# Exemple de /clients/ : écrans, tableau et reçu. Mots de l'app : le service s'y appelle « Lavage de voiture ».
+exemple_lavage:
+  metier: "Lavage de voiture"
+  recherche: "Recherche de Lavage de voiture"
+  offres:
+    - { id: anas,   nom: "Anas L.",   prix: 50, minutes: 40, note: "4,5", atout: "prix",    mot: "moins cher" }
+    - { id: omar,   nom: "Omar K.",   prix: 65, minutes: 15, note: "4,9", atout: "note",    mot: "mieux noté" }
+    - { id: rachid, nom: "Rachid M.", prix: 80, minutes: 10, note: "4,7", atout: "minutes", mot: "plus rapide" }
+  choisi: omar
+
+# Exemple de /prestataires/ : les trois téléphones, l'écran « Revenus » et le ticket. Le net perçu est calculé avec la commission.
+exemple_electricite:
+  metier: "Électricité"
+  prix: 150
+  minutes: 4
+  demandes:
+    - { client: "Salma T.", initiale: S, quand: "À l'instant",   besoin: "Panne de courant dans la cuisine", km: "1,3", image: prise-ampoule.svg }
+    - { client: "Nadia B.", initiale: N, quand: "Il y a 2 min", besoin: "Installer un lustre au salon",     km: "2,4", image: lustre.svg }
+  numero: "FN-261228-4T8Q"
+  # Écran « Revenus » : montant total, commission non retirée
+  gagne: "6 373"
+  solde: "426,43"              # crédit de 1 000 DH moins 9 % de 6 373 DH (573,57 DH)
+  missions: 42
+  semaines: [62, 84, 73, 100]   # hauteur des barres, en % de la plus haute
+
+# Chiffres de l'accueil et de /prestataires/. Le nombre de métiers disponibles est compté tout seul dans metiers.yml.
+prestataires: 250          # prestataires vérifiés, affiché « +250 ». À CONFIRMER avant publication
+frais_annulation: 0        # DH, pour le client
+commission: 9              # % du prix du service, payé par le prestataire
+credit: 1000               # DH offerts aux nouveaux prestataires, utilisés pour payer la commission
+credit_affiche: "1 000"
+travaux_affiche: "11 000"  # DH de travaux dont la commission est payée par le crédit : 1 000 / 9 %, arrondi
+validation_minutes: 30     # délai maximum de validation d'un dossier. À CONFIRMER la nuit et le week-end

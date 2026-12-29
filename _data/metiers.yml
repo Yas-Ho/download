@@ -1,0 +1,76 @@
+# Métiers FixNow, dans l'ordre affiché. Utilisés par le pied de page, les cartes et la recherche de l'accueil, et le simulateur prestataire.
+# mots : ce que le client peut taper. bientot: true = service annoncé, pas encore disponible.
+
+- nom: "Plomberie"
+  url: /plombier-casablanca/
+  pro: "un plombier"
+  exemples: ["Fuite d'eau", "canalisation bouchée", "robinet, WC"]
+  mots: "fuite eau robinet lavabo évier siphon tuyau canalisation bouché toilettes wc chasse douche baignoire chauffe-eau ballon plombier"
+  icone: '<path d="M3 8h9a4 4 0 0 1 4 4v1"/><path d="M3 5v6"/><path d="M8 8V5M6 5h4"/><path d="M14 13h4"/><path d="M16 17s-1.5 1.8-1.5 3a1.5 1.5 0 0 0 3 0c0-1.2-1.5-3-1.5-3z"/>'
+- nom: "Lavage auto"
+  url: /lavage-auto-domicile-casablanca/
+  pro: "un pro du lavage"
+  exemples: ["Lavage complet", "intérieur", "sièges et tissus"]
+  mots: "laver voiture nettoyage auto intérieur extérieur siège jantes lustrage lavage"
+  icone: '<path d="M4 20v-4l2.2-5h11.6l2.2 5v4z"/><path d="M4 16h16"/><path d="M7 20v1.5M17 20v1.5"/><path d="M9 3s-1.2 1.4-1.2 2.3a1.2 1.2 0 0 0 2.4 0C10.2 4.4 9 3 9 3zM15 3s-1.2 1.4-1.2 2.3a1.2 1.2 0 0 0 2.4 0C16.2 4.4 15 3 15 3z"/>'
+- nom: "Électricité"
+  url: /electricien-casablanca/
+  pro: "un électricien"
+  exemples: ["Panne de courant", "disjoncteur qui saute", "prises"]
+  mots: "courant électricité disjoncteur saute prise interrupteur lumière lampe éclairage tableau court-circuit électricien"
+  icone: '<path d="M13 2 4 14h8l-1 8 9-12h-8l1-8z"/>'
+- nom: "Ménage"
+  url: /femme-de-menage-casablanca/
+  pro: "une aide ménagère"
+  exemples: ["Ménage courant", "grand nettoyage", "repassage"]
+  mots: "ménage nettoyer nettoyage femme de ménage maison vitres repassage linge poussière cuisine après travaux"
+  icone: '<path d="M20 2l-7 9"/><path d="M10.5 9.5l4 4"/><path d="M14.5 13.5c-1.3 3.5-4.5 6.6-9 8.5L2 18.5C3.9 14 7 10.8 10.5 9.5"/><path d="M5.5 22l2.5-4.5M3.6 20.2 7.5 16"/>'
+- nom: "Serrurier"
+  url: /serrurier-casablanca/
+  pro: "un serrurier"
+  exemples: ["Porte claquée", "clés perdues", "changement de serrure"]
+  mots: "porte claquée clé clef perdue cassée bloqué dehors serrure verrou cylindre portail serrurier"
+  icone: '<circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3 20 3"/><path d="M16.5 6.5l3 3M14 9l2 2"/>'
+- nom: "Électroménager"
+  url: /reparation-electromenager-casablanca/
+  pro: "un réparateur"
+  exemples: ["Lave-linge", "réfrigérateur", "four"]
+  mots: "machine à laver lave-linge frigo réfrigérateur congélateur four cuisinière plaque lave-vaisselle sèche-linge hotte micro-ondes appareil panne réparateur"
+  icone: '<rect x="4" y="2.5" width="16" height="19" rx="2.5"/><circle cx="12" cy="13.5" r="4.5"/><path d="M7.5 6h.01M10.5 6h.01"/>'
+- nom: "Peinture"
+  url: /peintre-casablanca/
+  pro: "un peintre"
+  exemples: ["Une pièce", "appartement complet", "murs abîmés"]
+  mots: "peindre peinture mur plafond repeindre humidité fissure enduit façade couleur peintre"
+  icone: '<rect x="2.5" y="3" width="15" height="6" rx="1.5"/><path d="M17.5 6h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2H12a2 2 0 0 0-2 2v1"/><rect x="8.5" y="15" width="3" height="6.5" rx="1"/>'
+- nom: "Menuiserie"
+  url: /menuisier-casablanca/
+  pro: "un menuisier"
+  exemples: ["Porte qui coince", "meuble en kit", "placard, dressing"]
+  mots: "meuble bois porte placard dressing étagère monter montage kit ikea fenêtre volet table chaise menuisier"
+  icone: '<path d="M15 12 6.6 20.4a2.1 2.1 0 0 1-3-3L12 9"/><path d="M17.6 15.4 22 11"/><path d="M21.5 11.5 19.6 9.6A2 2 0 0 1 19 8.2V7l-2.3-2.3A6 6 0 0 0 12.5 3H9l.9.8A6.2 6.2 0 0 1 12 8.4V10l2 2h1.2a2 2 0 0 1 1.4.6l1.9 1.9"/>'
+- nom: "Jardinage"
+  url: /jardinier-casablanca/
+  pro: "un jardinier"
+  exemples: ["Pelouse", "haies", "désherbage"]
+  mots: "jardin pelouse gazon tondre haie tailler arbre plantes désherber arroser terrasse jardinier"
+  icone: '<path d="M7 20h10"/><path d="M12 20c0-4 .5-7 2-10"/><path d="M12 13.5c-3.5.3-6-1.4-7-5.5 3.8-.4 6.3 1.3 7 5.5z"/><path d="M13.6 10.6c.2-3.6 2.4-6 6.4-6.6-.1 4-2.4 6.3-6.4 6.6z"/>'
+- nom: "Déménagement"
+  url: /demenagement-casablanca/
+  pro: "un déménageur"
+  exemples: ["Studio, appartement", "transport d'un meuble"]
+  mots: "déménager déménagement carton transport meuble camion déplacer déménageur"
+  bientot: true
+  icone: '<path d="M21 8 12 3 3 8v8l9 5 9-5V8z"/><path d="m3 8 9 5 9-5M12 13v8"/><path d="m7.5 5.5 9 5"/>'
+- nom: "Mécanique"
+  url: /mecanicien-a-domicile-casablanca/
+  pro: "un mécanicien"
+  exemples: ["Batterie à plat", "crevaison", "vidange"]
+  mots: "voiture batterie démarre pneu crevaison crevé vidange frein moteur voyant garage mécanicien"
+  icone: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9l-3.8 3.8z"/>'
+- nom: "Coiffure"
+  url: /coiffeur-a-domicile-casablanca/
+  pro: "un coiffeur"
+  exemples: ["Coupe", "barbe", "brushing"]
+  mots: "cheveux coupe barbe brushing coiffer mariage enfant coiffeuse coiffeur"
+  icone: '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9"/><path d="M8.1 8.1 12 12M14.5 14.5 20 20"/>'

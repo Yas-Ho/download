@@ -1,0 +1,167 @@
+---
+layout: base
+refonte: true
+title: "Trouver un pro à domicile : mode d'emploi | FixNow"
+description: "Décrivez votre panne, comparez les offres de prestataires vérifiés à Casablanca et Bouskoura, suivez leur arrivée et payez en espèces après le travail."
+jsonld: jsonld/webpage.html
+breadcrumb: "Clients"
+audience: "Particuliers à Casablanca et Bouskoura"
+a_publier: true
+faq:
+  - q: "Dois-je proposer un prix dans ma demande ?"
+    a: "Non. Vous décrivez le besoin, et chaque prestataire vous répond avec son prix. Vous pouvez accepter une offre telle quelle ou faire une contre-offre."
+  - q: "Combien d'offres vais-je recevoir ?"
+    a: "Cela dépend du métier, de l'heure et des prestataires connectés dans votre zone. Une demande précise, avec une photo, les aide à vous répondre avec un prix juste."
+  - q: "Que faire si aucune offre ne me convient ?"
+    a: "Rien ne vous oblige à accepter. Vous pouvez rejeter une offre, faire une contre-offre ou annuler votre demande, sans aucun frais."
+  - q: "Puis-je demander une intervention pour un autre jour ?"
+    a: "Oui. Choisissez « Plus tard » au moment de la demande pour planifier l'intervention, ou « Maintenant » si vous avez besoin d'un pro tout de suite."
+  - q: "Comment donner une précision au prestataire après avoir accepté son offre ?"
+    a: "Écrivez-lui par le chat de l'app : un étage, un code d'entrée, une place pour se garer. Vous suivez aussi son arrivée sur la carte."
+---
+  <!-- EN-TÊTE : à gauche le texte, à droite une demande de lavage sur trois téléphones (mouvement : assets/js/trio.js) -->
+  <section class="hero hero-page parcours-hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <nav class="crumbs" aria-label="Fil d'Ariane">
+          <ol>
+            <li><a href="/">Accueil</a></li>
+            <li aria-current="page">Clients</li>
+          </ol>
+        </nav>
+        <h1 id="hero-title">Comparez les offres, choisissez votre pro</h1>
+        <p class="hero-sub">Vous décrivez votre besoin une seule fois. Des prestataires vérifiés proches de chez vous répondent avec leur prix, et c'est vous qui décidez.</p>
+        {% include stores.html id="telecharger" %}
+      </div>
+{%- assign lavage = site.data.chiffres.exemple_lavage %}
+      <ol class="trio parcours-trio" tabindex="0" aria-label="Une demande de lavage de voiture, en trois étapes">
+        <li>
+          {% include phone.html ecran="lavage" relief=true alt="Écran de l'app : lavage de voiture, 1 voiture, formule Complet, et le bouton Rechercher Lavage de voiture" %}
+          <p class="etape"><span>1</span><b>Lancez</b><span>Tout est prêt, 1&nbsp;clic pour rechercher</span></p>
+        </li>
+        <li>
+          <p class="slogan" aria-hidden="true">comparez, choisissez
+            <svg viewBox="0 0 46 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6c14-2 30 4 36 26"/><path d="M31 27l8 6 3-10"/></svg>
+          </p>
+          {% include phone.html ecran="offres" exemple=lavage relief=true alt="Écran de l'app : trois offres. Anas L., 50 DH, 40 minutes, note 4,5. Omar K., 65 DH, 15 minutes, note 4,9. Rachid M., 80 DH, 10 minutes, note 4,7" %}
+          <p class="etape"><span>2</span><b>Comparez</b><span>Prix, note et temps d'arrivée</span></p>
+        </li>
+        <li>
+          {% include phone.html ecran="suivi" exemple=lavage relief=true alt="Écran de l'app : Omar K. est en route, arrivée dans 15 minutes, avec son trajet sur la carte" %}
+          <p class="etape"><span>3</span><b>Suivez</b><span>Votre pro arrive, en direct sur la carte</span></p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- BIEN DÉCRIRE -->
+  <section class="section" aria-labelledby="decrire-title">
+    <div class="wrap duo">
+      <div>
+        <div class="section-head">
+          <h2 id="decrire-title">Dites ce que vous voyez</h2>
+          <p class="cle"><strong>Lavage, ménage, coiffure : cochez. Pour le reste, décrivez.</strong></p>
+          <p>Pas besoin de connaître la panne. Une demande claire aide les prestataires à proposer un prix juste.</p>
+        </div>
+        <ul class="conseils conseils-icones">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 6h15M4.5 12h15M4.5 18h9"/></svg><div><strong>Le problème</strong><span>Ce qui est bloqué, cassé ou bruyant, et depuis quand.</span></div></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6 10 4h4l1.5 2H19a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><circle cx="12" cy="12.8" r="3.6"/></svg><div><strong>Une photo ou une vidéo</strong><span>Une vue de près et une vue de l'ensemble, avec de la lumière.</span></div></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg><div><strong>Une note vocale</strong><span>Pratique quand c'est plus simple à raconter qu'à écrire.</span></div></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5.3l3.3 2"/></svg><div><strong>Le moment</strong><span>«&nbsp;Maintenant&nbsp;» pour tout de suite, «&nbsp;Plus tard&nbsp;» pour planifier.</span></div></li>
+        </ul>
+      </div>
+      <div class="messages">
+        <div class="message">
+          <p>Une demande trop courte</p>
+          <blockquote>Je suis bloqué dehors, vite !</blockquote>
+        </div>
+        <div class="message message-plein">
+          <p>Une demande claire</p>
+          <blockquote>Porte claquée, mes clés sont à l'intérieur. C'est une porte blindée, elle n'était pas fermée à clé.
+            <span class="joint"><img src="/assets/img/serrure.svg" alt="" width="160" height="160" loading="lazy"><span>Photo de la serrure</span></span>
+            <span class="joint joint-vocal"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l10.5-6.5z"/></svg><svg aria-hidden="true" class="onde" viewBox="0 0 150 30" preserveAspectRatio="none"><path d="M3 12v6M9 8v14M15 11v8M21 4v22M27 9v12M33 2v26M39 7v16M45 12v6M51 6v18M57 3v24M63 10v10M69 5v20M75 12v6M81 8v14M87 2v26M93 7v16M99 11v8M105 5v20M111 9v12M117 12v6M123 7v16M129 10v10M135 4v22M141 11v8M147 13v4"/></svg><span>Note vocale 0:08</span></span>
+          </blockquote>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPARER -->
+  <section class="section steps-section" aria-labelledby="comparer-title">
+    <div class="wrap compare-duo">
+      <div class="section-head">
+        <h2 id="comparer-title">Trois offres, trois façons de choisir</h2>
+        <p>La moins chère, la mieux notée ou la plus rapide : FixNow ne choisit pas à votre place.</p>
+      </div>
+      <div class="compare">
+        <table>
+          <thead>
+            <tr><th scope="col">Prestataire</th><th scope="col">Prix</th><th scope="col">Arrivée</th><th scope="col">Note</th></tr>
+          </thead>
+          <tbody>
+{%- for o in lavage.offres %}
+            <tr>
+              <th scope="row"><img src="/assets/img/visage-{{ o.id }}.webp" alt="" width="144" height="144" loading="lazy">{{ o.nom }}</th>
+              <td{% if o.atout == "prix" %} class="fort"{% endif %}>{{ o.prix }} DH{% if o.atout == "prix" %}<small>{{ o.mot }}</small>{% endif %}</td>
+              <td{% if o.atout == "minutes" %} class="fort"{% endif %}>{{ o.minutes }} min{% if o.atout == "minutes" %}<small>{{ o.mot }}</small>{% endif %}</td>
+              <td{% if o.atout == "note" %} class="fort"{% endif %}>{{ o.note }}{% if o.atout == "note" %}<small>{{ o.mot }}</small>{% endif %}</td>
+            </tr>
+{%- endfor %}
+          </tbody>
+        </table>
+        <p class="apres"><strong>Un prix vous semble trop haut ?</strong> Faites une contre-offre : le prestataire est libre de l'accepter ou non.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAIEMENT, ANNULATION, REÇU -->
+  <section class="section lueur on-dark" aria-labelledby="paiement-title">
+    {% include glow.html %}
+    <div class="wrap paiement">
+      <div>
+        <h2 id="paiement-title">Le prix est connu avant, vous payez après</h2>
+        <ul class="faits">
+          <li><h3>En espèces, une fois le travail terminé</h3><p>Vous réglez directement le prestataire, au prix de l'offre que vous avez acceptée.</p></li>
+          <li><h3>Annulation gratuite, à tout moment</h3><p>FixNow ne facture aucun frais. Si vous avez un empêchement, prévenez votre prestataire au plus tôt par le chat. Si le travail a déjà commencé, <a href="/cgu/">l'article 9 des CGU</a> s'applique.</p></li>
+          <li><h3>Un reçu à imprimer ou à partager</h3><p>Chaque intervention est enregistrée avec son numéro de réservation. Imprimez votre reçu ou partagez-le depuis l'app.</p></li>
+        </ul>
+      </div>
+      <div class="recu-scene papier" id="recu"><div class="papier-bloc"><i class="recu-fente"></i><div class="papier-feuilles">
+        <i class="papier-ombre"></i><i class="papier-tranche decoupe"></i><i class="papier-tranche decoupe"></i>
+        <div class="recu decoupe">
+        <p class="recu-tete">FixNow</p>
+        <dl>
+          <div><dt>Réservation</dt><dd>FN-261228-7K4M</dd></div>
+          <div><dt>Service</dt><dd>{{ lavage.metier }}</dd></div>
+          <div><dt>Demande</dt><dd>1 voiture · Complet</dd></div>
+          <div><dt>Prestataire</dt><dd>Omar K.</dd></div>
+          <div><dt>Paiement</dt><dd>Espèces</dd></div>
+          <div class="total"><dt>Total payé</dt><dd>65 DH</dd></div>
+        </dl>
+        </div>
+      </div></div></div>
+    </div>
+  </section>
+
+  <!-- RENVOI SÉCURITÉ -->
+  <section class="section" aria-labelledby="renvoi-title">
+    <div class="wrap">
+      <div class="renvoi">
+        <img src="/assets/img/illustrations/visage.webp" alt="" width="426" height="428" loading="lazy">
+        <div>
+          <h2 id="renvoi-title">Vous connaissez le visage à attendre</h2>
+          <p>Photo de profil, documents contrôlés, partage avec un proche : tout ce qui vous protège, avant, pendant et après l'intervention.</p>
+        </div>
+        <a class="btn btn-ink" href="/securite/">Voir la sécurité</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="faq-large steps-section">
+{% include faq.html title="Questions de clients" %}
+  </div>
+
+{% include bloc-telecharger.html titre="Décrivez votre besoin, les pros vous répondent" texte="L'application est gratuite pour les clients : vous ne payez que le prix convenu avec le prestataire." %}
+
+  <script src="/assets/js/trio.js?v=1" defer></script>
+  <script src="/assets/js/clients.js?v=1" defer></script>

@@ -1,0 +1,106 @@
+---
+layout: base
+refonte: true
+style: contact
+title: "Contacter FixNow : e-mail et réseaux sociaux"
+description: "Une question ou un problème avec une intervention à Casablanca ou Bouskoura ? Écrivez à l'équipe FixNow par e-mail, Instagram, Facebook ou LinkedIn."
+jsonld: jsonld/webpage.html
+webpage_type: ContactPage
+breadcrumb: "Contact"
+a_publier: true
+---
+{%- assign c = site.data.chiffres %}
+  <!-- EN-TÊTE : le chat du support en boucle, et quatre cartes reliées au téléphone (assets/js/contact.js) -->
+  <section class="hero hero-page contact-hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <nav class="crumbs" aria-label="Fil d'Ariane">
+          <ol>
+            <li><a href="/">Accueil</a></li>
+            <li aria-current="page">Contact</li>
+          </ol>
+        </nav>
+        <h1 id="hero-title">Écrivez à l'équipe FixNow</h1>
+        <p class="hero-sub">Nous répondons en général en moins de {{ c.support_minutes }} minutes.</p>
+        <div class="contact-ecrire">
+          <a class="btn btn-ink btn-lg" href="mailto:equipe.fixnow@gmail.com">equipe.fixnow@gmail.com</a>
+          <button class="btn btn-lg contact-copier" id="copier" type="button" data-adresse="equipe.fixnow@gmail.com" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-copie" d="M9 9h10.5v11.500H9zM15 9V4.500H4.500V16H9"/><path class="i-fait" d="m5 12.5 4.5 4.500L19 7.5"/></svg><span>Copier l'adresse</span></button>
+          <span class="invisible" id="copie-etat" role="status"></span>
+        </div>
+        <p class="contact-app"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M11 18.500h2"/></svg><span>Déjà dans l'app ? Ouvrez «&nbsp;Aide&nbsp;» pour parler à l'équipe.</span></p>
+      </div>
+      <div class="contact-tel" id="contact-tel">
+        <span class="garde-halo" aria-hidden="true"></span><span class="halo-fondu" aria-hidden="true"><i></i></span>
+        <div class="trio solo">{% include phone.html ecran="support" chat=c.contact_chat relief=true alt="Chat du support dans l'app. Hicham, 09:12 : « Bonjour, j'ai envoyé mes documents il y a 20 minutes. Tout est bon ? » L'équipe FixNow écrit, puis répond à 09:14 : « Bonjour Hicham. Oui, tout est contrôlé. Votre profil est validé, vous pouvez recevoir des demandes. »" %}</div>
+        <p class="canal-app">Chat dans l'app</p>
+        <ul class="canaux" aria-label="Nous écrire">
+          <li><i class="canal-fil" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 0C50 0 50 100 100 100"/></svg><i><i></i></i></i><a href="https://www.instagram.com/fixnow.app/" rel="noopener" target="_blank"><img src="/assets/img/logos/instagram.svg" alt="" width="34" height="34"><span><strong>Instagram</strong> <small>@fixnow.app</small></span></a></li>
+          <li><i class="canal-fil" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 0C50 0 50 100 100 100"/></svg><i><i></i></i></i><a href="https://www.facebook.com/fixnow.officiel" rel="noopener" target="_blank"><img src="/assets/img/logos/facebook.svg" alt="" width="34" height="34"><span><strong>Facebook</strong> <small>fixnow.officiel</small></span></a></li>
+          <li><i class="canal-fil" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 0C50 0 50 100 100 100"/></svg><i><i></i></i></i><a href="mailto:equipe.fixnow@gmail.com"><img src="/assets/img/logos/gmail.svg" alt="" width="34" height="34" class="logo-mail"><span><strong>E-mail</strong> <small>equipe.fixnow@gmail.com</small></span></a></li>
+          <li><i class="canal-fil" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 0C50 0 50 100 100 100"/></svg><i><i></i></i></i><a href="https://www.linkedin.com/company/112291596/" rel="noopener" target="_blank"><img src="/assets/img/logos/linkedin.svg" alt="" width="34" height="34"><span><strong>LinkedIn</strong> <small>FixNow app</small></span></a></li>
+        </ul>
+        <button type="button" class="visite-pause" aria-label="Mettre le chat en pause" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p-pause" d="M9 6v12M15 6v12"/><path class="p-lecture" d="M8.5 5.5v13l10-6.500z"/></svg></button>
+      </div>
+      <script>if (window.IntersectionObserver && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.getElementById("contact-tel").classList.add("attente");</script>
+    </div>
+  </section>
+
+  <!-- TROIS FAÇONS D'ÉCRIRE -->
+  <section class="section" aria-labelledby="choix-title">
+    <div class="wrap">
+      <div class="section-head"><h2 id="choix-title">Choisissez comment nous écrire</h2></div>
+      <ul class="voies">
+        <li class="voie voie-app">
+          <h3>Dans l'app</h3>
+          <p>Ouvrez «&nbsp;Aide&nbsp;» et parlez directement à l'équipe.</p>
+          <span class="voie-badge">Le plus rapide</span>
+          <div class="voie-image voie-bulles" aria-hidden="true"><span>Bonjour, j'ai une question.</span><span><svg><use href="#fx-mark"/></svg>Bonjour ! On vous écoute.</span></div>
+          <a class="btn btn-ink btn-lg" href="/download/" data-store="auto">Télécharger l'app</a>
+        </li>
+        <li class="voie">
+          <h3>Par e-mail</h3>
+          <p>Ajoutez votre numéro de réservation.</p>
+          <div class="voie-image enveloppe" aria-hidden="true"><i class="env-dos"></i><span class="env-ticket"><b>FixNow</b>{{ c.contact_numero }}</span><svg viewBox="0 0 220 112" preserveAspectRatio="none"><path class="env-face" d="M0 0 110 66 220 0V98a14 14 0 0 1-14 14H14A14 14 0 0 1 0 98z"/><path class="env-pli" d="M5 108 88 53M215 108 132 53"/></svg></div>
+          <a class="btn btn-ink btn-lg" href="mailto:equipe.fixnow@gmail.com">Écrire un e-mail</a>
+        </li>
+        <li class="voie">
+          <h3>Sur les réseaux</h3>
+          <ul class="voie-reseaux">
+            <li><a href="https://www.instagram.com/fixnow.app/" rel="noopener" target="_blank"><img src="/assets/img/logos/instagram.svg" alt="" width="46" height="46"><span><strong>Instagram</strong> @fixnow.app</span></a></li>
+            <li><a href="https://www.facebook.com/fixnow.officiel" rel="noopener" target="_blank"><img src="/assets/img/logos/facebook.svg" alt="" width="46" height="46"><span><strong>Facebook</strong> fixnow.officiel</span></a></li>
+            <li><a href="https://www.linkedin.com/company/112291596/" rel="noopener" target="_blank"><img src="/assets/img/logos/linkedin.svg" alt="" width="46" height="46"><span><strong>LinkedIn</strong> FixNow app</span></a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- UN MESSAGE DÉJÀ RÉDIGÉ : trois parties surlignées, chacune avec sa légende -->
+  <section class="section modele" aria-labelledby="utile-title">
+    <div class="wrap modele-inner">
+      <div class="modele-texte">
+        <h2 id="utile-title">Pour une réponse plus rapide</h2>
+        <p>Dites-nous l'essentiel dès le premier message.</p>
+        <a class="btn btn-ink btn-lg" href="mailto:equipe.fixnow@gmail.com?subject=Demande%20%C3%A0%20l%27%C3%A9quipe%20FixNow&amp;body=Num%C3%A9ro%20de%20r%C3%A9servation%20(FN-%E2%80%A6)%20%3A%20%0D%0A%0D%0ACe%20qui%20s%27est%20pass%C3%A9%20%3A%20%0D%0A%0D%0AVotre%20profil%20(client%2C%20prestataire%20ou%20agence)%20%3A%20%0D%0A">Écrire avec ce modèle</a>
+      </div>
+      <div class="courriel" id="courriel">
+        <p class="courriel-barre">Nouveau message<span aria-hidden="true"><i></i><i></i><i></i></span></p>
+        <p class="courriel-ligne"><span>À</span>equipe.fixnow@gmail.com</p>
+        <div class="courriel-ligne repere-ligne"><span>Objet</span><mark>{{ c.contact_numero }}</mark><p class="legende"><span>Votre numéro de réservation</span></p></div>
+        <div class="courriel-corps">
+          <p>Bonjour,</p>
+          <div class="repere-ligne"><mark>Le robinet fuit encore après l'intervention.</mark><p class="legende"><span>Ce qui s'est passé</span></p></div>
+          <div class="repere-ligne"><mark class="courriel-photo"><img src="/assets/img/fuite-lavabo.svg" alt="Photo jointe : un robinet qui fuit" width="160" height="160" loading="lazy"></mark><p class="legende"><span>Une photo, si elle aide</span></p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AILLEURS SUR LE SITE -->
+  <section class="section" aria-label="Autres pages utiles">
+    <ul class="wrap suites">
+      <li><a href="/aide/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.300a2.8 2.8 0 1 1 4 2.600c-.8.4-1.3 1-1.3 1.900M12 16.800v.01"/></svg><strong>Votre question est <span class="lie">peut-être</span> déjà dans l'aide</strong><svg class="suite-fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg></a></li>
+      <li><a class="suite-pro" href="/prestataires/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.8 5.200a4.5 4.5 0 0 0-5.7 5.700L3.5 16.500a2.1 2.1 0 0 0 3 3l5.6-5.600a4.5 4.5 0 0 0 5.7-5.700l-2.7 2.7-2.5-.5-.5-2.500z"/></svg><strong>Vous êtes artisan ?</strong><svg class="suite-fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg></a></li>
+    </ul>
+  </section>
+  <script src="/assets/js/contact.js?v=2" defer></script>

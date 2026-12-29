@@ -1,0 +1,10 @@
+{%- comment -%} Date affichée après « Dernière mise à jour » : celle de _data/publication.yml en toutes lettres, sinon celle de la page (updated). {%- endcomment -%}
+{%- if page.a_publier -%}
+{%- assign maj_date = site.data.publication.date | split: "-" -%}
+{%- assign maj_mois = "janvier,février,mars,avril,mai,juin,juillet,août,septembre,octobre,novembre,décembre" | split: "," -%}
+{%- assign maj_jour = maj_date[2] | plus: 0 -%}
+{%- assign maj_rang = maj_date[1] | minus: 1 -%}
+{{ maj_jour }}{% if maj_jour == 1 %}er{% endif %} {{ maj_mois[maj_rang] }} {{ maj_date[0] }}
+{%- else -%}
+{{ page.updated }}
+{%- endif -%}

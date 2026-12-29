@@ -46,7 +46,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
 
 /* ---------- Logo ---------- */
-.brand { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; font-weight: 800; font-size: 1.25rem; letter-spacing: -0.035em; }
+.brand { min-height: 44px; display: inline-flex; align-items: center; gap: 9px; text-decoration: none; font-weight: 800; font-size: 1.25rem; letter-spacing: -0.035em; }
 .brand-mark { width: 22px; height: 28px; flex: none; }
 /* Logo de la barre de navigation : icône de l'app en relief, façon « liquid glass » (dégradé, reflet, bord lumineux, ombre portée).
    L'ombre détache la tuile du hero jaune ; elle reste identique sur la navbar blanche. */
@@ -84,7 +84,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .nav-inner { height: var(--nav-h); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .nav-links { display: none; gap: 28px; font-weight: 600; font-size: .9375rem; }
 .nav-links a { text-decoration: none; padding: 6px 0; border-bottom: 2px solid transparent; }
-.nav-links a:hover { border-bottom-color: currentColor; }
+.nav-links a:hover, .nav-links a[aria-current] { border-bottom-color: currentColor; }
 .nav-actions { display: flex; align-items: center; gap: 8px; }
 
 /* Menu sous 960 px */
@@ -110,6 +110,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 .menu-panel a { display: flex; align-items: center; min-height: 52px; font-weight: 700; text-decoration: none; border-top: 1px solid var(--line); }
 .menu-panel a:first-child { border-top: 0; }
+.menu-panel a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
 .menu-panel a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .menu-panel a:focus-visible { outline-offset: -3px; }
 
@@ -154,10 +155,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .store strong { font-size: 1.125rem; font-weight: 700; letter-spacing: -0.02em; }
 .stores.android-first .store-android { order: -1; }
 
-.direct { margin-top: 16px; display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: .9375rem; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+.direct { margin-top: 6px; min-height: 44px; display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: .9375rem; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
 .direct svg { width: 18px; height: 18px; }
 
-/* Phone mockup */
+/* Téléphone */
 .stage { position: relative; display: flex; justify-content: center; padding-top: 34px; }
 .slogan {
   position: absolute; z-index: 2; top: 0; left: 50%; transform: translateX(-148px) rotate(-6deg);
@@ -324,7 +325,7 @@ video.screen-map { height: 63%; object-fit: cover; object-position: center top; 
 .faq-item summary {
   list-style: none; cursor: pointer;
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  padding: 22px 0; font-weight: 700; font-size: 1.0625rem; letter-spacing: -0.015em; line-height: 1.35;
+  padding: 22px 0; font-weight: 700; font-size: 1.0625rem; letter-spacing: -0.015em; line-height: 1.35; text-wrap: pretty;
 }
 .faq-item summary::-webkit-details-marker { display: none; }
 .faq-item summary:focus-visible { outline-offset: 0; }
@@ -342,19 +343,28 @@ video.screen-map { height: 63%; object-fit: cover; object-position: center top; 
 /* Footer */
 .footer { background: var(--ink); color: var(--paper); padding: 64px 0 40px; }
 .footer-top { display: grid; gap: 36px; }
-.footer .brand { color: var(--yellow); font-size: 1.5rem; gap: 12px; }
-.footer .brand-tile { width: 46px; height: 46px; border-radius: 13px; }
-.footer .brand-tile .brand-mark { width: 23px; height: 29px; }
-.footer-slogan { margin-top: 10px; font-family: var(--hand); font-size: 1.75rem; color: #E8E8E8; transform: rotate(-3deg); transform-origin: left; display: inline-block; }
+.footer .brand { justify-self: start; color: var(--yellow); font-size: 1.875rem; gap: 18px; }
+/* Logo en relief, le même que sur /a-propos/ (script dans _includes/footer.html) */
+.footer-logo { --c: 72px; --tx: 0; --ty: 0; --a: 0deg; position: relative; flex: none; width: var(--c); height: var(--c); perspective: calc(var(--c) * 6); }
+.footer-logo > span { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotate3d(calc(var(--ty) * -1), var(--tx), 0, var(--a)); }
+.footer-logo i, .footer-logo b { position: absolute; inset: 0; border-radius: 24%; }
+.footer-logo i { --n: 1; background: #A87A0C; transform: translateZ(calc(var(--c) * -.022 * var(--n))); }
+.footer-logo i:nth-child(1) { --n: 8; } .footer-logo i:nth-child(2) { --n: 7; } .footer-logo i:nth-child(3) { --n: 6; } .footer-logo i:nth-child(4) { --n: 5; } .footer-logo i:nth-child(5) { --n: 4; } .footer-logo i:nth-child(6) { --n: 3; } .footer-logo i:nth-child(7) { --n: 2; }
+.footer-logo b { display: grid; place-items: center; background: radial-gradient(circle at calc(50% - var(--tx) * 42%) calc(30% - var(--ty) * 42%), #FFDD78, rgba(255,221,120,0) 72%), #EDB526; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.4); color: var(--ink); }
+.footer-logo svg { width: 56%; height: 62%; }
+@media (hover: none), (prefers-reduced-motion: reduce) { .footer-logo { --tx: -.72; --ty: .5; --a: 24deg; } }
 .footer .stores { margin-top: 0; }
 .footer .store { background: #1E1E1E; box-shadow: inset 0 0 0 1px #333; }
 .footer .store:hover { background: #2a2a2a; }
-.footer-cols { display: grid; grid-template-columns: 1fr; gap: 28px; }
-.footer-cols h3 { font-size: .875rem; font-weight: 700; color: var(--gray-dark); letter-spacing: 0; margin-bottom: 12px; }
-.footer-cols li + li { margin-top: 10px; }
-.footer-cols a { text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; }
-.footer-cols a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.footer-cols svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.footer a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.footer .store:hover, .footer .brand:hover { text-decoration: none; }
+.footer-liens { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 0 20px; }
+.footer-liens a, .footer-cols a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; text-decoration: none; font-weight: 600; font-size: 1rem; }
+.footer-liens svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.footer-cols { margin-top: 28px; padding-top: 32px; border-top: 1px solid #262626; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; }
+.footer-cols h3 { font-size: .875rem; font-weight: 700; color: var(--gray-dark); letter-spacing: 0; margin-bottom: 4px; }
+.footer-services { grid-column: 1 / -1; order: 1; }
+.footer-services ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; }
 .footer-bottom { margin-top: 48px; padding-top: 22px; border-top: 1px solid #262626; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: .875rem; color: var(--gray-dark); }
 
 /* Sticky mobile download bar */
@@ -385,7 +395,8 @@ video.screen-map { height: 63%; object-fit: cover; object-position: center top; 
   .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
   .tile { flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 20px; min-height: 128px; padding: 18px; }
   .tile svg { width: 28px; height: 28px; }
-  .footer-cols { grid-template-columns: repeat(3, auto); justify-content: start; gap: 64px; }
+  .footer-cols { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .footer-services ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
 /* ---------- ≥ 960px : desktop ---------- */
@@ -404,7 +415,7 @@ video.screen-map { height: 63%; object-fit: cover; object-position: center top; 
   .phone { width: 320px; height: 657px; margin-bottom: 56px; }
   .slogan { transform: translateX(-178px) rotate(-6deg); font-size: 2.25rem; }
   .slogan svg { top: 18px; }
-  .section { padding: 120px 0; }
+  .section { padding: 104px 0; }
   .about { padding-top: 104px; }
   .about + .services { padding-top: 72px; }
   .grid { grid-template-columns: repeat(6, 1fr); }
@@ -415,6 +426,10 @@ video.screen-map { height: 63%; object-fit: cover; object-position: center top; 
   .pros-inner { grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
   .footer-top { grid-template-columns: 1fr auto; align-items: start; }
   .footer .store { flex: none; }
+  .footer-liens a, .footer-cols a { min-height: 36px; }
+  .footer-cols { grid-template-columns: 1fr 1fr 1.7fr 1.15fr .8fr; gap: 40px; }
+  .footer-services { grid-column: auto; order: 0; }
+  .footer-services ul { grid-template-columns: repeat(2, auto); justify-content: space-between; }
   .dock { display: none; }
 }
 @media (max-width: 959px) { body.has-dock { padding-bottom: 84px; } }
@@ -438,6 +453,9 @@ video.screen-map { height: 63%; object-fit: cover; object-position: center top; 
 .tile:focus-within { outline: 3px solid var(--ink); outline-offset: 3px; }
 .tile:has(.tile-link) { transition: background-color .15s ease; }
 .tile:has(.tile-link):hover { background: #E6E6E6; }
+.bientot { display: inline-block; padding: 4px 8px; border-radius: 99px; background: var(--yellow); color: var(--ink); font-size: .75rem; font-style: normal; font-weight: 700; line-height: 1.1; letter-spacing: 0; white-space: nowrap; }
+.tile-bientot { flex-wrap: wrap; }
+.bientot-grand { padding: 9px 14px; background: var(--ink); color: var(--paper); font-size: .9375rem; }
 /* Petite flèche, identique sur toutes les tuiles cliquables, dans le coin en haut à droite (au-dessus du texte : les mots longs comme « Électroménager » ne la chevauchent pas) */
 .tile:has(.tile-link)::after {
   content: ""; position: absolute; right: 8px; top: 8px; width: 12px; height: 12px;
@@ -452,10 +470,15 @@ video.screen-map { height: 63%; object-fit: cover; object-position: center top; 
 .hero-page .hero-inner { padding-bottom: 56px; }
 .hero-page h1 { max-width: 14ch; }
 .hero-page .hero-sub { max-width: 40rem; }
-.crumbs { margin-bottom: 18px; }
-.crumbs ol { display: flex; flex-wrap: wrap; gap: 6px; font-size: .875rem; font-weight: 600; }
-.crumbs li + li::before { content: "›"; margin-right: 6px; opacity: .55; }
-.crumbs a { text-decoration: underline; text-underline-offset: 3px; }
+/* Fil d'Ariane : discret, au même espace du titre sur toutes les pages (assez pour les accents de « À propos » et « Écrivez »).
+   Brun sur le jaune du haut de page : contraste 4,75. Le trait n'apparaît qu'au survol et au focus.
+   La zone à toucher fait 44 px de haut grâce à ::after, sans agrandir le texte ni déplacer la page. */
+.crumbs { margin-bottom: 30px; }
+.crumbs ol { display: flex; flex-wrap: wrap; gap: 6px; font-size: .8125rem; font-weight: 500; color: #5e4c13; }
+.crumbs li + li::before { content: "›"; margin-right: 6px; opacity: .6; }
+.crumbs a { position: relative; text-decoration: none; text-underline-offset: 3px; }
+.crumbs a:hover, .crumbs a:focus-visible { text-decoration: underline; }
+.crumbs a::after { content: ""; position: absolute; inset: -14px -3px; }
 
 /* Cartes de contenu (problèmes courants, zone et délai) */
 .cards { margin-top: 32px; display: grid; gap: 12px; }
@@ -470,7 +493,7 @@ video.screen-map { height: 63%; object-fit: cover; object-position: center top; 
 .cta-band h2 { font-size: clamp(2rem, 7.4vw, 3.25rem); }
 .cta-band p { margin-top: 14px; max-width: 36rem; color: #2b2410; font-size: 1.0625rem; }
 .cta-actions { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
-.cta-link { font-weight: 700; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+.cta-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
 /* Pages de texte (/a-propos/, /confidentialite/, /cgu/) */
 .hero-text .hero-inner { padding-bottom: 48px; }
 .hero-text h1 { font-size: clamp(2.2rem, 8.4vw, 3.6rem); max-width: 20ch; }
@@ -490,7 +513,7 @@ video.screen-map { height: 63%; object-fit: cover; object-position: center top; 
 
 /* Lien vers /prestataires/ en bas des pages de services */
 .cta-band .cta-pro { margin-top: 26px; padding-top: 18px; border-top: 1px solid rgba(10,10,10,.15); font-size: .9375rem; font-weight: 600; }
-.cta-pro a { text-decoration: underline; text-underline-offset: 3px; }
+.cta-pro a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 3px; }
 
 /* Page /prestataires/ : crédit de bienvenue dans le hero, sous-titre de section */
 .hero-credit { margin-top: 18px; display: inline-flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 12px; background: rgba(10,10,10,.08); font-size: .9375rem; font-weight: 700; max-width: 40rem; }
@@ -545,10 +568,43 @@ video.screen-map { height: 63%; object-fit: cover; object-position: center top; 
 @media (max-width: 430px) { .tile { gap: 8px; padding: 12px 10px; font-size: .875rem; } }
 @media (min-width: 600px) and (max-width: 767px) {
   .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .footer-cols { gap: 20px; } /* téléphone tourné : le pied de page ne fait plus défiler la page */
 }
 @media (max-width: 389px) { .tile { flex-direction: column; align-items: flex-start; justify-content: center; } }
 @media (max-width: 340px) {
   .nav .brand { gap: 6px; font-size: 1.125rem; }
   .nav .btn { padding: 0 9px; font-size: .8125rem; }
+}
+
+/* Fenêtre « Télécharger » (ordinateur et appareil inconnu) */
+.modale { width: min(520px, calc(100vw - 32px)); max-height: calc(100vh - 32px); padding: 0; border: 0; border-radius: 28px; background: var(--paper); color: var(--ink); box-shadow: 0 40px 90px -20px rgba(0,0,0,.6); }
+.modale::backdrop { background: rgba(10,10,10,.6); }
+.modale-corps { position: relative; padding: 36px 24px 28px; }
+.modale h2 { font-size: 1.75rem; padding-right: 48px; }
+.modale-fermer { position: absolute; top: 20px; right: 20px; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 12px; background: var(--mist); color: var(--ink); cursor: pointer; }
+.modale-fermer:hover { background: var(--line); }
+.modale-fermer svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }
+.modale-qr { display: none; }
+.modale .stores { margin-top: 24px; }
+.modale .store { max-width: none; }
+@media (min-width: 600px) {
+  .modale-corps { padding: 40px; }
+  .modale-qr { margin-top: 24px; padding: 20px; display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: center; border-radius: 22px; background: var(--yellow); font-weight: 600; line-height: 1.4; }
+  .modale-qr img { width: 170px; height: 170px; border-radius: 14px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .modale[open] { animation: modale-ouvre .22s cubic-bezier(.2,.8,.2,1); }
+  @keyframes modale-ouvre { from { opacity: 0; transform: translateY(14px) scale(.98); } }
+}
+
+/* Ordinateur : la droite des pages n'est plus vide. Plan des rues de Casablanca dans les en-têtes, titre de FAQ à gauche des questions. */
+@media (min-width: 960px) {
+  .hero-page { position: relative; }
+  .hero-page > .wrap { position: relative; }
+  .hero-page::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(90deg, rgba(10,10,10,0) 42%, rgba(10,10,10,.3) 78%);
+    -webkit-mask: url("/assets/img/rues-casablanca.svg") 50% 42% / cover no-repeat; mask: url("/assets/img/rues-casablanca.svg") 50% 42% / cover no-repeat;
+  }
+  #faq > .wrap:not(.aide) { display: grid; grid-template-columns: .8fr 1.2fr; gap: 72px; align-items: start; }
+  #faq > .wrap > .faq-list { margin-top: 0; max-width: none; }
 }

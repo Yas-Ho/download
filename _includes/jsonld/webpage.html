@@ -4,8 +4,8 @@
       "url": "{{ site.url }}{{ page.url }}",
       "name": {{ page.title | jsonify }},
       "description": {{ page.description | jsonify }},
-      "inLanguage": "fr-MA",{% if page.date_modified %}
-      "dateModified": {{ page.date_modified | jsonify }},{% endif %}
+      "inLanguage": "fr-MA",{% assign modif = page.date_modified %}{% if page.a_publier %}{% assign modif = site.data.publication.date %}{% endif %}{% if modif %}
+      "dateModified": {{ modif | jsonify }},{% endif %}
       "isPartOf": { "@id": "https://fixnowapp.com/#website" },
       "about": { "@id": "https://fixnowapp.com/#organization" },{% if page.audience %}
       "audience": { "@type": "Audience", "audienceType": {{ page.audience | jsonify }} },{% endif %}

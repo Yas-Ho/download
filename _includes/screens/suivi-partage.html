@@ -1,0 +1,19 @@
+{%- comment -%} Suivi avec le bouton « Partager ». Plan recadré : le trajet entier tient au-dessus de la fiche du bas. {%- endcomment -%}
+{%- assign ex = site.data.chiffres.exemple %}{% assign choisi = ex.offres | where: "id", ex.choisi | first %}
+      <img class="e-plan" src="/assets/img/plan-trajet.svg" alt="" width="411" height="700" loading="lazy">
+      <svg class="e-trajet" viewBox="0 0 411 700"><path d="M106 533 150 359 152 357 153 354 155 353 156 351 161 335 170 321 172 315 173 303 175 297 179 292 185 288 192 285 202 282 214 282 230 287 239 286 246 282 251 277 258 263 279 267 296 227 308 203 310 204 312 200"/></svg>
+      <span class="e-moi" style="--ex:106;--ey:533"><svg viewBox="0 0 24 24"><path fill="#fff" d="m12 3 7 17-7-4-7 4z"/></svg></span>
+      <span class="e-maison" style="--ex:312;--ey:200"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 3 3 10.5V21h6.5v-6h5v6H21V10.5z"/></svg></span>
+      <div class="e-feuille e-suivi s-suivi">
+        <span class="e-prise"></span>
+        <p class="e-route"><b>{{ choisi.nom }} est en route</b><span>Suivez son arrivée en direct</span></p>
+        <p class="e-min">{{ choisi.minutes }} min</p>
+        <span class="e-progres"><i></i></span>
+        <div class="e-pro">
+          <img src="/assets/img/visage-{{ choisi.id }}.webp" alt="" width="144" height="144" loading="lazy">
+          <p><span>Votre prestataire</span><b>{{ choisi.nom }}</b></p>
+          <i class="e-rond"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm4 6.2a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8zm4 0a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8zm4 0a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8z"/></svg></i>
+        </div>
+        <span class="s-partager"><svg viewBox="0 0 24 24"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8M5 12.5V20h14v-7.5"/></svg>Partager</span>
+        <span class="e-barre"></span>
+      </div>

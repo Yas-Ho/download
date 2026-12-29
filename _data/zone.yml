@@ -16,3 +16,23 @@ quartiers:
   - "Aïn Sebaâ"
   - "Hay Mohammadi"
   - "Sidi Moumen"
+
+# Vraies coordonnées des quartiers (OpenStreetMap) sur assets/img/carte-casablanca.webp, en % (x, y).
+# cote : côté du nom (g gauche, d droite, b dessous, h dessus). cle : nom toujours affiché sur mobile, les autres au toucher.
+carte:
+  - { nom: "Bourgogne", x: 39.1, y: 21.6, cote: h }
+  - { nom: "Racine", x: 39.5, y: 25.5, cote: bg }
+  - { nom: "Gauthier", x: 42.7, y: 25.4, cote: d }
+  - { nom: "Anfa", x: 32.2, y: 25.8, cote: g }
+  - { nom: "Aïn Diab", x: 25.7, y: 29.1, cote: g, cle: true }
+  - { nom: "Maârif", x: 40.7, y: 29.8, cote: d, cle: true }
+  - { nom: "CIL", x: 34.1, y: 32.9, cote: d }
+  - { nom: "Hay Hassani", x: 27.5, y: 33.9, cote: g, cle: true }
+  - { nom: "Casa Anfa (CFC)", x: 33.3, y: 36.9, cote: g }
+  - { nom: "Oasis", x: 40.2, y: 38.8, cote: d }
+  - { nom: "Californie", x: 44.1, y: 46.5, cote: d }
+  - { nom: "Sidi Maârouf (Casanearshore)", x: 37.7, y: 51.9, cote: d, cle: true }
+  - { nom: "Hay Mohammadi", x: 66.0, y: 27.9, cote: b }
+  - { nom: "Aïn Sebaâ", x: 71.7, y: 18.4, cote: d, cle: true }
+  - { nom: "Sidi Moumen", x: 81.7, y: 27.8, cote: b, cle: true }
+  - { nom: "Bouskoura", x: 36.3, y: 83.2, cote: d, cle: true, ville: true }

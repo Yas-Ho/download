@@ -1,8 +1,11 @@
+---
+layout: null
+---
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://fixnowapp.com/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>{{ site.data.publication.date }}</lastmod>
   </url>
   <url>
     <loc>https://fixnowapp.com/plombier-casablanca/</loc>
@@ -53,12 +56,28 @@
     <lastmod>2026-11-22</lastmod>
   </url>
   <url>
+    <loc>https://fixnowapp.com/clients/</loc>
+    <lastmod>{{ site.data.publication.date }}</lastmod>
+  </url>
+  <url>
+    <loc>https://fixnowapp.com/securite/</loc>
+    <lastmod>{{ site.data.publication.date }}</lastmod>
+  </url>
+  <url>
+    <loc>https://fixnowapp.com/aide/</loc>
+    <lastmod>{{ site.data.publication.date }}</lastmod>
+  </url>
+  <url>
+    <loc>https://fixnowapp.com/contact/</loc>
+    <lastmod>{{ site.data.publication.date }}</lastmod>
+  </url>
+  <url>
     <loc>https://fixnowapp.com/prestataires/</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>{{ site.data.publication.date }}</lastmod>
   </url>
   <url>
     <loc>https://fixnowapp.com/a-propos/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>{{ site.data.publication.date }}</lastmod>
   </url>
   <url>
     <loc>https://fixnowapp.com/confidentialite/</loc>
@@ -66,7 +85,7 @@
   </url>
   <url>
     <loc>https://fixnowapp.com/cgu/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>{{ site.data.publication.date }}</lastmod>
   </url>
   <url>
     <loc>https://fixnowapp.com/guides/</loc>
