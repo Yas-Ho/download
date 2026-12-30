@@ -131,4 +131,20 @@ layout: null
     <loc>https://fixnowapp.com/guides/preparer-logement-avant-peintre/</loc>
     <lastmod>{{ site.data.publication.date }}</lastmod>
   </url>
+  <url>
+    <loc>https://fixnowapp.com/guides/liste-taches-menage-a-domicile/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://fixnowapp.com/guides/porte-qui-frotte-que-faire/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://fixnowapp.com/guides/jardin-casablanca-saison-par-saison/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://fixnowapp.com/guides/preparer-coiffure-a-domicile/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
 </urlset>
