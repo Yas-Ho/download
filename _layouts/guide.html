@@ -4,10 +4,13 @@
 # summary (carte de /guides/), updated, date_published, date_modified (ou a_publier : voir _data/publication.yml),
 # steps_title, steps_intro, steps (t / p), mistakes (liste), call_title, call (liste),
 # service_url, service_name, box_title, need, pros, the_pro, delay (urgent | planifie), faq_title, faq (q / a),
-# icone_url (page du métier dont l'icône illustre le guide, dans _data/metiers.yml ; elle peut différer de service_url).
+# icone_url (page du métier dont l'icône illustre le guide, dans _data/metiers.yml ; elle peut différer de service_url),
+# lies (2 ou 3 URL de guides, dans l'ordre voulu, avec les deux barres : "/guides/…/") : les cartes « Autres guides pratiques ».
+# h1 : espace insécable avant « ? » et « : », pour qu'une ligne ne commence pas par ce signe.
+# order classe les guides sur /guides/ et dans « Lire aussi » ; il ne change pas l'ordre de lies.
 # Facultatifs : box_lead (phrase avant le texte de l'encadré), box_note (phrase après),
 # now_possible (true : l'encadré parle aussi de « Maintenant », pour delay: planifie),
-# securite: true sur une étape (carte jaune avec un triangle : seulement si l'étape EST la mise en sécurité).
+# securite: true sur une étape (carte jaune avec un triangle : seulement si l'étape parle surtout d'un danger).
 # Styles : assets/css/guides.css. Icône du haut : metier-3d.html et metier-relief.html.
 # call, box_lead et box_note acceptent un lien HTML. La FAQ reste en texte simple.
 # Le guide répond à « que faire ? ». « Trouver un pro » et son prix : seulement dans l'encadré, la page de service y répond.
@@ -109,17 +112,16 @@ layout: base
   <!-- FAQ (générée depuis le front matter, identique à la FAQPage du JSON-LD) -->
 {% include faq.html title=page.faq_title %}
 
-  <!-- AUTRES GUIDES : la grille s'adapte à leur nombre -->
+  <!-- AUTRES GUIDES : ceux de la liste lies, dans son ordre ; la grille s'adapte à leur nombre -->
   <section class="section steps-section" id="autres-guides" aria-labelledby="autres-guides-title">
     <div class="wrap">
       <div class="section-head">
         <h2 id="autres-guides-title">Autres guides pratiques</h2>
       </div>
       <ul class="guide-liens">
-{%- assign guides = site.pages | where: "layout", "guide" | sort: "order" %}
-{%- for guide in guides %}{% unless guide.url == page.url %}{% assign metier = site.data.metiers | where: "url", guide.icone_url | first %}
+{%- for lien in page.lies %}{% assign guide = site.pages | where: "url", lien | first %}{% if guide %}{% assign metier = site.data.metiers | where: "url", guide.icone_url | first %}
         <li><a href="{{ guide.url }}"><span class="guide-icone" aria-hidden="true"><svg viewBox="0 0 24 24">{{ metier.icone }}</svg></span>{{ guide.h1 }}</a></li>
-{%- endunless %}{% endfor %}
+{%- endif %}{% endfor %}
       </ul>
       <p class="guide-tous"><a class="cta-link" href="/guides/">Tous les guides</a></p>
     </div>
