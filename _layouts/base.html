@@ -58,6 +58,9 @@
 <script src="/assets/js/{{ page.script }}" defer blocking="render" onerror="document.documentElement.classList.add('sans-js')"></script>{% endif %}
 {%- elsif page.layout == "service" %}
 <script src="/assets/js/refonte.js?v=5" defer></script>
+{%- elsif page.layout == "guide" or page.url == "/guides/" %}
+<link rel="stylesheet" href="/assets/css/guides.css?v=1">
+<script src="/assets/js/refonte.js?v=5" defer></script>
 {%- endif %}
 </head>
 <body>

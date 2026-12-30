@@ -1,0 +1,118 @@
+/* /guides/ et les guides pratiques (_layouts/guide.html), chargé après site.css. Augmenter ?v= dans base.html à chaque modification. */
+:root { --pale: #FFF1BF; }
+
+/* ---------- Haut de page : texte et icône en relief (metier-3d.html), sans plan des rues ----------
+   Les intros sont longues : dès 600 px, deux colonnes, et rien ne passe sous l'icône. Téléphone : l'icône est sous la date. */
+.guide-hero .hero-sub { max-width: 38em; }
+.guide-hero .metier { margin-top: 12px; }
+@media (min-width: 600px) {
+  .guide-hero .hero-inner { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 28px; }
+  .guide-hero :is(.hero-copy, .metier) { grid-area: auto; }
+  .guide-hero .metier { align-self: center; margin: 0; }
+}
+@media (min-width: 600px) and (max-width: 959px) {
+  .guide-hero h1 { font-size: clamp(2.2rem, 6.2vw, 3.2rem); }
+  .guide-hero .metier { --s: clamp(116px, 19vw, 170px); width: calc(var(--s) * 1.2); }
+}
+@media (min-width: 960px) {
+  .guide-hero .hero-inner { gap: 56px; padding-top: 32px; padding-bottom: 72px; }
+  .guide-hero h1 { font-size: 3.4rem; }
+  .guide-hero .hero-sub { font-size: 1.125rem; }
+  .guide-hero .metier { --s: clamp(210px, 21vw, 300px); }
+}
+
+/* Tuile jaune avec l'icône du métier, au trait */
+.guide-icone { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: var(--yellow); }
+.guide-icone svg { width: 26px; height: 26px; fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Triangle d'alerte : étapes de sécurité et note de fin */
+.guide-alerte { flex: none; width: 34px; height: 34px; fill: var(--yellow); stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- Étapes : une carte par étape (.guide-steps vient de site.css, aussi utilisé par /prestataires/) ---------- */
+.guide-etapes { padding: 64px 0 0; }
+.guide-etapes .guide-steps { margin-top: 28px; max-width: none; gap: 12px; }
+.guide-etapes .guide-steps li { grid-template-columns: 48px minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 20px; border-radius: 22px; background: var(--mist); }
+.guide-etapes .guide-steps li::before { grid-row: auto; width: 48px; height: 48px; border-radius: 14px; font-size: 1.375rem; }
+.guide-etapes .guide-steps li::after { display: none; }
+.guide-etapes .guide-steps h3 { padding: 0; font-size: 1.25rem; line-height: 1.2; }
+.guide-etapes .guide-steps p { grid-column: 1 / -1; margin: 0; max-width: 36em; font-size: 1.0625rem; line-height: 1.65; }
+.guide-etapes .guide-steps .guide-securite { background: var(--pale); box-shadow: inset 0 0 0 2px var(--yellow); }
+.guide-etapes .guide-steps .guide-securite p { color: #3A3420; }
+
+/* ---------- Erreurs, quand appeler ---------- */
+.guide-conseils { padding: 12px 0 64px; }
+.guide-duo { display: grid; gap: 12px; }
+.guide-carte { padding: 26px 20px; border-radius: 24px; background: var(--mist); }
+.guide-carte h2 { font-size: clamp(1.5rem, 6vw, 1.875rem); line-height: 1.1; }
+.guide-carte ul { margin-top: 20px; display: grid; gap: 14px; }
+.guide-carte li { position: relative; padding-left: 40px; font-size: 1.0625rem; line-height: 1.55; color: #3D3D3D; }
+.guide-carte li::before, .guide-offre li::before { content: ""; position: absolute; left: 0; top: 0; width: 26px; height: 26px; border-radius: 8px; background: var(--yellow) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230A0A0A' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E") center / 18px no-repeat; }
+.guide-erreurs li::before { background: var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round'%3E%3Cpath d='m7 7 10 10M17 7 7 17'/%3E%3C/svg%3E") center / 18px no-repeat; }
+.guide-carte a, .guide-offre p a, .guide-offre li a { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.guide-carte a { color: var(--ink); }
+
+/* ---------- Encadré FixNow : carte noire, avec les rues lumineuses (glow.html) ---------- */
+.guide-offre { margin-top: 12px; padding: 32px 20px; border-radius: 24px; color: #DADADA; }
+.guide-offre > :not(.lueur-fond) { position: relative; }
+.guide-offre h2 { max-width: none; font-size: clamp(1.75rem, 7vw, 2.5rem); color: var(--paper); }
+.guide-offre p { margin-top: 16px; max-width: 42em; font-size: 1.0625rem; line-height: 1.6; }
+.guide-offre ul { margin: 22px 0; display: grid; gap: 14px; }
+.guide-offre li { position: relative; padding-left: 40px; font-size: 1.0625rem; line-height: 1.55; color: var(--paper); }
+.guide-offre a:not(.btn) { color: var(--paper); }
+.guide-offre .btn { max-width: 100%; padding: 12px 22px; line-height: 1.25; text-align: center; }
+
+/* Note de fin : bandeau d'alerte */
+.guide-note { margin-top: 12px; display: flex; align-items: center; gap: 16px; padding: 20px; border-radius: 22px; background: var(--pale); box-shadow: inset 0 0 0 2px var(--yellow); }
+.guide-note p { color: var(--ink); font-size: 1rem; font-weight: 600; line-height: 1.5; }
+
+/* La FAQ suit de près */
+.guide-conseils + #faq { padding-top: 24px; }
+
+/* ---------- Autres guides : une colonne, puis deux, puis trois ; deux guides se partagent la largeur ---------- */
+#autres-guides { padding: 64px 0; }
+.guide-liens { margin-top: 28px; display: grid; gap: 10px; }
+.guide-liens a { height: 100%; min-height: 76px; display: flex; align-items: center; gap: 14px; padding: 14px; border-radius: 20px; background: var(--mist); font-size: 1.0625rem; font-weight: 700; line-height: 1.3; letter-spacing: -.015em; text-decoration: none; text-wrap: balance; transition: background-color .15s ease; }
+.guide-liens a:hover { background: #E6E6E6; text-decoration: underline; text-underline-offset: 3px; }
+.guide-liens a:focus-visible { border-radius: 20px; }
+.guide-tous { margin-top: 18px; }
+
+/* ---------- /guides/ : la liste. Carte cliquable en entier (.card-link, site.css) ---------- */
+.guide-liste { padding: 32px 0; }
+.guide-liste .cards { margin-top: 0; }
+.guide-liste .card { display: grid; grid-template-columns: 48px minmax(0, 1fr); align-content: start; align-items: center; column-gap: 14px; padding: 20px; border-radius: 22px; }
+.guide-liste .card p { grid-column: 1 / -1; }
+.guide-liste .card > p:not(.card-service) { margin-top: 14px; }
+.guide-pro { padding: 0 0 64px; }
+.guide-pro .guide-offre { margin-top: 0; }
+
+@media (min-width: 600px) {
+  .guide-liens { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .guide-offre, .guide-carte { padding: 36px 32px; }
+  .guide-etapes .guide-steps li, .guide-note { padding: 24px 28px; }
+}
+/* deux colonnes : un dernier guide seul prend toute la ligne */
+@media (min-width: 600px) and (max-width: 959px) { .guide-liens li:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+
+@media (min-width: 960px) {
+  .guide-etapes { padding-top: 96px; }
+  /* comme la FAQ : titre à gauche, qui reste sous le menu ; étapes à droite */
+  .guide-etapes .wrap { display: grid; grid-template-columns: .8fr 1.2fr; gap: 72px; align-items: start; }
+  .guide-etapes .section-head { position: sticky; top: calc(var(--nav-h) + 32px); }
+  .guide-etapes .guide-steps { margin-top: 0; }
+  .guide-conseils { padding: 72px 0 88px; }
+  .guide-duo { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .guide-offre, .guide-note { margin-top: 16px; }
+  .guide-offre { padding: 52px 48px; }
+  .guide-offre ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 40px; margin: 28px 0; }
+  .guide-note p { font-size: 1.0625rem; }
+  #autres-guides { padding: 88px 0; }
+  .guide-liens { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .guide-liste { padding: 72px 0 56px; }
+  .guide-liste .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .guide-liste .card { grid-template-columns: 72px minmax(0, 1fr); column-gap: 20px; padding: 28px 24px; }
+  .guide-liste .card h2 { font-size: 1.375rem; }
+  .guide-liste .card p, .guide-liste .card > p:not(.card-service) { grid-column: 2; margin-top: 10px; }
+  .guide-liste .guide-icone { grid-row: span 3; align-self: start; width: 72px; height: 72px; border-radius: 20px; }
+  .guide-liste .guide-icone svg { width: 38px; height: 38px; }
+  .guide-pro { padding-bottom: 96px; }
+}

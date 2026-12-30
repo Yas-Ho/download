@@ -1,0 +1,11 @@
+{%- comment -%}
+  Mouvement de l'icône de metier-3d.html. À placer à la fin de la page, qui doit charger refonte.js (base.html). Utilisé par service.html, guide.html et /guides/.
+{%- endcomment %}
+  <script>
+  /* Icône du métier : avec une souris, elle flotte et suit le curseur ; au doigt, elle flotte doucement (site.css). refonte.js est en defer, donc prêt ici. */
+  document.addEventListener("DOMContentLoaded", function () {
+    var m = document.getElementById("metier");
+    if (!m || !window.fixnowRelief) return;
+    fixnowRelief(m, { angle: 24, hote: m.parentNode, onde: matchMedia("(hover: hover) and (pointer: fine)").matches && { haut: 9, duree: 6 } });
+  });
+  </script>
