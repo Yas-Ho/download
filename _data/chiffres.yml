@@ -1,9 +1,9 @@
 # Chiffres publics de FixNow : à changer ici, jamais dans les pages.
-# Un chiffre « À CONFIRMER » n'est affiché sur aucune page tant que l'équipe ne l'a pas validé.
+# Chiffres confirmés par l'équipe le 2026-12-29.
 
 support_minutes: 5         # réponse du support « en général en moins de … minutes »
 arrivee_heures: 1          # arrivée d'un pro « en général en moins de … heure »
-police: 190                # numéro de la police, appelé depuis l'app
+police: 19                 # conseils seulement. Pour le bouton de l'app : « Appeler la police », sans numéro
 
 # Exemple des écrans dessinés de l'accueil.
 exemple:
@@ -58,10 +58,11 @@ exemple_electricite:
   semaines: [62, 84, 73, 100]   # hauteur des barres, en % de la plus haute
 
 # Chiffres de l'accueil et de /prestataires/. Le nombre de métiers disponibles est compté tout seul dans metiers.yml.
-prestataires: 250          # prestataires vérifiés, affiché « +250 ». À CONFIRMER avant publication
+prestataires: 250          # prestataires validés, affiché « +250 » ou « plus de 250 », avec « décembre 2026 ». Confirmé le 2026-12-29
+telechargements: 500       # téléchargements, affiché « plus de 500 », avec « décembre 2026 ». Confirmé le 2026-12-29
 frais_annulation: 0        # DH, pour le client
-commission: 9              # % du prix du service, payé par le prestataire
-credit: 1000               # DH offerts aux nouveaux prestataires, utilisés pour payer la commission
+commission: 9              # % du prix du service, pas du matériel, payé par le prestataire
+credit: 1000               # DH offerts aux nouveaux prestataires, utilisables une seule fois : ils paient d'abord la commission
 credit_affiche: "1 000"
 travaux_affiche: "11 000"  # DH de travaux dont la commission est payée par le crédit : 1 000 / 9 %, arrondi
-validation_minutes: 30     # délai maximum de validation d'un dossier. À CONFIRMER la nuit et le week-end
+validation_minutes: 30     # délai maximum de validation d'un dossier, nuit et week-end compris. Confirmé le 2026-12-29

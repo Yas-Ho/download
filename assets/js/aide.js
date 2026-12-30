@@ -1,9 +1,20 @@
-/* Page d'aide : la recherche, les 6 thèmes et leur démonstration, le téléphone, les visuels en relief. Sans JavaScript, toutes les questions restent affichées. */
+/* Page d'aide : la recherche, les 6 thèmes et leur démonstration, le téléphone, les visuels en relief. Sans JavaScript ou sans ce fichier, toutes les questions restent affichées.
+   Ce fichier est chargé dans l'en-tête et le premier affichage l'attend (base.html) : ce qu'il cache ne clignote pas. */
 (function () {
+  if (!window.fixnowRelief) return; // refonte.js n'a pas chargé : la page reste entière
   var champ = document.getElementById("aide-q"), liste = document.getElementById("aide-resultats"), etat = document.getElementById("aide-etat");
   var carte = document.getElementById("aide-carte"), calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var cartes = [].slice.call(carte.querySelectorAll(".theme-carte")), themes = [].slice.call(carte.querySelectorAll(".aide-theme"));
-  var ecrans = [], cadre = null;
+  var ecrans = [], cadre = null, anime = !calme && "IntersectionObserver" in window;
+
+  /* Départ : un seul thème ouvert, celui de l'adresse (/aide/#…) ou le premier. Sans adresse précise, les thèmes défilent */
+  (function () {
+    var but = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    var n = but ? Math.max(0, themes.findIndex(function (t) { return t.contains(but); })) : 0;
+    carte.classList.add("en-themes");
+    if (location.hash.length < 2 && anime) carte.classList.add("defile", "scenes", "hors-ecran");
+    themes[n].classList.add("actif"); cartes[n].classList.add("actif");
+  })();
 
   /* ---------- Les thèmes : une carte, ses questions, son écran ---------- */
   var nav = document.getElementById("themes");
@@ -233,9 +244,11 @@
   document.addEventListener("pointerdown", function (e) { if (!e.target.closest(".recherche")) fermer(); });
   document.getElementById("aide-recherche").addEventListener("focusout", function (e) { if (e.relatedTarget && !e.relatedTarget.closest(".recherche")) fermer(); });
 
-  /* ---------- Visuels en relief : ils arrivent une seule fois, puis se tournent vers le curseur ---------- */
+  /* ---------- Visuels en relief : ils arrivent une seule fois, puis se tournent vers le curseur. Déjà à l'écran : pas d'arrivée ---------- */
+  var affiche = performance.getEntriesByType("paint").length;
   [["interro", 17], ["bulles", 18]].forEach(function (v) {
     var el = document.getElementById(v[0]);
+    if (anime && !(affiche && v[0] === "interro")) el.classList.add("attente");
     if (el.classList.contains("attente")) fixnowArrivee(el, .2, function () { el.classList.add("joue"); el.classList.remove("attente"); }, function () { el.classList.remove("attente"); });
     fixnowRelief(el, { angle: v[1] });
   });

@@ -1,6 +1,7 @@
 /* Page clients : le ticket sort comme d'une imprimante, une seule fois, puis flotte et suit le curseur (fixnowRelief, refonte.js).
-   Sans JavaScript ou avec les animations réduites, il est affiché, sans mouvement. */
+   Sans JavaScript, sans ce fichier ou avec les animations réduites, il est affiché, sans mouvement. */
 (function () {
+  if (!window.fixnowRelief) return; // refonte.js n'a pas chargé : le ticket reste affiché
   var ticket = document.getElementById("recu"), doigt = !matchMedia("(hover: hover) and (pointer: fine)").matches, parti = false;
   function flotter() {
     if (parti) return;

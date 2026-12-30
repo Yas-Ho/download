@@ -4,19 +4,24 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var calme = matchMedia("(prefers-reduced-motion: reduce)").matches, observe = "IntersectionObserver" in window;
 
-  /* Simulateur : calcul commun avec l'accueil, dans gains.js */
+  /* Simulateur : calcul dans gains.js */
   (function () {
     var form = $("#simu"), prix = $("#s-prix"), nombre = $("#s-nombre"), dh = fixnowDH;
     function calculer() {
-      var p = +prix.value, n = +nombre.value, g = fixnowGains(p, n, +form.dataset.commission);
+      var p = +prix.value, n = +nombre.value, g = fixnowGains(p, n, +form.dataset.commission, +form.dataset.credit);
       $("#s-prix-vu").textContent = p + "\u00a0DH";
       $("#s-vu").textContent = n;
       prix.setAttribute("aria-valuetext", p + " DH");
       prix.style.setProperty("--p", (p - prix.min) / (prix.max - prix.min) * 100 + "%");
       nombre.style.setProperty("--p", (n - 1) / 19 * 100 + "%");
-      $("#r-brut").textContent = $("#r-tout").textContent = dh(g.brut);
-      $("#r-com").textContent = dh(g.commission);
+      $("#r-premier").textContent = dh(g.premier);
       $("#r-net").textContent = dh(g.net);
+      $("#r-brut").textContent = dh(g.brut);
+      $("#r-com").textContent = dh(g.commission);
+      $("#r-reste").textContent = dh(g.reste);
+      // « Vous gardez tout » : seulement quand le crédit paie toute la commission du mois
+      $("#r-credit-tout").hidden = g.reste > 0;
+      $("#r-credit-partie").hidden = !g.reste;
     }
     form.addEventListener("input", calculer);
     form.addEventListener("submit", function (e) { e.preventDefault(); });

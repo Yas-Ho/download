@@ -1,3 +1,10 @@
+{%- comment -%}
+  Présent sur toutes les pages : l'entreprise (#organization), le site (#website) et l'application (#app), reliés entre eux.
+  description : la même pour les trois. Elle commence par la définition officielle, mot pour mot.
+  Jamais : telephone, founder, aggregateRating, review, ni nom de personne.
+{%- endcomment %}
+{%- assign metiers_ouverts = site.data.metiers | where_exp: "m", "m.bientot != true" %}
+{%- capture description_fixnow %}FixNow est une application marocaine de services à domicile, disponible à Casablanca et Bouskoura. Sur iOS et Android depuis 2026, elle met en relation les particuliers avec des prestataires vérifiés dans {{ metiers_ouverts.size }} métiers.{% endcapture %}
     {
       "@type": "Organization",
       "@id": "https://fixnowapp.com/#organization",
@@ -10,7 +17,7 @@
         "width": 180,
         "height": 180
       },
-      "description": "FixNow est une application mobile de services à domicile à Casablanca et Bouskoura, au Maroc, disponible depuis 2026 sur iOS et Android.",
+      "description": {{ description_fixnow | jsonify }},
       "disambiguatingDescription": "Application mobile marocaine de services à domicile (fixnowapp.com), disponible depuis 2026 sur l'App Store et Google Play. Sans lien avec d'autres entreprises ou sites qui utilisent un nom similaire.",
       "email": "equipe.fixnow@gmail.com",
       "contactPoint": {
@@ -35,6 +42,33 @@
       "@id": "https://fixnowapp.com/#website",
       "url": "https://fixnowapp.com/",
       "name": "FixNow",
+      "description": {{ description_fixnow | jsonify }},
       "inLanguage": "fr-MA",
-      "publisher": { "@id": "https://fixnowapp.com/#organization" }
+      "publisher": { "@id": "https://fixnowapp.com/#organization" },
+      "about": { "@id": "https://fixnowapp.com/#app" }
+    },
+    {
+      "@type": "MobileApplication",
+      "@id": "https://fixnowapp.com/#app",
+      "name": "FixNow",
+      "operatingSystem": "iOS, Android",
+      "applicationCategory": "LifestyleApplication",
+      "description": {{ description_fixnow | jsonify }},
+      "url": "https://fixnowapp.com/",
+      "datePublished": "2026",
+      "countriesSupported": "MA",
+      "publisher": { "@id": "https://fixnowapp.com/#organization" },
+      "installUrl": [
+        "https://apps.apple.com/ma/app/fixnow/id6761471898",
+        "https://play.google.com/store/apps/details?id=com.houmane.fixnow"
+      ],
+      "sameAs": [
+        "https://apps.apple.com/ma/app/fixnow/id6761471898",
+        "https://play.google.com/store/apps/details?id=com.houmane.fixnow"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "MAD"
+      }
     }

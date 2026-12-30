@@ -1,13 +1,16 @@
 /* Page contact : relief du téléphone et des quatre cartes, chat en boucle, copie de l'adresse et message surligné.
-   Sans JavaScript ou avec les animations réduites, le chat entier et les trois surlignages sont affichés. */
+   Sans JavaScript, sans ce fichier ou avec les animations réduites, le chat entier et les trois surlignages sont affichés.
+   Ce fichier est chargé dans l'en-tête et le premier affichage l'attend (base.html) : ce qu'il cache ne clignote pas. */
 (function () {
+  if (!window.fixnowRelief) return; // refonte.js n'a pas chargé : la page reste entière
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var calme = matchMedia("(prefers-reduced-motion: reduce)").matches, observe = "IntersectionObserver" in window;
 
   /* Chat : boucle CSS de 9 s (contact.css). Arrêt hors écran. Le premier message reste toujours affiché. En pause, les deux le sont. */
   (function () {
     var zone = $("#contact-tel"), pause = $(".visite-pause", zone);
-    // Les cartes se posent une par une, une seule fois. Elles suivent ensuite un peu le curseur, avec le téléphone.
+    // Les cartes se posent une par une, une seule fois. Elles suivent ensuite un peu le curseur, avec le téléphone. Déjà à l'écran : pas d'arrivée.
+    if (!calme && observe && !performance.getEntriesByType("paint").length) zone.classList.add("attente");
     if (zone.classList.contains("attente")) fixnowArrivee(zone, .2, function () { zone.classList.add("joue"); zone.classList.remove("attente"); }, function () { zone.classList.remove("attente"); });
     fixnowRelief(zone, { angle: 20, cible: $(".solo", zone), hote: false });
     if (calme || !observe) return;

@@ -76,7 +76,7 @@
 .parcours-hero::before { display: none; }
 .parcours-hero .hero-inner { position: relative; gap: 0; padding-bottom: 36px; }
 .parcours-hero .hero-copy { padding-bottom: 0; }
-.parcours-hero h1 { max-width: 12ch; }
+.parcours-hero h1 { max-width: 8.4em; }
 /* mobile : les téléphones se font glisser, chacun avec son étape dessous */
 .trio.parcours-trio { --l: min(66vw, 252px); justify-content: flex-start; align-items: flex-start; gap: 34px; margin-top: 8px; padding: 72px var(--gutter) 6px; perspective: none; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding: 0 var(--gutter); scrollbar-width: none; }
 .parcours-trio::-webkit-scrollbar { display: none; }
@@ -176,18 +176,6 @@
 .lueur-fond .lueur-plan { inset: 420px auto auto 420px; background: var(--ink); will-change: transform; }
 .lueur-plan .lueur-rues { background: rgba(241,188,46,var(--rues, .32)); }
 .vive > .lueur-fond > .lueur-halo { inset: -480px auto auto -480px; width: 960px; height: 960px; background: radial-gradient(closest-side, rgba(241,188,46,.17), rgba(241,188,46,0)); will-change: transform; }
-.lueur-carte { position: relative; padding: 24px 22px; border-radius: 20px; background: var(--ink-2); --x: 50%; --y: 0px; }
-.vive .lueur-carte::before { content: none; }
-.lueur-carte::before, .lueur-bord {
-  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none;
-  background: radial-gradient(260px circle at var(--x) var(--y), rgba(241,188,46,.85), #333 100%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
-          mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-}
-.lueur-bord { overflow: hidden; background: #333; }
-.lueur-bord i { position: absolute; left: -260px; top: -260px; width: 520px; height: 520px; background: radial-gradient(closest-side, #D1A42B, rgba(209,164,43,0)); will-change: transform; }
-.lueur-carte h3 { font-size: 1.1875rem; letter-spacing: -.02em; line-height: 1.25; }
-.lueur-carte p { margin-top: 8px; color: #BDBDBD; font-size: 1rem; }
 
 /* Paiement : trois faits et un reçu */
 .paiement { display: grid; gap: 52px; }
@@ -451,27 +439,11 @@
 .pro-bloc { padding-top: 0; }
 
 :root { --plan-rues: url("/assets/img/rues-casablanca.svg"); }
-/* Prestataires : la part gardée */
-.lueur.pros h2 { font-size: clamp(2rem, 8.6vw, 4rem); max-width: 17ch; }
-.part { padding: 24px 20px 26px; }
-.curseurs { display: grid; gap: 14px; }
-.curseurs label { font-size: 1rem; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font-weight: 600; }
-.curseurs label b { font-size: 1.25rem; font-weight: 800; letter-spacing: -.03em; color: var(--yellow); white-space: nowrap; }
-.curseur { --p: 20%; display: block; width: 100%; height: 44px; margin: 0; background: none; -webkit-appearance: none; appearance: none; cursor: pointer; }
-.curseur::-webkit-slider-runnable-track { height: 10px; border-radius: 9px; background: linear-gradient(90deg, var(--yellow) var(--p), #3D3D3D 0); }
-.curseur::-moz-range-track { height: 10px; border-radius: 9px; background: linear-gradient(90deg, var(--yellow) var(--p), #3D3D3D 0); }
-.curseur::-webkit-slider-thumb { -webkit-appearance: none; width: 32px; height: 32px; margin-top: -11px; border: 5px solid var(--yellow); border-radius: 50%; background: var(--ink); }
-.curseur::-moz-range-thumb { width: 22px; height: 22px; border: 5px solid var(--yellow); border-radius: 50%; background: var(--ink); }
-.curseur:focus-visible { border-radius: 12px; }
-.lueur-carte .gains-net { margin-top: 12px; color: var(--paper); font-size: 1.125rem; font-weight: 600; }
-.lueur-carte .gains-net output { display: block; }
-.gains-net output { font-size: clamp(2.9rem, 13.4vw, 4.75rem); font-weight: 800; letter-spacing: -.055em; line-height: 1; white-space: nowrap; }
+/* La part gardée, sur /prestataires/ */
 .part-barre { display: flex; gap: 4px; height: 84px; font-weight: 800; font-size: 1.25rem; letter-spacing: -.03em; color: var(--ink); }
 .part-barre span { display: flex; align-items: center; padding-left: 18px; border-radius: 14px 4px 4px 14px; background: var(--yellow); white-space: nowrap; }
 .part-barre b { font-weight: inherit; }
 .part-barre i { flex: 1; border-radius: 4px 14px 14px 4px; background: #4A4A4A; }
-.part .part-barre { height: 68px; margin-top: 22px; }
-.part h3 { margin-top: 20px; font-size: 1.125rem; line-height: 1.35; }
 
 /* Carte : le Maroc entier, puis Casablanca et Bouskoura */
 .carte { display: grid; gap: 28px; }
@@ -480,7 +452,7 @@
 .maroc img { width: 100%; height: auto; }
 .pin { position: absolute; z-index: 2; left: 59.2%; top: 16%; width: 46px; height: 46px; margin: -43px 0 0 -23px; fill: var(--yellow); stroke: var(--ink); stroke-width: 1.4; }
 .pin circle { fill: var(--ink); stroke: none; }
-.maroc-bientot { position: absolute; left: 108%; top: 34%; width: min(150px, calc(100vw - 260px)); font-size: 1rem; line-height: 1.4; color: var(--gray); }
+.maroc-bientot { position: absolute; left: 102%; top: 26%; width: min(150px, calc(100vw - 234px)); font-size: clamp(.9375rem, 4.1vw, 1rem); line-height: 1.4; color: var(--gray); }
 .maroc-bientot b { display: block; color: var(--ink); }
 .maroc { z-index: 1; }
 .faisceau { display: none; }
@@ -635,6 +607,11 @@
 .simu-resultat { padding: 28px 22px; border-radius: 24px; background: var(--ink); color: var(--paper); }
 .simu-net { font-weight: 600; }
 .simu-net b { display: block; margin: 6px 0; color: var(--yellow); font-size: clamp(3rem, 15vw, 5.5rem); font-weight: 800; letter-spacing: -.05em; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.simu-suivants { margin-top: 22px; padding-top: 20px; border-top: 1px solid #333; }
+.simu-suivants b { font-size: clamp(2rem, 9.6vw, 3rem); }
+.simu-suivants b + span { color: #BDBDBD; font-weight: 500; }
+.simu-exemple { display: none; }
+.sans-js .simu-exemple { display: block; margin-top: 14px; }
 .simu-resultat dl { margin: 22px 0 0; display: grid; border-top: 1px solid #333; }
 .simu-resultat dl div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #333; }
 .simu-resultat dt { color: #BDBDBD; white-space: nowrap; }
@@ -831,7 +808,7 @@
 @media (hover: none) { .besoins::after { content: "Voir la page"; margin-top: 4px; color: var(--yellow); text-decoration: underline; text-underline-offset: 3px; } }
 .noeud a:focus-visible { outline-offset: 2px; border-radius: 14px; }
 @media (max-width: 759px) {
-  /* 11 métiers disponibles autour du logo, le déménagement plus bas */
+  /* 11 métiers autour du logo, le déménagement (10e) seul en dessous : le logo reste au centre de la 3e ligne sur 5 */
   .noeud:nth-child(8) { grid-area: 3 / 3; } .noeud:nth-child(7) { grid-area: 3 / 1; }
   .noeud:nth-child(9) { grid-area: 4 / 1; } .noeud:nth-child(11) { grid-area: 4 / 2; } .noeud:nth-child(12) { grid-area: 4 / 3; } .noeud:nth-child(10) { grid-area: 5 / 2; }
   .noeud:nth-child(3n + 1) .besoins, .noeud:nth-child(9) .besoins { left: 0; transform: translate(0, 6px); }
@@ -846,7 +823,8 @@
   .coeur { --c: 118px; }
   .noeud { position: absolute; left: var(--px); top: var(--py); width: 0; height: 0; display: block; }
   .noeud a { --t: 72px; position: absolute; left: 0; top: 0; width: max-content; min-height: 0; padding: 0; font-size: 1.0625rem; transform: translate(-50%, calc(var(--t) / -2)); }
-  .noeud.loin { left: min(var(--px), 100% - 66px); }
+  /* déménagement : nom long, au bord droit */
+  .noeud:nth-child(10) { left: min(var(--px), 100% - 66px); }
   .cote-h a { top: auto; bottom: 0; transform: translate(-50%, calc(var(--t) / 2)); }
   .t-g a { --t: 88px; font-size: 1.1875rem; } .t-p a { --t: 60px; font-size: 1rem; }
   .noeud .besoins { bottom: auto; top: 100%; }
@@ -958,10 +936,7 @@
   .entree-pro { padding: 40px 56px; }
   .entree-pro ol { grid-template-columns: repeat(3, auto); justify-content: start; gap: 32px; }
   .pros-inner { grid-template-columns: minmax(0, .87fr) minmax(0, 1fr); gap: 32px; }
-  .part { padding: 34px; }
-  .curseurs { grid-template-columns: 1fr 1fr; gap: 28px; }
   .part-barre { height: 116px; font-size: 1.75rem; }
-  .part .part-barre { height: 76px; font-size: 1.5rem; }
   .carte { grid-template-columns: 360px minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 48px 64px; align-items: end; }
   .carte-texte { grid-column: 1; }
   .carte h2 { font-size: 2.3rem; }
@@ -1003,7 +978,6 @@
   .trouver-idees button { padding: 0 14px; }
   .lieu span { display: block; font-size: .8125rem; }
   .pros-inner { grid-template-columns: 518px minmax(0, 1fr); gap: 24px; }
-  .part { margin-right: -35px; }
 }
 
 /* Entre 960 et 1099 px, la carte est moins haute que la colonne de gauche : le faisceau garde la hauteur de la carte */
@@ -1047,7 +1021,7 @@
 /* la lumière du bouclier s'éteint avant le menu et les bords ; pendant le défilement, .halo-fondu l'éteint sous le menu */
 .garde-hero { overflow: clip; }
 .garde-hero .hero-copy { position: relative; z-index: 2; }
-.garde-hero h1 { max-width: 11ch; }
+.garde-hero h1 { max-width: 7.7em; }
 .garde-hero .hero-inner { gap: 26px; padding-bottom: 30px; }
 .garde { --s: min(51vw, 210px); --tx: 0; --ty: 0; --a: 0deg; position: relative; height: calc(var(--s) * 1.5); perspective: calc(var(--s) * 5); }
 .garde-formes { position: absolute; }
@@ -1140,6 +1114,11 @@
 .secours-etapes p { margin-top: 5px; color: #4A4433; max-width: 30rem; }
 .secours .btn { margin-top: 32px; }
 .secours-note { margin-top: 16px; color: #4A4433; font-size: .9375rem; }
+/* « Exemple : … fictifs », sous un écran dessiné : discret, contraste de 4,5:1 au moins sur le jaune, le blanc et le noir */
+main .mention-exemple { margin-top: 12px; color: #4A4433; font-size: .875rem; font-weight: 500; line-height: 1.4; }
+:is(.on-dark, .lueur) .mention-exemple { color: #BDBDBD; }
+/* formulaires qui ne marchent qu'avec un script : cachés si ce script n'a pas chargé (onerror, base.html) */
+.sans-js :is(.recherche, .trouver, #simu) { display: none; }
 
 /* Écrans de /securite/ */
 .s-tete { position: absolute; left: 0; right: 0; top: calc(var(--u) * 54); height: calc(var(--u) * 58); display: grid; place-items: center; font-size: calc(var(--u) * 23); letter-spacing: -.03em; line-height: 1.15; }
@@ -1361,7 +1340,7 @@
 .en-mesures .mesure { grid-area: 1 / 1; align-content: start; }
 .en-mesures .mesure:not(.actif) { visibility: hidden; opacity: 0; }
 .en-mesures .appli-bouton { cursor: pointer; }
-/* tout pâlit un peu, sauf l'élément ouvert. Le bouton du 190 reste presque plein, pour être lu à tout moment */
+/* tout pâlit un peu, sauf l'élément ouvert. Le bouton « Appeler la police » reste presque plein, pour être lu à tout moment */
 .mesures[data-actif]:not(.attente) :is(.appli-carte, .appli-panneau p, .appli-bouton) { opacity: .76; }
 .mesures[data-actif]:not(.attente) .appli-bouton[data-mesure="4"] { opacity: .88; }
 .mesures[data-actif="1"]:not(.attente) [data-mesure="1"], .mesures[data-actif="2"]:not(.attente) [data-mesure="2"], .mesures[data-actif="3"]:not(.attente) [data-mesure="3"], .mesures[data-actif="4"]:not(.attente) [data-mesure="4"] { z-index: 1; opacity: 1 !important; transform: scale(1.16); box-shadow: 0 2px 5px rgba(0,0,0,.2), 0 10px 22px rgba(0,0,0,.3); }

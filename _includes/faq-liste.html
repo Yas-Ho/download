@@ -1,0 +1,15 @@
+{%- comment -%}
+  Questions et réponses visibles, depuis page.faq (q / a en texte simple, sans HTML). Utilisé par faq.html et par l'accueil.
+  La FAQPage du JSON-LD (_includes/jsonld/faq.html) lit la même liste : les deux restent identiques.
+  ouverte=true : la première réponse est ouverte. Dans la liste, uni (facultatif) : les mots de la question à ne pas couper en fin de ligne.
+{%- endcomment -%}
+      <div class="faq-list">
+{%- for item in page.faq %}
+{%- assign question = item.q | escape %}
+{%- for mot in item.uni %}{% capture entier %}<span class="uni">{{ mot }}</span>{% endcapture %}{% assign question = question | replace: mot, entier %}{% endfor %}
+        <details class="faq-item" name="faq"{% if include.ouverte and forloop.first %} open{% endif %}>
+          <summary>{% if item.uni %}<span>{{ question }}</span>{% else %}{{ question }}{% endif %}<span class="plus" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p>{{ item.a | escape }}</p></div>
+        </details>
+{%- endfor %}
+      </div>

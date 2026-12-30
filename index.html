@@ -8,15 +8,33 @@ twitter_description: "Recevez les offres de prestataires vérifiés à Casablanc
 jsonld: jsonld/home.html
 refonte: true
 style: accueil
+a_publier: true
+# \_ : espace insécable. uni : mots à ne pas couper en fin de ligne (_includes/faq-liste.html).
+faq:
+  - q: "Dans quelles villes FixNow est-il disponible ?"
+    a: "FixNow est disponible à Casablanca et Bouskoura, et arrivera progressivement dans d'autres villes du Maroc. Installez l'app pour voir les prestataires disponibles autour de vous."
+  - q: "Comment les prestataires sont-ils vérifiés ?"
+    a: "Chaque prestataire envoie sa carte nationale, son casier judiciaire et un selfie avec sa carte, puis passe une vérification en direct. Notre équipe contrôle tout avant d'activer son profil. Après chaque intervention, le client peut laisser une note, visible sur le profil du prestataire."
+  - q: "Comment se passe le paiement ?"
+    a: "Le prix est fixé avant l'intervention : c'est celui de l'offre que vous acceptez dans l'app. Vous réglez directement le prestataire en espèces, une fois le travail terminé."
+  - q: "Je suis artisan ou agence, comment m'inscrire ?"
+    a: "Téléchargez FixNow, choisissez le profil Prestataire ou Agence, envoyez vos documents et passez la vérification en direct. Votre dossier est validé en 30 minutes maximum. Vous recevez ensuite les demandes de votre zone."
+  - q: "L'application FixNow est-elle gratuite ?"
+    a: "Oui. FixNow est gratuite pour les clients : vous ne payez que le prix convenu avec le prestataire. L'inscription est aussi gratuite pour les prestataires. Ils paient une commission de 9\_% sur le prix du service, pas sur le matériel. Les nouveaux inscrits reçoivent 1\_000\_DH de crédit, utilisable une seule fois, qui paie d'abord cette commission."
+  - q: "Puis-je annuler une demande ou une intervention ?"
+    a: "Oui. L'annulation est gratuite à tout moment : FixNow ne facture aucun frais. Si vous avez un empêchement, prévenez votre prestataire au plus tôt par le chat. Si le travail a déjà commencé, l'article 9 des CGU s'applique."
+  - q: "FixNow fonctionne-t-il pour les urgences, le soir ou le week-end ?"
+    a: "Oui. Au moment de la demande, choisissez « Maintenant » pour recevoir les offres des prestataires disponibles tout de suite, ou « Plus tard » pour planifier l'intervention. Le soir et le week-end, le nombre d'offres dépend des prestataires connectés dans votre zone."
+    uni: ["fonctionne-t-il", "week-end"]
 ---
 
   <!-- HERO -->
   <section class="hero" id="top" aria-labelledby="hero-title">
     <div class="wrap hero-inner">
       <div class="hero-copy">
-        <span class="pill"><span class="pill-dot" aria-hidden="true"></span>Disponible au Maroc • iOS & Android</span>
+        <span class="pill"><span class="pill-dot" aria-hidden="true"></span>Casablanca et Bouskoura • iOS et Android</span>
         <h1 id="hero-title">Un pro chez vous, au prix qui vous convient</h1>
-        <p class="hero-sub">Plombier, électricien, ménage, serrurier, lavage auto… Recevez les offres de prestataires vérifiés près de chez vous, comparez prix, notes et délais, puis choisissez la meilleure</p>
+        <p class="hero-sub">FixNow est une application marocaine de services à domicile, disponible à Casablanca et Bouskoura. Plombier, électricien, ménage, serrurier, lavage auto… Comparez les offres de prestataires vérifiés, puis choisissez.</p>
 
         {% include stores.html id="telecharger" %}
         <a class="direct" href="/download/">
@@ -48,7 +66,7 @@ style: accueil
   <!-- CHIFFRES (_data/chiffres.yml) -->
   <section class="chiffres" aria-label="FixNow en chiffres">
     <dl class="wrap">
-      <div><dt>prestataires vérifiés</dt><dd>+{{ c.prestataires }}</dd></div>
+      <div><dt>prestataires validés (décembre 2026)</dt><dd>+{{ c.prestataires }}</dd></div>
       <div><dt>métiers disponibles</dt><dd>{{ disponibles.size }}</dd></div>
       <div><dt>pour l'arrivée d'un pro, en général</dt><dd><span class="invisible">moins de </span><span aria-hidden="true">&lt;&nbsp;</span>{{ c.arrivee_heures }}&nbsp;h</dd></div>
       <div><dt>réponse du support, en général</dt><dd><span class="invisible">moins de </span><span aria-hidden="true">&lt;&nbsp;</span>{{ c.support_minutes }}&nbsp;min</dd></div>
@@ -71,48 +89,60 @@ style: accueil
             <li><p><b>Choisissez :</b> vous payez une fois le travail terminé</p></li>
           </ol>
           <a class="btn btn-ink btn-lg" href="/clients/">Voir une demande de A à Z</a>
+          <p class="secours-note mention-exemple">Exemple : noms, prix et notes fictifs</p>
         </div>
 {% include demo.html %}
       </div>
     </div>
   </section>
 
-  <!-- SÉCURITÉ : la porte et le visage au centre, reliés aux quatre protections -->
-  <section class="section rassure" id="securite" aria-labelledby="securite-title">
+  <!-- SÉCURITÉ : une visite dans le temps, en quatre moments, le long d'une rue jaune (accueil.css, sans JavaScript). La porte est dessinée en CSS. -->
+  <section class="section protege" id="securite" aria-labelledby="securite-title">
     <div class="wrap">
-      <div class="rassure-tete">
-        <h2 id="securite-title">Vous connaissez son visage avant qu'il sonne</h2>
-        <p class="rassure-lead">Chaque prestataire ajoute sa photo de profil à l'inscription. Vous la voyez dans l'app avant son arrivée.</p>
+      <div class="section-head">
+        <h2 id="securite-title">Protégé du premier message au paiement</h2>
+        <p>Quatre moments, et ce que FixNow fait à chacun.</p>
       </div>
-      <div class="schema" id="schema">
-        <svg class="liens liens-large" viewBox="0 0 1096 470" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M466 138H372L322 88H286"/><path d="M630 138H724L774 88H810"/><path d="M548 222V252H384L340 296V338L296 382H286"/><path d="M548 222V252H712L756 296V338L800 382H810"/>
-        </svg>
-        <svg class="liens liens-mobile" viewBox="0 0 350 692" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M114 97H64L48 113V350"/><path d="M236 97H286L302 113V350"/><path d="M122 126H26L-9 161V600H8"/><path d="M228 126H324L359 161V600H342"/>
-        </svg>
-        <div class="porte" id="porte" role="img" aria-label="Illustration : le visage de Youssef A., prestataire vérifié, vu par le judas de la porte">
-          <div class="porte-bloc" aria-hidden="true">
-            <span class="porte-dedans"><i></i><i></i><i></i><i></i></span>
-            <span class="porte-cadre"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-            <div class="battant">
-              <i class="battant-dos"></i><i class="battant-dos"></i><i class="battant-dos"></i>
-              <div class="battant-face"><i></i></div>
-              <span class="judas"><img src="/assets/img/visage-youssef.webp" alt="" width="144" height="144" loading="lazy"><i class="paupiere"></i><i class="paupiere"></i></span>
-              <p class="plaque"><b>Youssef A.</b><span class="verifie"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Vérifié</span></p>
-              <i class="poignee"><i></i><i></i><i></i></i>
+      <ol class="moments">
+        <li>
+          <p class="moment">Avant d'accepter une offre</p>
+          <div class="vignette v-carte"><img src="/assets/img/illustrations/carte-identite.webp" alt="" width="399" height="390" loading="lazy"></div>
+          <h3>Quatre contrôles</h3>
+          <p>Notre équipe contrôle la carte nationale, le casier judiciaire et un selfie avec la carte de chaque prestataire, qui passe aussi une vérification en direct.</p>
+        </li>
+        <li>
+          <p class="moment">Quand il arrive</p>
+          <div class="vignette v-porte">
+            <div class="porte" role="img" aria-label="Illustration : le visage de Youssef A., vu par le judas de la porte">
+              <div class="porte-bloc" aria-hidden="true">
+                <span class="porte-cadre"><i></i><i></i><i></i><i></i></span>
+                <div class="battant">
+                  <span class="judas"><img src="/assets/img/visage-youssef.webp" alt="" width="144" height="144" loading="lazy"></span>
+                  <b class="plaque">Youssef A.</b>
+                  <i class="poignee"></i>
+                </div>
+                <i class="sonnette"></i>
+              </div>
             </div>
-            <span class="sonnette"><i></i><i></i><b></b></span>
           </div>
-        </div>
-        <ul class="protections">
-        <li class="p-g1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.6" cy="11" r="2.1"/><path d="M5.6 16c.5-1.5 1.6-2.2 3-2.2s2.5.7 3 2.2M14.5 10h3.5M14.5 14h3.5"/></svg><h3>Identité et casier contrôlés</h3><p>Avant sa première demande</p></li>
-        <li class="p-d1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3.3"/><path d="M2.5 19.5c.6-3.5 2.6-5.3 5.5-5.3 1.5 0 2.8.5 3.7 1.4"/><path d="M14 17.5h7M18 14.3l3.2 3.2-3.2 3.2"/></svg><h3>Partage avec un proche</h3><p>Il suit l'intervention</p></li>
-        <li class="p-g2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3"/><rect x="4.5" y="11" width="15" height="9.5" rx="2.5"/><path d="M8.5 15.7h.01M12 15.7h.01M15.5 15.7h.01"/></svg><h3>Numéro protégé</h3><p>Votre numéro n'est jamais affiché</p></li>
-        <li class="p-d2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h3.6l1.7 4.6-2.3 1.7a13 13 0 0 0 6.2 6.2l1.7-2.3 4.6 1.7V19a2 2 0 0 1-2.2 2C10.3 20.3 3.7 13.7 3 5.7A2 2 0 0 1 5 3.5z"/></svg><h3>Appel au {{ c.police }}</h3><p>Depuis l'app</p></li>
-        </ul>
-      </div>
-      <p class="rassure-fin"><a class="btn btn-ink btn-lg" href="/securite/">Tout sur la sécurité</a></p>
+          <h3>Vous le voyez venir</h3>
+          <p>Vous suivez son trajet sur la carte et vous lui écrivez par le chat de l'app.</p>
+          <p class="mention-exemple">Exemple : profil fictif</p>
+        </li>
+        <li>
+          <p class="moment">Pendant le travail</p>
+          <div class="vignette v-partage"><img src="/assets/img/illustrations/suivi-carte.webp" alt="" width="422" height="440" loading="lazy"></div>
+          <h3>Vous n'êtes pas seul</h3>
+          <p>Partagez l'intervention avec un proche et, en cas de danger, appelez la police depuis l'app.</p>
+        </li>
+        <li>
+          <p class="moment">Après</p>
+          <div class="vignette v-note"><img src="/assets/img/illustrations/note.webp" alt="" width="361" height="440" loading="lazy"></div>
+          <h3>Payez, puis notez</h3>
+          <p>Vous payez en espèces une fois le travail terminé, et si quelque chose ne va pas, notre équipe répond en général en moins de {{ c.support_minutes }}&nbsp;minutes.</p>
+        </li>
+      </ol>
+      <p class="moments-suite"><a class="btn btn-ink btn-lg" href="/securite/">Voir toutes les protections</a></p>
     </div>
   </section>
 
@@ -166,37 +196,41 @@ style: accueil
     </div>
   </section>
 
-  <!-- PRESTATAIRES -->
-{%- assign garde = 100 | minus: c.commission %}
-  <section class="section pros lueur on-dark" id="prestataires" aria-labelledby="pros-title">
-    {% include glow.html %}
-    <div class="wrap pros-inner">
-      <div>
-        <h2 id="pros-title">Prestataire, vous gardez {{ garde }} %</h2>
-        <p class="pros-lead">Vous fixez le prix de votre offre. FixNow prend {{ c.commission }} % de commission sur le prix du service.</p>
-        <div class="pros-cta">
-          <a class="btn btn-yellow btn-lg" href="/prestataires/">Devenir prestataire</a>
+  <!-- PRESTATAIRES : un reçu, calculé ici, sans JavaScript. Le simulateur est sur /prestataires/ -->
+{%- comment -%}
+  Exemple : 215 DH x 12 par semaine x 4,3 semaines, le même que le simulateur de /prestataires/ à son ouverture.
+  Crédit utilisé = commission du mois, dans la limite du crédit offert. Premier mois = brut - commission + crédit utilisé.
+{%- endcomment -%}
+{%- assign brut = 215 | times: 12 | times: 4.3 | round %}
+{%- assign com = 215 | times: 12 | times: 4.3 | times: c.commission | divided_by: 100.0 | round %}
+{%- assign offert = com | at_most: c.credit %}
+{%- assign suivants = brut | minus: com %}
+{%- assign premier = suivants | plus: offert %}
+{%- assign montants = brut | append: "," | append: com | append: "," | append: offert | append: "," | append: premier | append: "," | append: suivants | split: "," %}
+{%- capture affiches %}{% for m in montants %}{% assign k = m | divided_by: 1000 %}{% if k > 0 %}{{ k }}&nbsp;{{ m | modulo: 1000 | prepend: "000" | slice: -3, 3 }}{% else %}{{ m }}{% endif %}{% unless forloop.last %},{% endunless %}{% endfor %}{% endcapture %}
+{%- assign dh = affiches | split: "," %}
+  <section class="section recette" id="prestataires" aria-labelledby="pros-title">
+    <div class="wrap">
+      <div class="recette-texte">
+        <h2 id="pros-title">Vos gains du mois, ligne par ligne</h2>
+        <p>Vous fixez votre prix. FixNow prend {{ c.commission }} % de commission sur le service, pas sur le matériel.</p>
+      </div>
+      <div class="releve">
+        <div class="releve-papier">
+          <span class="releve-logo" aria-hidden="true"><svg><use href="#fx-mark"/></svg></span>
+          <h3>Exemple de relevé du mois</h3>
+          <p>215 DH × 12 interventions par semaine</p>
+          <dl>
+            <div><dt>Total du mois</dt><dd>{{ dh[0] }}&nbsp;DH</dd></div>
+            <div><dt>Commission FixNow ({{ c.commission }}&nbsp;%)</dt><dd>−&nbsp;{{ dh[1] }}&nbsp;DH</dd></div>
+            <div><dt>Crédit offert, qui paie cette commission</dt><dd>+&nbsp;{{ dh[2] }}&nbsp;DH</dd></div>
+            <div class="mois mois-un"><dt><b>Premier mois</b>, pour vous</dt><dd>{{ dh[3] }}&nbsp;DH</dd></div>
+            <div class="mois"><dt><b>Mois suivants</b>, crédit utilisé</dt><dd>{{ dh[4] }}&nbsp;DH</dd></div>
+          </dl>
+          <p class="releve-mention">Estimation, pas un revenu garanti. Crédit utilisable une seule fois.</p>
         </div>
       </div>
-{%- comment -%} Exemple calculé ici, sans JavaScript : 220 DH x 12 interventions x 4,3 semaines {%- endcomment -%}
-{%- assign net_mois = 220 | times: 12 | times: 4.3 | times: garde | divided_by: 100.0 | round %}
-{%- assign k = net_mois | divided_by: 1000 %}{% assign r = net_mois | modulo: 1000 | prepend: "000" | slice: -3, 3 %}{% capture net_affiche %}{{ k }}&nbsp;{{ r }}{% endcapture %}
-      <form class="lueur-carte part" id="gains" data-commission="{{ c.commission }}" aria-label="Simulateur de gains">
-        <div class="curseurs">
-          <div>
-            <label for="g-prix">Votre prix moyen <b><span id="g-prix-vu">220</span> DH</b></label>
-            <input class="curseur" id="g-prix" type="range" min="50" max="600" step="10" value="220" autocomplete="off">
-          </div>
-          <div>
-            <label for="g-nombre">Interventions par semaine <b id="g-nombre-vu">12</b></label>
-            <input class="curseur" id="g-nombre" type="range" min="1" max="20" value="12" autocomplete="off">
-          </div>
-        </div>
-        <noscript><style>.curseurs { display: none !important; }</style><p>Exemple : 12 interventions par semaine à 220 DH.</p></noscript>
-        <p class="gains-net"><output for="g-prix g-nombre"><span class="invisible">environ </span><span aria-hidden="true">≈&nbsp;</span><span id="g-net">{{ net_affiche }}</span>&nbsp;DH</output> par mois, à ce rythme</p>
-        <div class="part-barre"><span style="width:{{ garde }}%"><b id="g-net-barre">{{ net_affiche }}</b>&nbsp;DH pour vous</span><i aria-hidden="true"></i></div>
-        <h3>0 DH de commission sur environ {{ c.travaux_affiche }} premiers DH de travaux, grâce à vos {{ c.credit_affiche }} DH de crédit</h3>
-      </form>
+      <p class="recette-suite"><a class="btn btn-ink btn-lg" href="/prestataires/#simulateur">Calculer mes gains</a></p>
     </div>
   </section>
 
@@ -204,13 +238,13 @@ style: accueil
   <section class="section carte-section" id="zone" aria-labelledby="zone-title">
     <div class="wrap carte" id="carte">
       <div class="carte-texte">
-        <h2 id="zone-title">À Casablanca et Bouskoura, puis dans tout le Maroc</h2>
+        <h2 id="zone-title">À Casablanca et Bouskoura, puis dans d'autres villes du Maroc</h2>
       </div>
       <i class="faisceau" aria-hidden="true"></i>
       <div class="maroc">
-        <img src="/assets/img/maroc.svg" alt="Carte du Maroc : FixNow est disponible à Casablanca" width="1012" height="1084" loading="lazy">
+        <img src="/assets/img/maroc.svg" alt="Carte du Maroc : FixNow est disponible à Casablanca et Bouskoura" width="1012" height="1084" loading="lazy">
         <svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5a8 8 0 0 0-8 8C4 15.5 12 22.5 12 22.5s8-7 8-13a8 8 0 0 0-8-8z"/><circle cx="12" cy="9.5" r="3"/></svg>
-        <p class="maroc-bientot"><b>Tout Casablanca et Bouskoura.</b> Les autres villes arrivent bientôt.</p>
+        <p class="maroc-bientot"><b>Tout Casablanca et Bouskoura.</b> Les autres villes arriveront progressivement.</p>
       </div>
       <div class="zoom"><div class="zoom-plan" id="plan">
         <img src="/assets/img/carte-casablanca.webp" alt="Plan de Casablanca et Bouskoura : la zone couverte par FixNow est entourée de jaune" width="1400" height="1223" loading="lazy">
@@ -228,14 +262,15 @@ style: accueil
     </div>
   </section>
 
-  <!-- QU'EST-CE QUE FIXNOW : définition de l'entité pour Google et les assistants IA (à garder identique à llms.txt et aux stores) -->
+  <!-- QU'EST-CE QUE FIXNOW : la définition longue. La définition courte, identique sur toutes les pages et dans llms.txt, est en haut de page -->
   <section class="section about" id="fixnow" aria-labelledby="about-title">
     <div class="wrap">
       <div class="about-texte">
       <h2 id="about-title">Qu'est-ce que FixNow ?</h2>
-      <p>FixNow est une application mobile de services à domicile au Maroc, disponible depuis 2026 sur iOS et Android. Elle met en relation les particuliers avec des prestataires vérifiés dans 11 métiers : plomberie, électricité, ménage, serrurerie, électroménager, peinture, menuiserie, jardinage, mécanique, lavage auto et coiffure. Le déménagement arrive bientôt.</p>
+      <p>FixNow est une application mobile de services à domicile au Maroc, disponible depuis 2026 sur iOS et Android. Elle met en relation les particuliers avec des prestataires vérifiés dans 12 métiers : plomberie, électricité, ménage, serrurerie, électroménager, peinture, menuiserie, jardinage, déménagement, mécanique, lavage auto et coiffure.</p>
       <p>Le client décrit son besoin, reçoit les offres chiffrées de prestataires proches, les compare (prix, note, délai) et choisit la meilleure. Il peut aussi faire une contre-offre à un prestataire.</p>
       <p>FixNow est disponible à Casablanca et Bouskoura, et arrivera progressivement dans d'autres villes du Maroc.</p>
+      <p>Une panne ou une fuite ? En attendant le pro, nos <a href="/guides/">guides pratiques</a> vous donnent les premiers gestes.</p>
       </div>
       <div class="about-logo" id="logo-3d">
         <div class="coeur" aria-hidden="true"><div class="coeur-bloc"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span><svg><use href="#fx-mark"/></svg></span></div></div>
@@ -248,7 +283,7 @@ style: accueil
     </div>
   </section>
 
-  <!-- FAQ -->
+  <!-- FAQ (générée depuis le front matter, identique à la FAQPage du JSON-LD) -->
   <section class="section questions" id="faq" aria-labelledby="faq-title">
     <div class="wrap">
       <div class="questions-titre">
@@ -256,36 +291,7 @@ style: accueil
         {%- include bulles.html decor=true %}
         <a class="btn btn-ink btn-lg" href="/aide/">Toutes les réponses</a>
       </div>
-      <div class="faq-list">
-        <details class="faq-item" name="faq" open>
-          <summary>Dans quelles villes FixNow est-il disponible ?<span class="plus" aria-hidden="true"></span></summary>
-          <div class="faq-body"><p>FixNow est disponible à Casablanca et Bouskoura, et arrivera progressivement dans d'autres villes du Maroc. Installez l'app pour voir les prestataires disponibles autour de vous.</p></div>
-        </details>
-        <details class="faq-item" name="faq">
-          <summary>Comment les prestataires sont-ils vérifiés ?<span class="plus" aria-hidden="true"></span></summary>
-          <div class="faq-body"><p>Chaque prestataire envoie sa carte nationale, son casier judiciaire et un selfie avec sa carte. Notre équipe les contrôle avant d'activer son profil. Ensuite, chaque intervention est notée par le client, et ces notes sont visibles sur son profil.</p></div>
-        </details>
-        <details class="faq-item" name="faq">
-          <summary>Comment se passe le paiement ?<span class="plus" aria-hidden="true"></span></summary>
-          <div class="faq-body"><p>Le prix est fixé avant l'intervention : c'est celui de l'offre que vous acceptez dans l'app. Vous réglez directement le prestataire en espèces, une fois le travail terminé.</p></div>
-        </details>
-        <details class="faq-item" name="faq">
-          <summary>Je suis artisan ou agence, comment m'inscrire ?<span class="plus" aria-hidden="true"></span></summary>
-          <div class="faq-body"><p>Téléchargez FixNow, choisissez le profil Prestataire ou Agence et envoyez vos documents. Dès que votre profil est validé, vous recevez les demandes de votre zone.</p></div>
-        </details>
-        <details class="faq-item" name="faq">
-          <summary>L'application FixNow est-elle gratuite ?<span class="plus" aria-hidden="true"></span></summary>
-          <div class="faq-body"><p>Oui. FixNow est gratuite pour les clients : vous ne payez que le prix convenu avec le prestataire. L'inscription est aussi gratuite pour les prestataires, et les nouveaux inscrits reçoivent 1&nbsp;000&nbsp;DH de crédit sur leur solde FixNow, utilisable dans l'application.</p></div>
-        </details>
-        <details class="faq-item" name="faq">
-          <summary>Puis-je annuler une demande ou une intervention ?<span class="plus" aria-hidden="true"></span></summary>
-          <div class="faq-body"><p>Oui. L'annulation est gratuite à tout moment : FixNow ne facture aucun frais. Si vous avez un empêchement, prévenez votre prestataire au plus tôt par le chat. Si le travail a déjà commencé, l'article 9 des CGU s'applique.</p></div>
-        </details>
-        <details class="faq-item" name="faq">
-          <summary><span>FixNow <span class="uni">fonctionne-t-il</span> pour les urgences, le soir ou le <span class="uni">week-end</span> ?</span><span class="plus" aria-hidden="true"></span></summary>
-          <div class="faq-body"><p>Oui. Au moment de la demande, choisissez « Maintenant » pour recevoir les offres des prestataires disponibles tout de suite, ou « Plus tard » pour planifier l'intervention. Le soir et le week-end, le nombre d'offres dépend des prestataires connectés dans votre zone.</p></div>
-        </details>
-      </div>
+{% include faq-liste.html ouverte=true %}
     </div>
   </section>
 
@@ -303,6 +309,7 @@ style: accueil
           </figure>
           {% include stores.html %}
         </div>
+        <p class="secours-note mention-exemple">Exemple : noms, prix et notes fictifs</p>
       </div>
       <div class="trio" id="trio">
         {% include phone.html ecran="demande" relief=true alt="Écran d'exemple : la demande « Fuite sous le lavabo », avec une photo" %}
@@ -312,6 +319,5 @@ style: accueil
     </div>
   </section>
 
-  <script src="/assets/js/gains.js?v=1" defer></script>
-  <script src="/assets/js/accueil.js?v=6" defer></script>
+  <script src="/assets/js/accueil.js?v=7" defer onerror="document.documentElement.classList.add('sans-js')"></script>
   <script src="/assets/js/trio.js?v=1" defer></script>

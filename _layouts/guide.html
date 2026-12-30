@@ -5,7 +5,9 @@
 # steps_title, steps_intro, steps (t / p), mistakes (liste), call_title, call (liste),
 # service_url, service_name, box_title, need, pros, the_pro, delay (urgent | planifie), faq_title, faq (q / a).
 # Facultatifs : box_lead (phrase avant le texte de l'encadré), box_note (phrase après),
-# now_possible (true : « Maintenant » possible selon les disponibilités, pour delay: planifie).
+# now_possible (true : l'encadré parle aussi de « Maintenant », pour delay: planifie).
+# call, box_lead et box_note acceptent un lien HTML. La FAQ reste en texte simple.
+# Le guide répond à « que faire ? ». « Trouver un pro » et son prix : seulement dans l'encadré, la page de service y répond.
 # Données structurées : jsonld/guide.html (Article + BreadcrumbList + FAQPage).
 layout: base
 ---
@@ -73,8 +75,9 @@ layout: base
             <li>Comparez les offres : prix, note et {% if page.delay == "urgent" %}délai d'arrivée{% else %}disponibilité{% endif %}.</li>
             <li>Choisissez la meilleure, ou faites une contre-offre.</li>
             <li>Payez {{ page.the_pro }} en espèces, une fois le travail terminé.</li>
+            <li>Avant d'activer un profil, nous contrôlons l'identité et le casier judiciaire : <a href="/securite/">voir tous les contrôles</a>.</li>
           </ul>
-          <p>{% if page.delay == "urgent" %}Choisissez «&nbsp;Maintenant&nbsp;» pour une intervention rapide, ou «&nbsp;Plus&nbsp;tard&nbsp;» pour l'heure de votre choix.{% else %}Choisissez «&nbsp;Plus&nbsp;tard&nbsp;» pour fixer le jour et l'heure qui vous arrangent.{% if page.now_possible %} «&nbsp;Maintenant&nbsp;» reste possible, selon les disponibilités des {{ page.pros }} autour de vous.{% endif %}{% endif %} FixNow est actif dans tout Casablanca et à Bouskoura.</p>
+          <p>{% if page.delay == "urgent" %}Avec «&nbsp;Maintenant&nbsp;», {{ page.the_pro }} arrive en général en moins d'une heure. Avec «&nbsp;Plus&nbsp;tard&nbsp;», vous choisissez le jour et l'heure.{% else %}Choisissez «&nbsp;Plus&nbsp;tard&nbsp;» pour fixer le jour et l'heure qui vous arrangent.{% if page.now_possible %} Avec «&nbsp;Maintenant&nbsp;», {{ page.the_pro }} arrive en général en moins d'une heure.{% endif %}{% endif %} FixNow est disponible à Casablanca et Bouskoura.</p>
 {%- if page.box_note %}
           <p>{{ page.box_note }}</p>
 {%- endif %}
