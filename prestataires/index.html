@@ -63,20 +63,17 @@ faq:
   <!-- SIMULATEUR : 4,3 semaines par mois. Sans JavaScript, l'exemple calculé ici reste affiché. -->
 {%- comment -%}
   Exemple de départ : 215 DH x 12 par semaine, le même que sur l'accueil. Commission du mois : 998 DH, donc payée en entier par le crédit.
-  Premier mois (r-premier) = brut - (commission - crédit, si elle dépasse le crédit). Mois suivants (r-net) = brut - commission.
-  Commission du mois de 1 000 DH ou moins : r-credit-tout visible. Au-dessus : r-credit-partie visible, avec r-reste = commission - crédit.
+  Commission du mois égale au crédit ou moins : r-credit-tout visible. Au-dessus : r-credit-partie visible.
 {%- endcomment -%}
 {%- assign brut = 215 | times: 12 | times: 4.3 | round %}
 {%- assign com = 215 | times: 12 | times: 4.3 | times: c.commission | divided_by: 100.0 | round %}
 {%- assign net_mois = brut | minus: com %}
-{%- assign reste = com | minus: c.credit | at_least: 0 %}
-{%- assign premier = brut | minus: reste %}
   <section class="section" id="simulateur" aria-labelledby="simu-title">
     <div class="wrap simu">
       <div class="simu-choix">
         <h2 id="simu-title">Combien <span class="lie">pouvez-vous</span> gagner ?</h2>
         <form id="simu" data-commission="{{ c.commission }}" data-credit="{{ c.credit }}">
-          <label for="s-prix">Votre prix moyen par intervention, hors matériel : <output class="simu-large" id="s-prix-vu" for="s-prix">215&nbsp;DH</output></label>
+          <label for="s-prix">Votre prix moyen par intervention : <output class="simu-large" id="s-prix-vu" for="s-prix">215&nbsp;DH</output></label>
           <input id="s-prix" type="range" min="50" max="600" step="1" value="215" autocomplete="off">
           <label for="s-nombre">Interventions par semaine : <output id="s-vu" for="s-nombre">12</output></label>
           <input id="s-nombre" type="range" min="1" max="20" value="12" autocomplete="off">
@@ -85,15 +82,13 @@ faq:
         <p class="simu-exemple">Exemple : 12 interventions par semaine à 215 DH.</p>
       </div>
       <div class="simu-resultat on-dark" aria-live="polite">
-        <p class="simu-net"><span>Le premier mois, avec le crédit</span><b><span id="r-premier">{% assign k = premier | divided_by: 1000 %}{% assign r = premier | modulo: 1000 | prepend: "000" | slice: -3, 3 %}{{ k }}&nbsp;{{ r }}</span>&nbsp;DH</b></p>
-        <p class="simu-credit" id="r-credit-tout"><b>Le premier mois, vous gardez tout.</b> Votre crédit de {{ c.credit_affiche }}&nbsp;DH paie toute la commission du mois.</p>
-        <p class="simu-credit" id="r-credit-partie" hidden><b>Le premier mois, votre crédit paie une partie de la commission.</b> Il couvre {{ c.credit_affiche }}&nbsp;DH. Il vous reste <span id="r-reste">{{ reste }}</span>&nbsp;DH de commission à payer.</p>
-        <p class="simu-net simu-suivants"><span>Les mois suivants, une fois le crédit utilisé</span><b><span id="r-net">{% assign k = net_mois | divided_by: 1000 %}{% assign r = net_mois | modulo: 1000 | prepend: "000" | slice: -3, 3 %}{{ k }}&nbsp;{{ r }}</span> DH</b><span>environ, par mois, à ce rythme</span></p>
+        <p class="simu-net"><span>Il vous reste environ</span><b><span id="r-net">{% assign k = net_mois | divided_by: 1000 %}{% assign r = net_mois | modulo: 1000 | prepend: "000" | slice: -3, 3 %}{{ k }}&nbsp;{{ r }}</span> DH</b><span>par mois, à ce rythme</span></p>
         <dl>
-          <div><dt>Total du mois</dt><dd><span id="r-brut">{% assign k = brut | divided_by: 1000 %}{% assign r = brut | modulo: 1000 | prepend: "000" | slice: -3, 3 %}{{ k }}&nbsp;{{ r }}</span> DH</dd></div>
+          <div><dt>Payé par vos clients</dt><dd><span id="r-brut">{% assign k = brut | divided_by: 1000 %}{% assign r = brut | modulo: 1000 | prepend: "000" | slice: -3, 3 %}{{ k }}&nbsp;{{ r }}</span> DH</dd></div>
           <div><dt>Commission FixNow ({{ c.commission }} %)</dt><dd><span id="r-com">{{ com }}</span> DH</dd></div>
         </dl>
-        <p class="simu-credit" id="r-mention">Estimation, pas un revenu garanti. Crédit utilisable une seule fois.</p>
+        <p class="simu-credit"><b id="r-credit-tout"{% if com > c.credit %} hidden{% endif %}>Le premier mois, vous gardez tout : <span><span id="r-tout">{% assign k = brut | divided_by: 1000 %}{% assign r = brut | modulo: 1000 | prepend: "000" | slice: -3, 3 %}{{ k }}&nbsp;{{ r }}</span>&nbsp;DH.</span></b><b id="r-credit-partie"{% unless com > c.credit %} hidden{% endunless %}>Le premier mois, votre crédit paie <span>{{ c.credit_affiche }}&nbsp;DH de commission.</span></b> App gratuite, inscription gratuite, et nos {{ c.credit_affiche }}&nbsp;DH offerts paient vos premières commissions.</p>
+        <p class="simu-mention">Estimation, pas un revenu garanti. Crédit utilisable une seule fois.</p>
       </div>
     </div>
   </section>
@@ -215,6 +210,6 @@ faq:
 
 {% include bloc-telecharger.html titre="Prêt à recevoir vos premières demandes ?" texte="Installez FixNow, choisissez le profil Prestataire ou Agence et envoyez vos documents." %}
 
-  <script src="/assets/js/gains.js?v=2" defer onerror="document.documentElement.classList.add('sans-js')"></script>
-  <script src="/assets/js/prestataires.js?v=7" defer onerror="document.documentElement.classList.add('sans-js')"></script>
+  <script src="/assets/js/gains.js?v=3" defer onerror="document.documentElement.classList.add('sans-js')"></script>
+  <script src="/assets/js/prestataires.js?v=8" defer onerror="document.documentElement.classList.add('sans-js')"></script>
   <script src="/assets/js/trio.js?v=1" defer></script>

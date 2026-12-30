@@ -1,4 +1,4 @@
-/* Accueil : maquette du haut de page, recherche de métier, démo, carte. Les téléphones 3D sont dans trio.js.
+/* Accueil : maquette du haut de page, recherche de métier, démo, sécurité, gains, carte. Les téléphones 3D sont dans trio.js.
    Sans JavaScript ou sans ce fichier, tout le contenu utile reste affiché. */
 (function () {
   if (!window.fixnowRelief) return; // refonte.js n'a pas chargé : la page reste entière
@@ -295,6 +295,117 @@
     $$(".trouver-idees button", form).forEach(function (b) {
       b.addEventListener("click", function () { champ.value = b.textContent; champ.focus(); montrer(); });
     });
+  })();
+
+  /* ---------- Sécurité : la porte. Il sonne, on regarde, on vérifie, c'est bon. Une boucle de 9 s, à l'horloge de fixnowRelief (refonte.js) ----------
+     Les lignes sont retracées à chaque image, du judas aux cartes : leurs bouts sont calculés avec les transformations du CSS (.porte-bloc, .battant), rien n'est mesuré. */
+  (function () {
+    var BOUCLE = 9, SONNE = .4, OEIL = 1.8, LUMIERE = [2.9, 3.65, 4.4, 5.15], TRAJET = .75, VERIFIE = 6.1, OUVRE = 6.35, FERME = 8, FIN = 8.15, ANGLE = 23;
+    var schema = $("#schema"), porte = $("#porte"), battant = $(".battant", porte), judas = $(".judas", porte), cartes = $$(".protections li", schema);
+    var large = matchMedia("(min-width: 700px)"), NS = "http://www.w3.org/2000/svg", M = null, debut = null, etat = {};
+    if (CALME || !IO) return;
+    function creer(nom, classe, parent) { var e = document.createElementNS(NS, nom); e.setAttribute("class", classe); return parent.appendChild(e); }
+    var plan = creer("svg", "liens", schema);
+    plan.setAttribute("aria-hidden", "true");
+    schema.insertBefore(plan, $(".protections", schema));
+    var liens = cartes.map(function (c, i) {
+      var g = creer("g", "lien", plan), l = { g: g };
+      ["lueur-ligne", "base", "plein", "eclat-halo", "eclat"].forEach(function (n) { (l[n] = creer("path", n, g)).setAttribute("pathLength", "1"); });
+      l.plein.style.strokeDasharray = "1 2";
+      c.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") g.classList.add("vif"); });
+      c.addEventListener("pointerleave", function () { g.classList.remove("vif"); });
+      return l;
+    });
+    function mesurer() {
+      var s = fixnowPlace(schema), p = fixnowPlace(porte), w = battant.offsetWidth, b = (p.l - w) / 2, h = battant.offsetHeight;
+      M = { w: w, cx: p.x - s.x + p.l / 2, cy: p.y - s.y + p.h / 2, loin: w * 5.6, L: p.l / 2, gond: b - p.l / 2, droite: b + w - p.l / 2,
+            rayon: judas.offsetWidth / 2 + w * .011, jx: 0, jy: b + h * .28 - p.h / 2, rail: b + h * .565 - p.h / 2,
+            cartes: cartes.map(function (c) { var r = fixnowPlace(c); return { x: r.x - s.x, y: r.y - s.y, l: r.l, h: r.h }; }) };
+    }
+    // Un point de la porte (depuis son centre), à l'écran. battant : il tourne avec lui, de « o » degrés.
+    function voir(x, y, z, ici, a, o) {
+      var p = [x, y, z];
+      if (o !== undefined) { p = fixnowTourner([x - M.gond, y, z], 0, 1, 0, o); p[0] += M.gond; p[2] -= M.w * .03; }
+      p = fixnowTourner(fixnowTourner(fixnowTourner(p, 0, 1, 0, 13 * ici[2]), 1, 0, 0, 3 * ici[2]), -ici[1], ici[0], 0, a);
+      var k = M.loin / (M.loin - p[2]);
+      return [M.cx + p[0] * k, M.cy + p[1] * k];
+    }
+    // De la porte à la carte : à plat, une diagonale à 45 degrés, à plat
+    function rejoindre(d, p, x, y) {
+      var sx = x > p[0] ? 1 : -1, sy = y > p[1] ? 1 : -1, dx = Math.abs(x - p[0]), dy = Math.abs(y - p[1]);
+      if (dy < dx * .7) { var a = (dx - dy) * .45; d.push([p[0] + sx * a, p[1]], [p[0] + sx * (a + dy), y]); }
+      else { var r = dx * .3, m = p[0] + sx * (dx * .2 + r); d.push([p[0] + sx * dx * .2, p[1]], [m, p[1] + sy * r], [m, y - sy * r], [m + sx * r, y]); }
+      d.push([x, y]);
+    }
+    function tracer(ici, a, o, flotte) {
+      cartes.forEach(function (c, i) {
+        var s = i % 2 ? 1 : -1, bas = i > 1, r = M.cartes[i], y = r.y + flotte[i], d, z = M.w * .045, q, p;
+        if (large.matches) {
+          if (bas) { q = M.rail; d = [voir(0, M.jy + M.rayon, z, ici, a, o), voir(0, q, 0, ici, a, o)]; }
+          else { q = M.jy; d = [voir(s * M.rayon, q, z, ici, a, o)]; }
+          d.push(voir(s > 0 ? M.droite : M.gond, q, 0, ici, a, o)); d.push(p = voir(s * M.L, q, 0, ici, a));
+          rejoindre(d, p, s < 0 ? r.x + r.l - 14 : r.x + 14, y + r.h / 2);
+        } else {
+          // Mobile : la première rangée par le haut, la deuxième par l'extérieur, sans croiser un texte
+          var angle = bas ? .5 : 0, x = bas ? (s < 0 ? r.x - 9 : r.x + r.l + 9) : r.x + r.l / 2 + s * r.l * .22, k = bas ? 26 : 14;
+          q = M.jy + M.rayon * Math.sin(angle);
+          d = [voir(s * M.rayon * Math.cos(angle), q, z, ici, a, o), voir(s > 0 ? M.droite : M.gond, q, 0, ici, a, o), p = voir(s * M.L, q, 0, ici, a)];
+          d.push([x - s * k, p[1]], [x, p[1] + k]);
+          if (bas) d.push([x, y + r.h / 2], [x - s * 20, y + r.h / 2]); else d.push([x, y + 14]);
+        }
+        d = "M" + d.map(function (n) { return n[0].toFixed(1) + " " + n[1].toFixed(1); }).join("L");
+        for (var n in liens[i]) if (n !== "g") liens[i][n].setAttribute("d", d);
+      });
+    }
+    function doux(t) { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); }
+    function classe(el, nom, oui, cle) { if (etat[cle] !== oui) { etat[cle] = oui; el.classList.toggle(nom, oui); } }
+    function rendu(ici, a, f, temps) {
+      if (!M) return;
+      if (debut === null && pret) debut = temps;
+      var t = debut === null ? 0 : (temps - debut) % BOUCLE;
+      var o = ANGLE * (doux((t - OUVRE) / 1.1) - doux((t - FERME) / .9));
+      battant.style.setProperty("--o", o.toFixed(2) + "deg");
+      classe(porte, "entrouverte", o > .05, "jour");
+      classe(schema, "m-sonne", t > SONNE && t < OEIL, "sonne");
+      classe(schema, "m-oeil", t > OEIL && t < FIN + .15, "oeil");
+      classe(schema, "m-verifie", t > VERIFIE && t < FIN, "verifie");
+      classe(schema, "m-ouvre", t > OUVRE + .15 && t < FERME, "ouvre");
+      // Les cartes flottent un peu, chacune à son rythme ; la ligne suit
+      var flotte = cartes.map(function (c, i) {
+        var y = 3.5 * Math.min(1, temps / 2) * Math.sin((temps / (5.2 + i * .45) + i * .3) * 2 * Math.PI), u = (t - LUMIERE[i]) / TRAJET, l = liens[i], court = u > 0 && u < 1;
+        c.style.transform = "translateY(" + y.toFixed(2) + "px)";
+        classe(c, "allume", u > .92 && t < FIN, "c" + i);
+        // La lumière part du judas ; derrière elle, la ligne reste allumée
+        var v = 1 - Math.pow(1 - Math.max(0, Math.min(1, u)), 1.6);
+        l.eclat.style.opacity = court ? 1 : 0; l["eclat-halo"].style.opacity = court ? .38 : 0;
+        l.eclat.style.strokeDashoffset = l["eclat-halo"].style.strokeDashoffset = (-v * .9).toFixed(3);
+        l.plein.style.strokeDashoffset = (1 - v).toFixed(3);
+        l.plein.style.opacity = u > 0 ? (1 - doux((t - FIN) / .6)).toFixed(2) : 0;
+        return y;
+      });
+      tracer(ici, a, o, flotte);
+    }
+    var pret = false;
+    schema.classList.add("vivante");
+    fixnowMesurer(function () { mesurer(); tracer([0, 0, 1], 0, 0, [0, 0, 0, 0]); });
+    fixnowArrivee(porte, .45, function () { pret = true; });
+    fixnowRelief(porte, { angle: 20, onde: { haut: 0, duree: 6 }, hote: schema, quoi: "la scène", rendu: rendu });
+  })();
+
+  /* ---------- Gains d'un prestataire : calcul dans gains.js, commun avec /prestataires/ ---------- */
+  (function () {
+    var form = $("#gains"), prix = $("#g-prix"), nombre = $("#g-nombre");
+    if (!window.fixnowGains) return; // gains.js n'a pas chargé : l'exemple reste affiché
+    function calculer() {
+      var g = fixnowGains(+prix.value, +nombre.value, +form.dataset.commission);
+      $("#g-prix-vu").textContent = prix.value; prix.setAttribute("aria-valuetext", prix.value + " DH");
+      $("#g-nombre-vu").textContent = nombre.value;
+      [prix, nombre].forEach(function (c) { c.style.setProperty("--p", (c.value - c.min) / (c.max - c.min) * 100 + "%"); });
+      $("#g-net").textContent = $("#g-net-barre").textContent = fixnowDH(g.net);
+    }
+    form.addEventListener("input", calculer);
+    form.addEventListener("submit", function (e) { e.preventDefault(); });
+    calculer();
   })();
 
   /* ---------- Carte : le plan sort du pin, puis un repère tombe sur un quartier à la fois ---------- */
