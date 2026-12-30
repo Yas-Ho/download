@@ -1,8 +1,8 @@
 /* Calcul des gains d'un prestataire, commun à l'accueil et à /prestataires/ (même règle en Liquid dans les deux pages, sans JavaScript) :
-   brut = prix x interventions par semaine x 4,3 semaines ; net = brut - commission (en %). Montants arrondis au dirham, net + commission = brut.
+   brut = prix x interventions par semaine x 4,3 semaines ; net = brut - commission (en %), chacun arrondi au dirham. Seul le net est affiché.
    Les produits restent en nombres entiers jusqu'à la division : pas d'erreur d'arrondi. */
 function fixnowGains(prix, parSemaine, commission) {
-  var dixiemes = prix * parSemaine * 43, brut = Math.round(dixiemes / 10), due = Math.round(dixiemes * commission / 1000);
-  return { brut: brut, net: brut - due, commission: due };
+  var dixiemes = prix * parSemaine * 43;
+  return { net: Math.round(dixiemes / 10) - Math.round(dixiemes * commission / 1000) };
 }
 function fixnowDH(n) { return String(n).replace(/\B(?=(\d{3})+$)/g, "\u00a0"); }
