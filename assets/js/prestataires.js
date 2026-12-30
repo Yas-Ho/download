@@ -6,20 +6,15 @@
 
   /* Simulateur : calcul commun avec l'accueil, dans gains.js */
   (function () {
-    var form = $("#simu"), prix = $("#s-prix"), nombre = $("#s-nombre"), dh = fixnowDH;
+    var form = $("#simu"), prix = $("#s-prix"), nombre = $("#s-nombre");
     function calculer() {
-      var p = +prix.value, n = +nombre.value, g = fixnowGains(p, n, +form.dataset.commission), tout = g.commission <= +form.dataset.credit;
+      var p = +prix.value, n = +nombre.value;
       $("#s-prix-vu").textContent = p + "\u00a0DH";
       $("#s-vu").textContent = n;
       prix.setAttribute("aria-valuetext", p + " DH");
       prix.style.setProperty("--p", (p - prix.min) / (prix.max - prix.min) * 100 + "%");
       nombre.style.setProperty("--p", (n - 1) / 19 * 100 + "%");
-      $("#r-brut").textContent = $("#r-tout").textContent = dh(g.brut);
-      $("#r-com").textContent = dh(g.commission);
-      $("#r-net").textContent = dh(g.net);
-      // « Vous gardez tout » : seulement quand le crédit paie toute la commission du mois
-      $("#r-credit-tout").hidden = !tout;
-      $("#r-credit-partie").hidden = tout;
+      $("#r-net").textContent = fixnowDH(fixnowGains(p, n, +form.dataset.commission).net);
     }
     form.addEventListener("input", calculer);
     form.addEventListener("submit", function (e) { e.preventDefault(); });

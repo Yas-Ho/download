@@ -62,8 +62,8 @@ faq:
 
   <!-- SIMULATEUR : 4,3 semaines par mois. Sans JavaScript, l'exemple calculé ici reste affiché. -->
 {%- comment -%}
-  Exemple de départ : 215 DH x 12 par semaine, le même que sur l'accueil. Commission du mois : 998 DH, donc payée en entier par le crédit.
-  Commission du mois égale au crédit ou moins : r-credit-tout visible. Au-dessus : r-credit-partie visible.
+  Exemple de départ : 215 DH x 12 par semaine, le même que sur l'accueil. Même calcul que gains.js.
+  Le crédit n'a pas de durée : sa phrase est fixe, elle ne dépend pas des curseurs.
 {%- endcomment -%}
 {%- assign brut = 215 | times: 12 | times: 4.3 | round %}
 {%- assign com = 215 | times: 12 | times: 4.3 | times: c.commission | divided_by: 100.0 | round %}
@@ -72,7 +72,7 @@ faq:
     <div class="wrap simu">
       <div class="simu-choix">
         <h2 id="simu-title">Combien <span class="lie">pouvez-vous</span> gagner ?</h2>
-        <form id="simu" data-commission="{{ c.commission }}" data-credit="{{ c.credit }}">
+        <form id="simu" data-commission="{{ c.commission }}">
           <label for="s-prix">Votre prix moyen par intervention : <output class="simu-large" id="s-prix-vu" for="s-prix">215&nbsp;DH</output></label>
           <input id="s-prix" type="range" min="50" max="600" step="1" value="215" autocomplete="off">
           <label for="s-nombre">Interventions par semaine : <output id="s-vu" for="s-nombre">12</output></label>
@@ -83,12 +83,8 @@ faq:
       </div>
       <div class="simu-resultat on-dark" aria-live="polite">
         <p class="simu-net"><span>Il vous reste environ</span><b><span id="r-net">{% assign k = net_mois | divided_by: 1000 %}{% assign r = net_mois | modulo: 1000 | prepend: "000" | slice: -3, 3 %}{{ k }}&nbsp;{{ r }}</span> DH</b><span>par mois, à ce rythme</span></p>
-        <dl>
-          <div><dt>Payé par vos clients</dt><dd><span id="r-brut">{% assign k = brut | divided_by: 1000 %}{% assign r = brut | modulo: 1000 | prepend: "000" | slice: -3, 3 %}{{ k }}&nbsp;{{ r }}</span> DH</dd></div>
-          <div><dt>Commission FixNow ({{ c.commission }} %)</dt><dd><span id="r-com">{{ com }}</span> DH</dd></div>
-        </dl>
-        <p class="simu-credit"><b id="r-credit-tout"{% if com > c.credit %} hidden{% endif %}>Le premier mois, vous gardez tout : <span><span id="r-tout">{% assign k = brut | divided_by: 1000 %}{% assign r = brut | modulo: 1000 | prepend: "000" | slice: -3, 3 %}{{ k }}&nbsp;{{ r }}</span>&nbsp;DH.</span></b><b id="r-credit-partie"{% unless com > c.credit %} hidden{% endunless %}>Le premier mois, votre crédit paie <span>{{ c.credit_affiche }}&nbsp;DH de commission.</span></b> App gratuite, inscription gratuite, et nos {{ c.credit_affiche }}&nbsp;DH offerts paient vos premières commissions.</p>
-        <p class="simu-mention">Estimation, pas un revenu garanti. Crédit utilisable une seule fois.</p>
+        <p style="margin-top:22px;padding:12px 0;border:solid #333;border-width:1px 0;color:#BDBDBD">Commission FixNow : {{ c.commission }} % du prix du service</p>
+        <p class="simu-credit"><b>0 DH de commission sur environ {{ c.travaux_affiche }} premiers DH de travaux, grâce à vos {{ c.credit_affiche }} DH de crédit</b> App gratuite, inscription gratuite.</p>
       </div>
     </div>
   </section>
@@ -104,7 +100,7 @@ faq:
       <figure class="partage">
         <figcaption>Exemple pour un service à 200 DH</figcaption>
         <div class="part-barre" aria-hidden="true"><span style="width:{{ garde }}%">182 DH pour vous</span><i></i></div>
-        <p><span>Il vous reste <b>182 DH</b></span><span>Commission <b>18 DH</b></span></p>
+        <p><span>Il vous reste <b>182 DH</b></span></p>
       </figure>
     </div>
   </section>
@@ -210,6 +206,6 @@ faq:
 
 {% include bloc-telecharger.html titre="Prêt à recevoir vos premières demandes ?" texte="Installez FixNow, choisissez le profil Prestataire ou Agence et envoyez vos documents." %}
 
-  <script src="/assets/js/gains.js?v=3" defer onerror="document.documentElement.classList.add('sans-js')"></script>
-  <script src="/assets/js/prestataires.js?v=8" defer onerror="document.documentElement.classList.add('sans-js')"></script>
+  <script src="/assets/js/gains.js?v=4" defer onerror="document.documentElement.classList.add('sans-js')"></script>
+  <script src="/assets/js/prestataires.js?v=9" defer onerror="document.documentElement.classList.add('sans-js')"></script>
   <script src="/assets/js/trio.js?v=1" defer></script>
