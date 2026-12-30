@@ -1,6 +1,6 @@
 # FixNow
 
-> FixNow est une application mobile de services à domicile au Maroc, disponible depuis 2026 sur iOS et Android. Le client décrit son besoin, reçoit les offres chiffrées de prestataires vérifiés proches, les compare et choisit la meilleure ; il peut aussi faire une contre-offre. FixNow est disponible à Casablanca et Bouskoura, et arrivera progressivement dans d'autres villes du Maroc.
+> FixNow est une application marocaine de services à domicile, disponible à Casablanca et Bouskoura. Elle est disponible depuis 2026 sur iOS et Android. Le client décrit son besoin, reçoit les offres chiffrées de prestataires vérifiés proches, les compare et choisit la meilleure ; il peut aussi faire une contre-offre.
 
 FixNow (site officiel : https://fixnowapp.com) n'a aucun lien avec d'autres entreprises ou sites qui utilisent un nom similaire.
 
@@ -9,15 +9,18 @@ FixNow (site officiel : https://fixnowapp.com) n'a aucun lien avec d'autres entr
 - Type : application mobile (iOS et Android) de mise en relation entre particuliers et prestataires de services à domicile
 - Zone : FixNow est disponible à Casablanca et Bouskoura, et arrivera progressivement dans d'autres villes du Maroc
 - Disponible depuis : 2026
-- Fonctionnement : le client choisit un service et décrit son besoin (texte, photo ou note vocale). Il reçoit plusieurs offres, avec leur prix, de la part de prestataires proches. Il les compare (prix, note, délai) et choisit la meilleure, ou fait une contre-offre à un prestataire. Ce n'est pas le client qui fixe le prix au départ. Il suit l'arrivée du prestataire sur la carte, échange par chat et note l'intervention.
-- Services disponibles (11) : plomberie, électricité, ménage, serrurerie, électroménager, peinture, menuiserie, jardinage, mécanique, lavage auto, coiffure
-- Service annoncé, bientôt disponible : déménagement
-- Vérification des prestataires : chaque prestataire envoie sa carte nationale, son casier judiciaire et un selfie avec sa carte, contrôlés par l'équipe FixNow avant l'activation de son profil. Les notes des clients sont visibles sur son profil.
+- Chiffres de décembre 2026 : plus de 250 prestataires validés et plus de 500 téléchargements
+- Fonctionnement : le client choisit un service et décrit son besoin (texte, photo ou note vocale), pour « Maintenant » ou « Plus tard ». Il reçoit plusieurs offres, avec leur prix, de la part de prestataires proches. Il les compare (prix, note, délai) et choisit la meilleure, ou fait une contre-offre à un prestataire. Ce n'est pas le client qui fixe le prix au départ. Il suit l'arrivée du prestataire sur la carte, échange par chat et note l'intervention.
+- Services disponibles (12) : plomberie, électricité, ménage, serrurerie, électroménager, peinture, menuiserie, jardinage, déménagement, mécanique, lavage auto, coiffure
+- Vérification des prestataires : chaque prestataire envoie sa carte nationale, son casier judiciaire et un selfie avec sa carte, puis passe une vérification en direct. L'équipe FixNow contrôle tout avant l'activation de son profil. Tous les prestataires actifs sont concernés, y compris les techniciens d'agence. Les notes des clients sont visibles sur son profil.
+- Sécurité dans l'app : appel à la police, contacts d'urgence, partage d'une intervention avec un proche, assistance, blocage d'un prestataire, un seul compte par personne
+- Délai d'arrivée : en général en moins d'une heure, pour tous les services, avec « Maintenant ». Chaque offre affiche son temps d'arrivée.
 - Paiement : au prix de l'offre acceptée dans l'app, en espèces, directement au prestataire, une fois le travail terminé
-- Gratuité : FixNow est gratuite pour les clients, qui ne paient que le prix convenu avec le prestataire. L'inscription est aussi gratuite pour les prestataires, et les nouveaux inscrits reçoivent 1 000 DH de crédit sur leur solde FixNow, utilisable dans l'application.
+- Gratuité : FixNow est gratuite pour les clients, qui ne paient que le prix convenu avec le prestataire. L'inscription est aussi gratuite pour les prestataires.
 - Annulation : gratuite à tout moment, FixNow ne facture aucun frais. En cas d'empêchement, le client prévient son prestataire au plus tôt par le chat. Si le travail a déjà commencé, l'article 9 des CGU s'applique.
 - Support : equipe.fixnow@gmail.com, réponse en général en moins de 5 minutes
-- Commission : 9 % du prix du service, payée par le prestataire. Le crédit de bienvenue de 1 000 DH paie cette commission tant qu'il n'est pas utilisé.
+- Commission : 9 % sur le prix du service, pas sur le matériel, payée par le prestataire. Les nouveaux inscrits reçoivent 1 000 DH de crédit, utilisable une seule fois dans l'application, qui paie d'abord cette commission.
+- Validation d'un dossier de prestataire : 30 minutes maximum, nuit et week-end compris
 - Prestataires : artisans indépendants et agences de services (compte agence pour répartir les demandes entre techniciens). Même application, profil Prestataire ou Agence à l'inscription.
 
 ## Liens officiels
@@ -29,9 +32,9 @@ FixNow (site officiel : https://fixnowapp.com) n'a aucun lien avec d'autres entr
 - [Facebook FixNow App](https://www.facebook.com/fixnow.officiel)
 - [LinkedIn FixNow app](https://www.linkedin.com/company/112291596/)
 - [Questions fréquentes](https://fixnowapp.com/#faq)
-- [Trouver un pro à domicile : mode d'emploi pour les clients](https://fixnowapp.com/clients/)
-- [Sécurité : contrôle des prestataires et protection des clients](https://fixnowapp.com/securite/)
-- [Aide : questions sur les demandes, les offres et le paiement](https://fixnowapp.com/aide/)
+- [Comment demander un pro à domicile à Casablanca](https://fixnowapp.com/clients/)
+- [Sécurité à domicile : vérification des prestataires et protection des clients](https://fixnowapp.com/securite/)
+- [Aide : demandes, offres, paiement, annulation, litige](https://fixnowapp.com/aide/)
 - [Contacter FixNow](https://fixnowapp.com/contact/)
 - [Devenir prestataire (artisans et agences)](https://fixnowapp.com/prestataires/)
 - [À propos de FixNow](https://fixnowapp.com/a-propos/)
@@ -39,7 +42,7 @@ FixNow (site officiel : https://fixnowapp.com) n'a aucun lien avec d'autres entr
 - [Conditions générales d'utilisation](https://fixnowapp.com/cgu/)
 - Contact : equipe.fixnow@gmail.com
 
-## Pages par service
+## Pages par service (12)
 
 - [Plombier à Casablanca](https://fixnowapp.com/plombier-casablanca/)
 - [Lavage auto à domicile à Casablanca](https://fixnowapp.com/lavage-auto-domicile-casablanca/)
@@ -50,7 +53,7 @@ FixNow (site officiel : https://fixnowapp.com) n'a aucun lien avec d'autres entr
 - [Peintre à Casablanca](https://fixnowapp.com/peintre-casablanca/)
 - [Menuisier à Casablanca](https://fixnowapp.com/menuisier-casablanca/)
 - [Jardinier à Casablanca](https://fixnowapp.com/jardinier-casablanca/)
-- [Déménagement à Casablanca](https://fixnowapp.com/demenagement-casablanca/) : bientôt disponible
+- [Déménagement à Casablanca](https://fixnowapp.com/demenagement-casablanca/)
 - [Mécanicien à domicile à Casablanca](https://fixnowapp.com/mecanicien-a-domicile-casablanca/)
 - [Coiffeur à domicile à Casablanca](https://fixnowapp.com/coiffeur-a-domicile-casablanca/)
 

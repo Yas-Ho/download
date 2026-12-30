@@ -27,7 +27,7 @@ main h2, .section h2 { font-size: clamp(2rem, 7.4vw, 3.25rem); }
 .ap-mission { display: grid; gap: 40px; }
 .ap-textes h2 { font-size: clamp(1.75rem, 6.6vw, 2.5rem); }
 .ap-textes p { margin-top: 14px; color: var(--gray); font-size: 1.0625rem; max-width: 36rem; }
-.ap-textes h2 + p + h2 { margin-top: 44px; }
+.ap-textes p + h2 { margin-top: 44px; }
 .ap-scene { container-type: inline-size; border-radius: 28px; background: var(--mist); overflow: hidden; }
 .scene-corps { position: relative; height: 430px; }
 .gris { position: absolute; display: flex; align-items: center; gap: 10px; height: 56px; padding: 0 20px 0 16px; border-radius: 28px 28px 28px 8px; background: #D9D9D9; color: #454545; font-weight: 700; letter-spacing: -.015em; white-space: nowrap; opacity: 0; }
@@ -123,6 +123,8 @@ main h2, .section h2 { font-size: clamp(2rem, 7.4vw, 3.25rem); }
 .duo-pro { background: var(--yellow); }
 .ap-duo h2 { font-size: clamp(1.75rem, 6.4vw, 2.5rem); }
 .ap-duo > p { margin-top: 12px; color: var(--gray); }
+.ap-duo > .mention-exemple { margin: 0; }
+.ap-duo > .mention-exemple + h2 { margin-top: 18px; }
 .duo-pro > p { color: #2b2410; }
 .ap-duo > p a { color: var(--ink); font-weight: 700; text-underline-offset: 3px; }
 /* les deux boutons sont alignés en bas des cartes */
@@ -149,7 +151,7 @@ main h2, .section h2 { font-size: clamp(2rem, 7.4vw, 3.25rem); }
 
 @media (max-width: 767px) {
   /* étapes : numéros, ligne jaune et textes ; les offres sont déjà montrées au-dessus */
-  .morceau { display: none; }
+  .morceau, .mention-etapes { display: none; }
   .ap-fil { gap: 24px; margin-top: 24px; }
   .ap-lien { margin-top: 18px; }
   .ap-fil > li { align-items: center; min-height: 42px; }

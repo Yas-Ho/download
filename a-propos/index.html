@@ -8,7 +8,7 @@ jsonld: jsonld/webpage.html
 webpage_type: AboutPage
 breadcrumb: "À propos"
 h1: "À propos de FixNow"
-intro: "Trouver facilement un pro de confiance, au bon prix, grâce aux offres : c'est ce que FixNow rend possible à Casablanca et à Bouskoura."
+intro: "FixNow est une application marocaine de services à domicile, disponible à Casablanca et Bouskoura. Son but\_: vous aider à trouver facilement un pro de confiance, au bon prix, grâce aux offres."
 a_publier: true
 ---
 {%- assign c = site.data.chiffres %}{% assign ex = c.exemple %}{% assign choisi = ex.offres | where: "id", ex.choisi | first %}{% assign bientot = site.data.metiers | where: "bientot", true %}
@@ -27,7 +27,7 @@ a_publier: true
       </div>
       <div class="ap-logo" id="logo-3d" aria-hidden="true"><span class="garde-halo"></span><span class="halo-fondu"><i></i></span><div class="coeur"><div class="coeur-bloc"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span><svg><use href="#fx-mark"/></svg></span></div></div></div>
       <dl class="ap-chiffres">
-        <div><dt>prestataires</dt><dd>+{{ c.prestataires }}</dd></div>
+        <div><dt>prestataires validés (décembre 2026)</dt><dd>+{{ c.prestataires }}</dd></div>
         <div><dt>métiers</dt><dd>{{ site.data.metiers.size | minus: bientot.size }}</dd></div>
         <div><dt>d'arrivée, en général</dt><dd><span class="invisible">moins de </span><span aria-hidden="true">&lt;&nbsp;</span>{{ c.arrivee_heures }}&nbsp;h</dd></div>
         <div><dt>de réponse, en général</dt><dd><span class="invisible">moins de </span><span aria-hidden="true">&lt;&nbsp;</span>{{ c.support_minutes }}&nbsp;min</dd></div>
@@ -41,9 +41,11 @@ a_publier: true
     <div class="wrap ap-mission">
       <div class="ap-textes">
         <h2>Qu'est-ce que FixNow ?</h2>
-        <p>FixNow est une application mobile de services à domicile au Maroc, disponible depuis 2026 sur iOS et Android. Elle met en relation les particuliers avec des prestataires vérifiés dans 11 métiers, de la plomberie à la coiffure à domicile. Le déménagement arrive bientôt.</p>
+        <p>FixNow est une application mobile de services à domicile au Maroc, disponible depuis 2026 sur iOS et Android. Elle met en relation les particuliers avec des prestataires vérifiés dans 12 métiers, dont la plomberie, le déménagement et la coiffure à domicile.</p>
+        <p>En décembre 2026, FixNow compte plus de {{ c.prestataires }} prestataires validés et plus de {{ c.telechargements }} téléchargements. Le site officiel de FixNow est <a href="/">fixnowapp.com</a>.</p>
         <h2>Notre mission</h2>
         <p>Trouver un pro de confiance ne devrait pas demander des heures d'appels ni des devis à rallonge. FixNow rend cette recherche simple : vous décrivez votre besoin une fois, des prestataires vérifiés proches de chez vous vous font une offre, et vous choisissez celle qui vous convient, au bon prix.</p>
+        <div class="secours-note mention-exemple">Exemple : noms, prix et notes fictifs</div>
       </div>
       <div class="ap-scene" id="mission" role="img" aria-label="Au lieu de réponses en désordre, « Appel sans réponse », « Devis à venir », « Rappelez demain », une seule demande, « {{ ex.besoin }} », et trois offres : {% for o in ex.offres %}{{ o.nom }} {{ o.prix }} DH{% unless forloop.last %}, {% endunless %}{% endfor %}">
         <div class="scene-corps" aria-hidden="true">
@@ -83,6 +85,7 @@ a_publier: true
           <p>Le prestataire intervient. Vous le payez en espèces, directement, une fois le travail terminé, puis vous notez l'intervention.</p>
         </li>
       </ol>
+      <p class="secours-note mention-exemple mention-etapes">Exemple : noms, prix et notes fictifs</p>
       <p class="ap-lien"><a class="cta-link" href="/clients/">Voir le parcours en images</a></p>
     </div>
   </section>
@@ -94,6 +97,7 @@ a_publier: true
       <div>
         <h2 id="verif-title">Des prestataires vérifiés</h2>
         <p class="lueur-lead">Chaque prestataire envoie sa carte nationale, son casier judiciaire et un selfie avec sa carte, puis passe une vérification en direct. L'équipe FixNow contrôle tout avant d'activer son profil. Les notes laissées après chaque intervention sont visibles sur son profil.</p>
+        <p class="lueur-lead mention-exemple">Exemple : profil et note fictifs</p>
         <a class="cta-link" href="/securite/">Voir la page Sécurité</a>
       </div>
       <div class="fiche" id="verif" role="img" aria-label="Profil de {{ choisi.nom }}, {{ ex.artisan | downcase }}, noté {{ choisi.note }}. Carte nationale, casier judiciaire, selfie avec la carte et vérification en direct : contrôlés. Profil vérifié">
@@ -108,7 +112,7 @@ a_publier: true
     <div class="wrap">
       <div class="section-head">
         <h2 id="metiers-title">Nos métiers</h2>
-        <p>Choisissez un métier pour voir les besoins les plus courants et le fonctionnement de FixNow.</p>
+        <p>Choisissez un métier pour voir les besoins les plus courants et le fonctionnement de FixNow. En attendant le pro, nos <a href="/guides/">guides pratiques</a> vous donnent les premiers gestes.</p>
       </div>
       <ul class="grid">
 {% include service-tiles.html %}
@@ -151,12 +155,14 @@ a_publier: true
     <div class="wrap duo-cartes">
       <article class="ap-duo duo-pro">
         <div class="duo-image" aria-hidden="true"><div class="d-demande">{% assign d = c.exemple_electricite.demandes[0] %}<p><i><svg><use href="#fx-mark"/></svg></i><span><b>Nouvelle demande de service</b>Demande d'électricité à proximité</span></p><p class="d-besoin"><img src="/assets/img/prise-ampoule.svg" alt="" width="160" height="160" loading="lazy"><b>{{ d.besoin }}</b></p><u>Faire une offre</u></div></div>
+        <p class="mention-exemple">Exemple : demande fictive</p>
         <h2>Vous êtes artisan ou agence ?</h2>
         <p>Artisans indépendants et agences de services utilisent la même application : ils reçoivent les demandes de leur zone, voient le besoin avant de se déplacer et envoient leur offre au prix qu'ils fixent. L'application et l'inscription sont gratuites pour les prestataires.</p>
         <a class="btn btn-ink btn-lg" href="/prestataires/">Devenir prestataire</a>
       </article>
       <article class="ap-duo duo-contact">
         <div class="duo-image" aria-hidden="true"><ul class="d-chat"><li class="moi">Bonjour, je peux réserver pour demain ?</li><li>Bonjour Salma. Oui, choisissez « Plus tard » dans l'app.</li></ul></div>
+        <p class="mention-exemple">Exemple : conversation fictive</p>
         <h2>Nous contacter</h2>
         <p>Une question, une suggestion ou un problème avec une intervention ? Écrivez-nous à <a href="mailto:equipe.fixnow@gmail.com">equipe.fixnow@gmail.com</a>. Notre équipe vous répond en général en moins de 5 minutes. L'équipe répond aussi dans l'app, via «&nbsp;Aide&nbsp;».</p>
         <p>Vous pouvez aussi nous suivre et nous écrire sur nos réseaux officiels : <a href="https://www.instagram.com/fixnow.app/" rel="noopener" target="_blank">Instagram</a>, <a href="https://www.facebook.com/fixnow.officiel" rel="noopener" target="_blank">Facebook</a> et <a href="https://www.linkedin.com/company/112291596/" rel="noopener" target="_blank">LinkedIn</a>.</p>

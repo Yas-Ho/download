@@ -2,6 +2,7 @@
 layout: base
 refonte: true
 style: aide
+script: "aide.js?v=4"
 title: "Aide : demande, offres, paiement | FixNow"
 description: "Une question sur FixNow ? Trouvez la réponse sur votre demande, les offres, le paiement, l'annulation ou votre compte, ou écrivez à notre équipe."
 jsonld: jsonld/webpage.html
@@ -24,23 +25,27 @@ faq:
   - theme: "Faire une demande"
     q: "Quel métier choisir si j'hésite ?"
     a: "Partez de ce que vous voyez : une fuite, c'est la plomberie ; un disjoncteur qui saute, l'électricité ; une porte claquée, la serrurerie ; un appareil en panne, l'électroménager. Une photo aide le prestataire à confirmer qu'il peut s'en charger."
+    lien: "/guides/"
+    texte: "Voir les premiers gestes, panne par panne"
   - theme: "Faire une demande"
     q: "Mon quartier est-il couvert ?"
-    a: "FixNow couvre tout Casablanca et Bouskoura. L'app arrivera progressivement dans d'autres villes du Maroc."
+    a: "Oui, si vous êtes à Casablanca ou à Bouskoura : FixNow couvre tous les quartiers des deux villes. L'app arrivera progressivement dans d'autres villes du Maroc."
+    lien: "/a-propos/#zone"
+    texte: "Voir la carte de la zone couverte"
   - theme: "Faire une demande"
     q: "En combien de temps un prestataire arrive-t-il ?"
-    a: "En général en moins d'une heure. Chaque offre affiche son temps d'arrivée."
+    a: "Un prestataire arrive en général en moins d'une heure, si vous choisissez « Maintenant ». Chaque offre affiche son temps d'arrivée."
     mots: "délai rapide urgence"
   - theme: "Faire une demande"
     q: "Je n'ai pas encore reçu d'offre, que faire ?"
-    a: "Le nombre d'offres dépend des prestataires connectés à ce moment dans votre zone. Ajoutez une photo ou plus de détails, ou choisissez « Plus tard » pour planifier l'intervention."
+    a: "Ajoutez une photo ou plus de détails, ou choisissez « Plus tard » pour planifier l'intervention. Le nombre d'offres dépend des prestataires connectés à ce moment dans votre zone."
   - theme: "Choisir une offre"
     q: "Que regarder pour comparer deux offres ?"
-    a: "Le prix, la note laissée par les autres clients et le temps d'arrivée. Pour une urgence, l'arrivée compte souvent plus ; pour des travaux prévus, le prix et la note."
+    a: "Regardez le prix, la note laissée par les autres clients et le temps d'arrivée. Pour une urgence, l'arrivée compte souvent plus ; pour des travaux prévus, le prix et la note."
     mots: "prix note avis"
   - theme: "Choisir une offre"
     q: "Le prestataire peut-il refuser ma contre-offre ?"
-    a: "Oui. Il est libre de l'accepter ou non, comme vous êtes libre d'accepter une autre offre."
+    a: "Oui, il est libre de l'accepter ou non, comme vous êtes libre d'accepter une autre offre."
   - theme: "Choisir une offre"
     q: "Où voir le profil d'un prestataire ?"
     a: "Dans l'app, à partir de son offre : vous y trouvez sa photo et les notes laissées après ses interventions."
@@ -48,11 +53,11 @@ faq:
     texte: "Comment FixNow contrôle les prestataires"
   - theme: "Choisir une offre"
     q: "Les prestataires sont-ils vérifiés ?"
-    a: "Oui. Chaque prestataire actif a fourni sa carte nationale et son casier judiciaire, contrôlés par l'équipe avant l'activation du profil."
+    a: "Oui, tous les prestataires actifs sont vérifiés, techniciens d'agence compris. Avant d'activer un profil, l'équipe contrôle la carte nationale, le casier judiciaire et un selfie avec la carte, puis fait passer une vérification en direct."
     mots: "casier identité confiance sécurité"
   - theme: "Payer"
     q: "Puis-je payer par carte bancaire ?"
-    a: "Non. Vous payez le prestataire en espèces, directement, une fois le travail terminé."
+    a: "Non, vous payez le prestataire en espèces, directement, une fois le travail terminé."
     mots: "paiement espèces"
   - theme: "Payer"
     q: "Où retrouver une intervention passée ?"
@@ -62,8 +67,8 @@ faq:
     a: "Oui, depuis l'app, dans vos interventions passées."
   - theme: "Annuler ou signaler"
     q: "Une annulation me coûte-t-elle quelque chose ?"
-    a: "Non, FixNow ne facture aucun frais, à tout moment. Prévenez votre prestataire au plus tôt par le chat. Si le travail a déjà commencé, l'article 9 des CGU s'applique."
-    lien: "/cgu/"
+    a: "Non, l'annulation est gratuite à tout moment : FixNow ne facture aucun frais. Prévenez votre prestataire au plus tôt par le chat. Si le travail a déjà commencé, l'article 9 des CGU s'applique."
+    lien: "/cgu/#article-9"
     texte: "Lire les CGU"
   - theme: "Annuler ou signaler"
     q: "Le prestataire tarde à arriver, que faire ?"
@@ -73,6 +78,12 @@ faq:
     a: "Dans l'app, ouvrez « Aide » : vous parlez directement à l'équipe. Vous pouvez aussi écrire à equipe.fixnow@gmail.com, avec votre numéro de réservation. Nous répondons en général en moins de 5 minutes."
     lien: "/contact/"
     texte: "Contacter l'équipe"
+  - theme: "Annuler ou signaler"
+    q: "Que faire en cas de litige avec un prestataire ?"
+    a: "Écrivez à equipe.fixnow@gmail.com, avec votre numéro de réservation (format FN-…) et une description du problème. Notre équipe vous répond en général en moins de 5 minutes et contacte le prestataire. La prestation est réalisée par le prestataire, sous sa responsabilité."
+    mots: "problème désaccord réclamation plainte"
+    lien: "/cgu/#article-11"
+    texte: "Lire l'article 11 des CGU"
   - theme: "Compte et application"
     q: "FixNow fonctionne-t-il sur iPhone et sur Android ?"
     a: "Oui. L'application est la même sur l'App Store et sur Google Play, pour les clients comme pour les prestataires."
@@ -83,19 +94,19 @@ faq:
     texte: "Politique de confidentialité"
   - theme: "Compte et application"
     q: "Mon numéro de téléphone est-il visible ?"
-    a: "Non. Vous vous écrivez et vous vous appelez dans l'app : votre numéro n'est jamais affiché."
+    a: "Non, vous vous écrivez et vous vous appelez dans l'app : votre numéro n'est jamais affiché."
     mots: "protégé caché appel"
   - theme: "Prestataires"
     q: "Je veux travailler avec FixNow, par où commencer ?"
-    a: "Téléchargez l'app, choisissez le profil Prestataire ou Agence, puis envoyez votre carte nationale, votre casier judiciaire et un selfie avec votre carte. Vous passez ensuite une vérification en direct. Votre profil est validé en 30 minutes maximum, et vous recevez les demandes de votre zone."
+    a: "Téléchargez l'app, choisissez le profil Prestataire ou Agence, puis envoyez votre carte nationale, votre casier judiciaire et un selfie avec votre carte. Vous passez ensuite une vérification en direct. Votre dossier est validé en 30 minutes maximum, nuit et week-end compris, et vous recevez les demandes de votre zone."
     lien: "/prestataires/"
     texte: "Devenir prestataire"
   - theme: "Prestataires"
     q: "Puis-je proposer plusieurs métiers ?"
-    a: "Oui. Vous choisissez votre ou vos métiers à l'inscription."
+    a: "Oui, vous choisissez un ou plusieurs métiers à l'inscription."
   - theme: "Prestataires"
     q: "Combien coûte FixNow pour un prestataire ?"
-    a: "L'application et l'inscription sont gratuites. La commission est de 9 % sur le prix du service. Vous recevez 1 000 DH de crédit pour payer vos premières commissions."
+    a: "L'application et l'inscription sont gratuites, et la commission est de 9 % sur le prix du service, pas sur le matériel. Vous recevez 1 000 DH de crédit, utilisable une seule fois, qui paie d'abord cette commission."
     mots: "commission frais gratuit"
 ---
   <!-- EN-TÊTE : la recherche et le point d'interrogation en relief. Les résultats s'ouvrent sous le champ, par-dessus le visuel (assets/js/aide.js) -->
@@ -109,6 +120,7 @@ faq:
           </ol>
         </nav>
         <h1 id="hero-title">Comment <span class="lie">pouvons-nous</span> vous aider ?</h1>
+        <p class="hero-sub">FixNow est une application marocaine de services à domicile, disponible à Casablanca et Bouskoura.</p>
         <noscript><style>.recherche { display: none; }</style></noscript>
         <form class="recherche" id="aide-recherche" role="search">
           <label class="invisible" for="aide-q">Rechercher dans l'aide</label>
@@ -159,9 +171,8 @@ faq:
             </div>
 {%- endfor %}
           </div></div>
-        </div></div></div>
+        </div></div><p class="secours-note mention-exemple">Exemple : noms, prix et notes fictifs</p></div>
       </template>
-      <script>(function (d) { d.classList.add("en-themes"); var s = d.querySelectorAll(".aide-theme"), n = 0, h = decodeURIComponent(location.hash.slice(1)), e = h && document.getElementById(h); s.forEach(function (x, i) { if (e && x.contains(e)) n = i; }); s[n].classList.add("actif"); d.querySelectorAll(".theme-carte")[n].classList.add("actif"); if (!h && window.IntersectionObserver && !matchMedia("(prefers-reduced-motion: reduce)").matches) d.classList.add("defile", "scenes", "hors-ecran"); })(document.getElementById("aide-carte"));</script>
     </div>
   </section>
 
@@ -170,7 +181,7 @@ faq:
     <div class="wrap">
       <div>
         <h2 id="ecrire-title">Vous ne trouvez pas votre réponse ?</h2>
-        <p>Dans l'app, ouvrez «&nbsp;Aide&nbsp;» pour parler à l'équipe. Ou écrivez-nous : une personne vous répond, en général en moins de {{ site.data.chiffres.support_minutes }} minutes.</p>
+        <p>Dans l'app, ouvrez «&nbsp;Aide&nbsp;» pour parler à l'équipe. Ou écrivez-nous : nous répondons en général en moins de {{ site.data.chiffres.support_minutes }} minutes.</p>
         <div class="cta-actions">
           <a class="btn btn-ink btn-lg" href="mailto:equipe.fixnow@gmail.com">Écrire à l'équipe</a>
           <a class="cta-link" href="/contact/">Tous nos contacts</a>
@@ -179,4 +190,3 @@ faq:
 {%- include bulles.html %}
     </div>
   </section>
-  <script src="/assets/js/aide.js?v=3" defer></script>

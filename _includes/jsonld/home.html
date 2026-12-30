@@ -1,63 +1,13 @@
     {
-      "@type": "MobileApplication",
-      "@id": "https://fixnowapp.com/#app",
-      "name": "FixNow",
-      "operatingSystem": "iOS, Android",
-      "applicationCategory": "LifestyleApplication",
-      "description": "Application mobile de services à domicile à Casablanca et Bouskoura, au Maroc : le client reçoit les offres chiffrées de prestataires vérifiés proches, les compare et choisit la meilleure, ou fait une contre-offre.",
+      "@type": "WebPage",
+      "@id": "https://fixnowapp.com/#webpage",
       "url": "https://fixnowapp.com/",
-      "datePublished": "2026",
-      "countriesSupported": "MA",
-      "publisher": { "@id": "https://fixnowapp.com/#organization" },
-      "installUrl": [
-        "https://apps.apple.com/ma/app/fixnow/id6761471898",
-        "https://play.google.com/store/apps/details?id=com.houmane.fixnow"
-      ],
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "MAD"
-      }
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://fixnowapp.com/#faq",
+      "name": {{ page.title | jsonify }},
+      "description": {{ page.description | jsonify }},
       "inLanguage": "fr-MA",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Dans quelles villes FixNow est-il disponible ?",
-          "acceptedAnswer": { "@type": "Answer", "text": "FixNow est disponible à Casablanca et Bouskoura, et arrivera progressivement dans d'autres villes du Maroc. Installez l'app pour voir les prestataires disponibles autour de vous." }
-        },
-        {
-          "@type": "Question",
-          "name": "Comment les prestataires sont-ils vérifiés ?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Chaque prestataire envoie sa carte nationale, son casier judiciaire et un selfie avec sa carte. Notre équipe les contrôle avant d'activer son profil. Ensuite, chaque intervention est notée par le client, et ces notes sont visibles sur son profil." }
-        },
-        {
-          "@type": "Question",
-          "name": "Comment se passe le paiement ?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Le prix est fixé avant l'intervention : c'est celui de l'offre que vous acceptez dans l'app. Vous réglez directement le prestataire en espèces, une fois le travail terminé." }
-        },
-        {
-          "@type": "Question",
-          "name": "Je suis artisan ou agence, comment m'inscrire ?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Téléchargez FixNow, choisissez le profil Prestataire ou Agence et envoyez vos documents. Dès que votre profil est validé, vous recevez les demandes de votre zone." }
-        },
-        {
-          "@type": "Question",
-          "name": "L'application FixNow est-elle gratuite ?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Oui. FixNow est gratuite pour les clients : vous ne payez que le prix convenu avec le prestataire. L'inscription est aussi gratuite pour les prestataires, et les nouveaux inscrits reçoivent 1 000 DH de crédit sur leur solde FixNow, utilisable dans l'application." }
-        },
-        {
-          "@type": "Question",
-          "name": "Puis-je annuler une demande ou une intervention ?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Oui. L'annulation est gratuite à tout moment : FixNow ne facture aucun frais. Si vous avez un empêchement, prévenez votre prestataire au plus tôt par le chat. Si le travail a déjà commencé, l'article 9 des CGU s'applique." }
-        },
-        {
-          "@type": "Question",
-          "name": "FixNow fonctionne-t-il pour les urgences, le soir ou le week-end ?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Oui. Au moment de la demande, choisissez « Maintenant » pour recevoir les offres des prestataires disponibles tout de suite, ou « Plus tard » pour planifier l'intervention. Le soir et le week-end, le nombre d'offres dépend des prestataires connectés dans votre zone." }
-        }
-      ]
-    }
+      "dateModified": {% assign modif = page.date_modified %}{% if page.a_publier %}{% assign modif = site.data.publication.date %}{% endif %}{{ modif | jsonify }},
+      "isPartOf": { "@id": "https://fixnowapp.com/#website" },
+      "about": { "@id": "https://fixnowapp.com/#organization" },
+      "mainEntity": { "@id": "https://fixnowapp.com/#app" }
+    },
+{% include jsonld/faq.html %}

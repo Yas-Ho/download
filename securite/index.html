@@ -1,16 +1,17 @@
 ---
 layout: base
 refonte: true
-title: "Sécurité : qui vient chez vous avec FixNow ?"
-description: "Photo de profil, carte nationale, casier judiciaire et selfie contrôlés, suivi sur la carte, partage avec un proche : la sécurité avec FixNow à Casablanca."
+script: "securite.js?v=5"
+title: "Sécurité à domicile : prestataires vérifiés | FixNow"
+description: "Carte nationale, casier judiciaire, selfie et vérification en direct : comment FixNow contrôle les prestataires à Casablanca et Bouskoura."
 jsonld: jsonld/webpage.html
 breadcrumb: "Sécurité"
 a_publier: true
 faq:
   - q: "Que contrôle FixNow avant d'activer un prestataire ?"
-    a: "Sa carte nationale, son casier judiciaire et un selfie avec sa carte. Il ajoute aussi une photo de profil. L'équipe FixNow contrôle ces éléments avant d'activer son profil. Chaque personne ne peut avoir qu'un seul compte."
+    a: "FixNow contrôle sa carte nationale, son casier judiciaire et un selfie avec sa carte, puis lui fait passer une vérification en direct. Ces contrôles concernent tous les prestataires actifs, techniciens d'agence compris. Chaque personne ne peut avoir qu'un seul compte."
   - q: "Que faire si la personne à ma porte n'est pas celle de la photo ?"
-    a: "N'ouvrez pas. Écrivez au prestataire par le chat de l'app et prévenez l'équipe FixNow. Si vous vous sentez en danger, appelez la police au 190."
+    a: "N'ouvrez pas et prévenez l'équipe FixNow depuis l'app. Vous pouvez aussi écrire au prestataire par le chat. Si vous vous sentez en danger, appelez la police au 19."
   - q: "Puis-je voir l'avis des autres clients avant de choisir ?"
     a: "Oui. La note du prestataire est affichée sur son offre, et les notes laissées après chaque intervention sont visibles sur son profil."
   - q: "Le prestataire voit-il mon numéro de téléphone ?"
@@ -28,20 +29,21 @@ faq:
             <li aria-current="page">Sécurité</li>
           </ol>
         </nav>
-        <h1 id="hero-title">Vous savez qui sonne à votre porte</h1>
-        <p class="hero-sub">Chaque prestataire ajoute sa photo de profil à l'inscription. Vous voyez son visage dans l'app avant son arrivée : c'est lui que vous attendez.</p>
+        <h1 id="hero-title">Des prestataires vérifiés chez vous</h1>
+        <p class="hero-sub">FixNow est une application marocaine de services à domicile, disponible à Casablanca et Bouskoura. L'équipe contrôle les documents de chaque prestataire, puis lui fait passer une vérification en direct. Vous voyez sa photo avant son arrivée.</p>
         {% include stores.html id="telecharger" %}
       </div>
       {% include bouclier.html %}
     </div>
   </section>
 
-  <!-- QUATRE PROTECTIONS : des onglets avec JavaScript, une liste sans -->
+  <!-- QUATRE PROTECTIONS : des onglets avec assets/js/securite.js, une liste sans -->
   <section class="section" aria-labelledby="parcours-title">
     <div class="wrap">
       <div class="section-head">
         <h2 id="parcours-title">Une protection à chaque étape</h2>
-        <p>Du premier contrôle du prestataire à votre note après son passage.</p>
+        <p>Du choix du prestataire au paiement, après son passage. Voyez aussi <a href="/clients/">comment demander un pro</a>.</p>
+        <div class="secours-note mention-exemple">Exemple : noms, prix et notes fictifs</div>
       </div>
       <div class="visite" id="visite">
 {%- for v in site.data.securite.protections %}
@@ -60,7 +62,6 @@ faq:
 {%- endfor %}
         </div>
         <button type="button" class="visite-pause" aria-label="Mettre en pause le changement automatique" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p-pause" d="M9 6v12M15 6v12"/><path class="p-lecture" d="M8.5 5.5v13l10-6.5z"/></svg></button>
-        <script>(function (v) { v.classList.add("en-onglets"); v.querySelectorAll("[hidden]").forEach(function (e) { e.hidden = false; }); })(document.getElementById("visite"));</script>
       </div>
     </div>
   </section>
@@ -85,7 +86,6 @@ faq:
         </div>
         <button type="button" class="visite-pause" aria-label="Mettre en pause le changement automatique" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p-pause" d="M9 6v12M15 6v12"/><path class="p-lecture" d="M8.5 5.5v13l10-6.5z"/></svg></button>
         </div>
-        <script>(function (v) { if (!window.IntersectionObserver || matchMedia("(prefers-reduced-motion: reduce)").matches) return; v.classList.add("en-mesures", "attente"); v.dataset.actif = 1; v.querySelectorAll("[hidden]").forEach(function (e) { e.hidden = false; }); })(document.getElementById("mesures"));</script>
       </div>
     </div>
   </section>
@@ -93,7 +93,7 @@ faq:
   <!-- EN CAS DE PROBLÈME : le chat du support et trois étapes -->
   <section class="section secours" aria-labelledby="secours-title">
     <div class="wrap secours-inner">
-      <h2 id="secours-title">Un problème ? On vous répond tout de suite.</h2>
+      <h2 id="secours-title">Un problème ? Notre équipe vous répond.</h2>
       <div class="trio solo secours-tel" id="secours-tel">{% include phone.html ecran="support" relief=true alt=site.data.securite.support_alt %}</div>
       <div class="secours-suite">
         <ol class="secours-etapes">
@@ -102,7 +102,8 @@ faq:
 {%- endfor %}
         </ol>
         <a class="btn btn-ink btn-lg" href="/contact/">Voir tous les moyens de contact</a>
-        <p class="secours-note">Vous pouvez aussi signaler ou bloquer un prestataire depuis l'app.</p>
+        <p class="secours-note">Vous pouvez aussi signaler ou bloquer un prestataire depuis l'app. <a href="/aide/#q-que-faire-en-cas-de-litige-avec-un-prestataire">Que faire en cas de litige ?</a></p>
+        <p class="secours-note mention-exemple">Exemple : conversation fictive</p>
       </div>
     </div>
   </section>
@@ -112,4 +113,3 @@ faq:
   </div>
 
 {% include bloc-telecharger.html titre="Choisissez un pro, connaissez son visage" texte="Téléchargez FixNow et recevez les offres de prestataires vérifiés à Casablanca et Bouskoura." %}
-<script src="/assets/js/securite.js?v=4" defer></script>

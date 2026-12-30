@@ -2,6 +2,7 @@
 layout: base
 refonte: true
 style: contact
+script: "contact.js?v=3"
 title: "Contacter FixNow : e-mail et réseaux sociaux"
 description: "Une question ou un problème avec une intervention à Casablanca ou Bouskoura ? Écrivez à l'équipe FixNow par e-mail, Instagram, Facebook ou LinkedIn."
 jsonld: jsonld/webpage.html
@@ -28,6 +29,7 @@ a_publier: true
           <span class="invisible" id="copie-etat" role="status"></span>
         </div>
         <p class="contact-app"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M11 18.500h2"/></svg><span>Déjà dans l'app ? Ouvrez «&nbsp;Aide&nbsp;» pour parler à l'équipe.</span></p>
+        <p class="secours-note mention-exemple">Exemple : conversation fictive</p>
       </div>
       <div class="contact-tel" id="contact-tel">
         <span class="garde-halo" aria-hidden="true"></span><span class="halo-fondu" aria-hidden="true"><i></i></span>
@@ -41,19 +43,18 @@ a_publier: true
         </ul>
         <button type="button" class="visite-pause" aria-label="Mettre le chat en pause" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p-pause" d="M9 6v12M15 6v12"/><path class="p-lecture" d="M8.5 5.5v13l10-6.500z"/></svg></button>
       </div>
-      <script>if (window.IntersectionObserver && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.getElementById("contact-tel").classList.add("attente");</script>
     </div>
   </section>
 
   <!-- TROIS FAÇONS D'ÉCRIRE -->
   <section class="section" aria-labelledby="choix-title">
     <div class="wrap">
-      <div class="section-head"><h2 id="choix-title">Choisissez comment nous écrire</h2></div>
+      <div class="section-head"><h2 id="choix-title">Choisissez comment nous écrire</h2><p>En cas de danger, appelez d'abord la police au {{ c.police }}. Voyez aussi <a href="/securite/">comment FixNow vous protège</a>.</p></div>
       <ul class="voies">
         <li class="voie voie-app">
           <h3>Dans l'app</h3>
           <p>Ouvrez «&nbsp;Aide&nbsp;» et parlez directement à l'équipe.</p>
-          <span class="voie-badge">Le plus rapide</span>
+          <span class="voie-badge">Par chat</span>
           <div class="voie-image voie-bulles" aria-hidden="true"><span>Bonjour, j'ai une question.</span><span><svg><use href="#fx-mark"/></svg>Bonjour ! On vous écoute.</span></div>
           <a class="btn btn-ink btn-lg" href="/download/" data-store="auto">Télécharger l'app</a>
         </li>
@@ -80,7 +81,7 @@ a_publier: true
     <div class="wrap modele-inner">
       <div class="modele-texte">
         <h2 id="utile-title">Pour une réponse plus rapide</h2>
-        <p>Dites-nous l'essentiel dès le premier message.</p>
+        <p>Dites-nous l'essentiel dès le premier message. Exemple : message et numéro fictifs.</p>
         <a class="btn btn-ink btn-lg" href="mailto:equipe.fixnow@gmail.com?subject=Demande%20%C3%A0%20l%27%C3%A9quipe%20FixNow&amp;body=Num%C3%A9ro%20de%20r%C3%A9servation%20(FN-%E2%80%A6)%20%3A%20%0D%0A%0D%0ACe%20qui%20s%27est%20pass%C3%A9%20%3A%20%0D%0A%0D%0AVotre%20profil%20(client%2C%20prestataire%20ou%20agence)%20%3A%20%0D%0A">Écrire avec ce modèle</a>
       </div>
       <div class="courriel" id="courriel">
@@ -103,4 +104,3 @@ a_publier: true
       <li><a class="suite-pro" href="/prestataires/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.8 5.200a4.5 4.5 0 0 0-5.7 5.700L3.5 16.500a2.1 2.1 0 0 0 3 3l5.6-5.600a4.5 4.5 0 0 0 5.7-5.700l-2.7 2.7-2.5-.5-.5-2.500z"/></svg><strong>Vous êtes artisan ?</strong><svg class="suite-fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg></a></li>
     </ul>
   </section>
-  <script src="/assets/js/contact.js?v=2" defer></script>
