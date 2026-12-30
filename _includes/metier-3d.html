@@ -1,14 +1,22 @@
 {%- comment -%}
-  Haut des pages de services : l'icône du métier en relief, sur un halo clair. Même construction que bouclier.html et interrogation.html.
-  L'icône vient de _data/metiers.yml (celle de la page, trouvée par son url) : aucune image à charger. Décorative, visible sans JavaScript.
-  Styles : .garde et .metier, dans site.css. Mouvement : fixnowRelief (refonte.js), lancé à la fin de service.html.
+  Haut des pages de services et des guides : une icône en relief, sur un halo clair. Même construction que bouclier.html et interrogation.html.
+  Aucune image à charger. Décorative, visible sans JavaScript.
+  L'icône vient de _data/metiers.yml. Facultatif : url (page du métier ; par défaut, celle de la page) ou livre=true (livre ouvert, pour /guides/).
+  Styles : .garde et .metier, dans site.css. Mouvement : fixnowRelief (refonte.js), lancé par metier-relief.html à la fin de la page.
 {%- endcomment -%}
-{%- assign m = site.data.metiers | where: "url", page.url | first -%}
-{%- if m %}
+{%- assign metier_url = include.url | default: page.url -%}
+{%- assign m = site.data.metiers | where: "url", metier_url | first -%}
+{%- assign metier_nom = m.nom -%}
+{%- assign metier_icone = m.icone -%}
+{%- if include.livre -%}
+  {%- assign metier_nom = "Livre" -%}
+  {%- assign metier_icone = '<path d="M12 5.5C9.4 3.2 5.6 2.2.8 2.2v15.6c4.8 0 8.6 1 11.2 3.4z"/><path d="M12 5.5c2.6-2.3 6.4-3.3 11.2-3.3v15.6c-4.8 0-8.6 1-11.2 3.4z"/><path d="M4.8 7.9c1.3.1 2.4.4 3.4.9M4.8 12.6c1.3.1 2.4.4 3.4.9M19.2 7.9c-1.3.1-2.4.4-3.4.9M19.2 12.6c-1.3.1-2.4.4-3.4.9"/>' -%}
+{%- endif -%}
+{%- if metier_icone %}
       <div class="garde metier" id="metier" aria-hidden="true">
         <svg class="garde-formes" width="0" height="0">
           <defs>
-            <g id="metier-forme" class="m-{{ m.nom | slugify: "latin" }}">{{ m.icone }}</g>
+            <g id="metier-forme" class="m-{{ metier_nom | slugify: "latin" }}">{{ metier_icone }}</g>
             <linearGradient id="m-bord" gradientUnits="userSpaceOnUse" x1="1" y1="0" x2="22" y2="24"><stop offset="0" stop-color="#FFE9A6"/><stop offset=".3" stop-color="#F1BC2E"/><stop offset=".62" stop-color="#D99C12"/><stop offset="1" stop-color="#F7CF5C"/></linearGradient>
             <linearGradient id="m-face" gradientUnits="userSpaceOnUse" x1="4" y1="0" x2="18" y2="24"><stop offset="0" stop-color="#343434"/><stop offset=".45" stop-color="#101010"/><stop offset="1" stop-color="#050505"/></linearGradient>
             <linearGradient id="m-plein" gradientUnits="userSpaceOnUse" x1="4" y1="0" x2="19" y2="24"><stop offset="0" stop-color="#FFE794"/><stop offset=".55" stop-color="#F6C338"/><stop offset="1" stop-color="#E3A81B"/></linearGradient>
