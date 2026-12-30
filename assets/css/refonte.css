@@ -159,23 +159,19 @@
 .apres { margin-top: 22px; max-width: 40rem; color: var(--gray); }
 .apres strong { color: var(--ink); }
 
-/* ---------- Zone noire lumineuse ---------- */
-.lueur { position: relative; overflow: hidden; background: var(--ink); color: var(--paper); --x: 88%; --y: 6%; }
-.lueur > .wrap { position: relative; }
-.lueur h2 { font-size: clamp(2rem, 7.4vw, 3.25rem); max-width: 15ch; }
-.lueur-fond { position: absolute; inset: 0; pointer-events: none; }
-.lueur-fond i { position: absolute; inset: 0; }
-.lueur-rues {
-  background: radial-gradient(420px circle at var(--x) var(--y), rgba(241,188,46,var(--rues, .32)), rgba(255,255,255,.1) 100%);
-  -webkit-mask: url("/assets/img/rues-casablanca.svg") center / cover no-repeat; mask: url("/assets/img/rues-casablanca.svg") center / cover no-repeat;
+/* ---------- Zone noire lumineuse : le fond (.lueur) est dans site.css, avec les pages de services. Ici, ses cartes aux bords lumineux ---------- */
+.lueur-carte { position: relative; padding: 24px 22px; border-radius: 20px; background: var(--ink-2); --x: 50%; --y: 0px; }
+.vive .lueur-carte::before { content: none; }
+.lueur-carte::before, .lueur-bord {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none;
+  background: radial-gradient(260px circle at var(--x) var(--y), rgba(241,188,46,.85), #333 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+          mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
 }
-.lueur-halo { background: radial-gradient(480px circle at var(--x) var(--y), rgba(241,188,46,.17), rgba(241,188,46,0)); }
-/* Avec un curseur (refonte.js) : les deux lumières sont dessinées une fois, puis seulement déplacées. Même image que les dégradés au-dessus. */
-.vive > .lueur-fond > .lueur-rues { background: rgba(255,255,255,.1); }
-.lueur-fond .lueur-rond { inset: -420px auto auto -420px; width: 840px; height: 840px; overflow: hidden; will-change: transform; -webkit-mask: radial-gradient(closest-side, #000, transparent); mask: radial-gradient(closest-side, #000, transparent); }
-.lueur-fond .lueur-plan { inset: 420px auto auto 420px; background: var(--ink); will-change: transform; }
-.lueur-plan .lueur-rues { background: rgba(241,188,46,var(--rues, .32)); }
-.vive > .lueur-fond > .lueur-halo { inset: -480px auto auto -480px; width: 960px; height: 960px; background: radial-gradient(closest-side, rgba(241,188,46,.17), rgba(241,188,46,0)); will-change: transform; }
+.lueur-bord { overflow: hidden; background: #333; }
+.lueur-bord i { position: absolute; left: -260px; top: -260px; width: 520px; height: 520px; background: radial-gradient(closest-side, #D1A42B, rgba(209,164,43,0)); will-change: transform; }
+.lueur-carte h3 { font-size: 1.1875rem; letter-spacing: -.02em; line-height: 1.25; }
+.lueur-carte p { margin-top: 8px; color: #BDBDBD; font-size: 1rem; }
 
 /* Paiement : trois faits et un reçu */
 .paiement { display: grid; gap: 52px; }
@@ -298,27 +294,7 @@
 .demo-bouton:hover { background: rgba(10,10,10,.16); }
 .demo-bouton svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 
-/* Bouton pause, le même partout : en bas à droite de l'animation, zone de 44 px. .visite-pause est dans la page, .flotte-pause est créé par fixnowRelief (refonte.js).
-   Avec une souris : invisible, il apparaît quand elle entre dans la section ou au clavier, et reste visible en pause.
-   Au doigt : toujours là, plus petit et presque transparent. */
-.flotte-pause, .visite-pause { position: absolute; z-index: 5; right: 0; bottom: 0; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--ink); cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.visite-pause[hidden] { display: none; }
-:is(.flotte-pause, .visite-pause)::before { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: currentColor; opacity: .1; transition: opacity .2s ease; }
-:is(.flotte-pause, .visite-pause):hover::before { opacity: .2; }
-:is(.flotte-pause, .visite-pause) svg { position: relative; width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
-.p-lecture, .flottement-arrete > .flotte-pause .p-pause, .en-pause .visite-pause .p-pause { display: none; }
-.flottement-arrete > .flotte-pause .p-lecture, .en-pause .visite-pause .p-lecture { display: block; }
-.on-dark :is(.flotte-pause, .visite-pause) { color: #D6D6D6; }
-@media (hover: hover) and (pointer: fine) {
-  .flotte-pause, .visite-pause { opacity: 0; transition: opacity .3s ease; }
-  section:hover :is(.flotte-pause, .visite-pause), section:has(:focus-visible) :is(.flotte-pause, .visite-pause), .flottement-arrete > .flotte-pause, .en-pause .visite-pause { opacity: 1; }
-}
-@media not all and (hover: hover) and (pointer: fine) {
-  :is(.flotte-pause, .visite-pause) { opacity: .42; }
-  :is(.flotte-pause, .visite-pause)::before { inset: 9px; opacity: .16; }
-  :is(.flotte-pause, .visite-pause) svg { width: 13px; height: 13px; stroke-width: 3.2; }
-  .flottement-arrete > .flotte-pause, .en-pause .visite-pause { opacity: .8; }
-}
+/* Bouton pause (.flotte-pause, .visite-pause) : son dessin est dans site.css, avec les pages de services. Ici, sa place dans chaque scène */
 .recu-scene > .flotte-pause, .outil-visuel > .flotte-pause { right: -10px; bottom: -50px; }
 .garde > .flotte-pause { right: -8px; bottom: -26px; }
 .parcours-hero .flotte-pause { right: 8px; }
@@ -439,11 +415,29 @@
 .pro-bloc { padding-top: 0; }
 
 :root { --plan-rues: url("/assets/img/rues-casablanca.svg"); }
-/* La part gardée, sur /prestataires/ */
+/* Prestataires : la part gardée */
+.lueur.pros h2 { font-size: clamp(2rem, 8.6vw, 4rem); max-width: 17ch; }
+.part { padding: 24px 20px 26px; }
+.curseurs { display: grid; gap: 14px; }
+.curseurs label { font-size: 1rem; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font-weight: 600; }
+.curseurs label b { font-size: 1.25rem; font-weight: 800; letter-spacing: -.03em; color: var(--yellow); white-space: nowrap; }
+.curseur { --p: 20%; display: block; width: 100%; height: 44px; margin: 0; background: none; -webkit-appearance: none; appearance: none; cursor: pointer; }
+.curseur::-webkit-slider-runnable-track { height: 10px; border-radius: 9px; background: linear-gradient(90deg, var(--yellow) var(--p), #3D3D3D 0); }
+.curseur::-moz-range-track { height: 10px; border-radius: 9px; background: linear-gradient(90deg, var(--yellow) var(--p), #3D3D3D 0); }
+.curseur::-webkit-slider-thumb { -webkit-appearance: none; width: 32px; height: 32px; margin-top: -11px; border: 5px solid var(--yellow); border-radius: 50%; background: var(--ink); }
+.curseur::-moz-range-thumb { width: 22px; height: 22px; border: 5px solid var(--yellow); border-radius: 50%; background: var(--ink); }
+.curseur:focus-visible { border-radius: 12px; }
+.lueur-carte .gains-net { margin-top: 12px; color: var(--paper); font-size: 1.125rem; font-weight: 600; }
+.lueur-carte .gains-net output { display: block; }
+.gains-net output { font-size: clamp(2.9rem, 13.4vw, 4.75rem); font-weight: 800; letter-spacing: -.055em; line-height: 1; white-space: nowrap; }
+/* « ≈ » manque dans Plus Jakarta Sans : il vient de la police du système, pas de la police d'attente */
+.gains-net [aria-hidden] { font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 .part-barre { display: flex; gap: 4px; height: 84px; font-weight: 800; font-size: 1.25rem; letter-spacing: -.03em; color: var(--ink); }
 .part-barre span { display: flex; align-items: center; padding-left: 18px; border-radius: 14px 4px 4px 14px; background: var(--yellow); white-space: nowrap; }
 .part-barre b { font-weight: inherit; }
 .part-barre i { flex: 1; border-radius: 4px 14px 14px 4px; background: #4A4A4A; }
+.part .part-barre { height: 68px; margin-top: 22px; }
+.part h3 { margin-top: 20px; font-size: 1.125rem; line-height: 1.35; }
 
 /* Carte : le Maroc entier, puis Casablanca et Bouskoura */
 .carte { display: grid; gap: 28px; }
@@ -607,9 +601,6 @@
 .simu-resultat { padding: 28px 22px; border-radius: 24px; background: var(--ink); color: var(--paper); }
 .simu-net { font-weight: 600; }
 .simu-net b { display: block; margin: 6px 0; color: var(--yellow); font-size: clamp(3rem, 15vw, 5.5rem); font-weight: 800; letter-spacing: -.05em; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.simu-suivants { margin-top: 22px; padding-top: 20px; border-top: 1px solid #333; }
-.simu-suivants b { font-size: clamp(2rem, 9.6vw, 3rem); }
-.simu-suivants b + span { color: #BDBDBD; font-weight: 500; }
 .simu-exemple { display: none; }
 .sans-js .simu-exemple { display: block; margin-top: 14px; }
 .simu-resultat dl { margin: 22px 0 0; display: grid; border-top: 1px solid #333; }
@@ -620,6 +611,8 @@
 .simu-credit { margin-top: 18px; color: #BDBDBD; }
 .simu-credit b, .simu-credit b > span { display: block; }
 .simu-credit b { margin-bottom: 6px; color: var(--paper); font-size: 1.125rem; line-height: 1.35; }
+.simu-credit b[hidden] { display: none; }
+.simu-mention { margin-top: 12px; color: #BDBDBD; font-size: .875rem; line-height: 1.4; }
 
 /* Commission */
 .commission { padding-top: 0; }
@@ -936,7 +929,10 @@
   .entree-pro { padding: 40px 56px; }
   .entree-pro ol { grid-template-columns: repeat(3, auto); justify-content: start; gap: 32px; }
   .pros-inner { grid-template-columns: minmax(0, .87fr) minmax(0, 1fr); gap: 32px; }
+  .part { padding: 34px; }
+  .curseurs { grid-template-columns: 1fr 1fr; gap: 28px; }
   .part-barre { height: 116px; font-size: 1.75rem; }
+  .part .part-barre { height: 76px; font-size: 1.5rem; }
   .carte { grid-template-columns: 360px minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 48px 64px; align-items: end; }
   .carte-texte { grid-column: 1; }
   .carte h2 { font-size: 2.3rem; }
@@ -978,6 +974,7 @@
   .trouver-idees button { padding: 0 14px; }
   .lieu span { display: block; font-size: .8125rem; }
   .pros-inner { grid-template-columns: 518px minmax(0, 1fr); gap: 24px; }
+  .part { margin-right: -35px; }
 }
 
 /* Entre 960 et 1099 px, la carte est moins haute que la colonne de gauche : le faisceau garde la hauteur de la carte */
@@ -1023,24 +1020,7 @@
 .garde-hero .hero-copy { position: relative; z-index: 2; }
 .garde-hero h1 { max-width: 7.7em; }
 .garde-hero .hero-inner { gap: 26px; padding-bottom: 30px; }
-.garde { --s: min(51vw, 210px); --tx: 0; --ty: 0; --a: 0deg; position: relative; height: calc(var(--s) * 1.5); perspective: calc(var(--s) * 5); }
-.garde-formes { position: absolute; }
-.garde-bloc { position: absolute; left: 50%; top: 47%; width: var(--s); height: calc(var(--s) * 1.19); margin: calc(var(--s) * -.595) 0 0 calc(var(--s) * -.5); transform-style: preserve-3d; transform: rotate3d(calc(var(--ty) * -1), var(--tx), 0, var(--a)); }
-/* Pendant le défilement, le halo s'éteint sous le menu : un fondu de la couleur du fond, placé juste au-dessus du halo et derrière tout le reste.
-   Il ne passe devant aucune carte, aucun texte, aucun élément 3D, et reste dans la section jaune. --fondu : largeur, en parts de --s. */
-.halo-fondu { --fondu: 2.5; position: absolute; left: 50%; top: -260px; bottom: 0; width: calc(var(--s) * var(--fondu)); margin-left: calc(var(--s) * var(--fondu) / -2); clip-path: inset(0); pointer-events: none; }
-.halo-fondu i { position: sticky; top: var(--nav-h); display: block; height: 88px; background: linear-gradient(#F1BC2E, rgba(241,188,46,.96) 14%, rgba(241,188,46,.82) 30%, rgba(241,188,46,.58) 48%, rgba(241,188,46,.3) 66%, rgba(241,188,46,.1) 84%, rgba(241,188,46,0)); }
-.garde-halo { --hw: 1.86; --hh: 1.8; position: absolute; left: 50%; top: 47%; width: calc(var(--s) * var(--hw)); height: calc(var(--s) * var(--hh)); margin: calc(var(--s) * var(--hh) / -2) 0 0 calc(var(--s) * var(--hw) / -2); background: radial-gradient(closest-side, rgba(255,246,214,.95) 20%, rgba(255,244,206,.86) 38%, rgba(255,242,198,.66) 52%, rgba(255,240,190,.42) 65%, rgba(255,239,186,.21) 77%, rgba(255,238,182,.08) 87%, rgba(255,238,182,.02) 95%, rgba(255,238,182,0)); }
-.garde .halo-fondu { bottom: calc(var(--s) * -.24); }
-.garde::after { content: ""; position: absolute; left: 50%; bottom: 0; width: calc(var(--s) * .9); height: calc(var(--s) * .13); margin-left: calc(var(--s) * -.45); border-radius: 50%; background: radial-gradient(closest-side, rgba(70,45,0,.6), rgba(70,45,0,.2) 55%, rgba(70,45,0,0)); transform: translate(calc(var(--tx) * -9%), calc(var(--ty) * -14%)); }
-.garde-tranches { position: absolute; inset: 0; transform-style: preserve-3d; }
-.garde-tranches svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: #9A6E08; transform: translateZ(calc(var(--s) * -.0125 * var(--n))) scale(calc(1 + var(--n) * .0032)); }
-.garde-tranches svg:nth-child(-n+2) { fill: #171004; }
-.garde-tranches svg:nth-child(3) { fill: #6E4C00; }
-.garde-tranches svg:nth-child(n+8) { fill: #C08D14; }
-.garde-face { position: absolute; inset: 0; }
-.garde-face > * { position: absolute; }
-.garde-face > svg { inset: 0; width: 100%; height: 100%; }
+/* .garde, son halo, ses tranches et sa face sont dans site.css, avec les pages de services (.metier) */
 /* reflet : une bande de lumière et un éclat qui suivent l'inclinaison, limités à la face noire */
 .garde-reflet {
   inset: 0; -webkit-mask: var(--forme) center / 100% 100% no-repeat; mask: var(--forme) center / 100% 100% no-repeat;
@@ -1118,7 +1098,7 @@
 main .mention-exemple { margin-top: 12px; color: #4A4433; font-size: .875rem; font-weight: 500; line-height: 1.4; }
 :is(.on-dark, .lueur) .mention-exemple { color: #BDBDBD; }
 /* formulaires qui ne marchent qu'avec un script : cachés si ce script n'a pas chargé (onerror, base.html) */
-.sans-js :is(.recherche, .trouver, #simu) { display: none; }
+.sans-js :is(.recherche, .trouver, #simu, .curseurs) { display: none; }
 
 /* Écrans de /securite/ */
 .s-tete { position: absolute; left: 0; right: 0; top: calc(var(--u) * 54); height: calc(var(--u) * 58); display: grid; place-items: center; font-size: calc(var(--u) * 23); letter-spacing: -.03em; line-height: 1.15; }

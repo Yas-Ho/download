@@ -307,6 +307,24 @@ video.screen-map { height: 63%; object-fit: cover; object-position: center top; 
 .step h3 { font-size: 1.3125rem; letter-spacing: -0.025em; line-height: 1.2; padding-top: 12px; }
 .step p { margin-top: 8px; color: var(--gray); max-width: 30rem; }
 
+/* Zone noire lumineuse (glow.html) : plan des rues et lumière qui suit le curseur (refonte.js). Pages de services et pages de la refonte */
+.lueur { position: relative; overflow: hidden; background: var(--ink); color: var(--paper); --x: 88%; --y: 6%; }
+.lueur > .wrap { position: relative; }
+.lueur h2 { font-size: clamp(2rem, 7.4vw, 3.25rem); max-width: 15ch; }
+.lueur-fond { position: absolute; inset: 0; pointer-events: none; }
+.lueur-fond i { position: absolute; inset: 0; }
+.lueur-rues {
+  background: radial-gradient(420px circle at var(--x) var(--y), rgba(241,188,46,var(--rues, .32)), rgba(255,255,255,.1) 100%);
+  -webkit-mask: url("/assets/img/rues-casablanca.svg") center / cover no-repeat; mask: url("/assets/img/rues-casablanca.svg") center / cover no-repeat;
+}
+.lueur-halo { background: radial-gradient(480px circle at var(--x) var(--y), rgba(241,188,46,.17), rgba(241,188,46,0)); }
+/* Avec un curseur (refonte.js) : les deux lumières sont dessinées une fois, puis seulement déplacées. Même image que les dégradés au-dessus. */
+.vive > .lueur-fond > .lueur-rues { background: rgba(255,255,255,.1); }
+.lueur-fond .lueur-rond { inset: -420px auto auto -420px; width: 840px; height: 840px; overflow: hidden; will-change: transform; -webkit-mask: radial-gradient(closest-side, #000, transparent); mask: radial-gradient(closest-side, #000, transparent); }
+.lueur-fond .lueur-plan { inset: 420px auto auto 420px; background: var(--ink); will-change: transform; }
+.lueur-plan .lueur-rues { background: rgba(241,188,46,var(--rues, .32)); }
+.vive > .lueur-fond > .lueur-halo { inset: -480px auto auto -480px; width: 960px; height: 960px; background: radial-gradient(closest-side, rgba(241,188,46,.17), rgba(241,188,46,0)); will-change: transform; }
+
 /* Providers */
 .pros { background: var(--ink); color: var(--paper); }
 .pros-inner { display: grid; gap: 44px; }
@@ -315,6 +333,7 @@ video.screen-map { height: 63%; object-fit: cover; object-position: center top; 
 .cities { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px; }
 .city { display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 999px; border: 1px solid #333; font-weight: 700; font-size: .875rem; }
 .city svg { width: 15px; height: 15px; stroke: var(--yellow); fill: none; stroke-width: 2; }
+.pros-cta { margin-top: 30px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
 .pros-note { font-size: .875rem; color: var(--gray-dark); max-width: 30rem; }
 .perks { display: grid; gap: 1px; background: #262626; border-radius: 20px; overflow: hidden; }
 .perk { background: var(--ink-2); padding: 22px 20px; display: grid; grid-template-columns: 40px 1fr; gap: 14px; }
@@ -612,3 +631,87 @@ video.screen-map { height: 63%; object-fit: cover; object-position: center top; 
   #faq > .wrap:not(.aide) { display: grid; grid-template-columns: .8fr 1.2fr; gap: 72px; align-items: start; }
   #faq > .wrap > .faq-list { margin-top: 0; max-width: none; }
 }
+
+/* ---------- Objets en relief : bouclier, point d'interrogation, icône de métier ---------- */
+/* Bouton pause, le même partout : en bas à droite de l'animation, zone de 44 px. .visite-pause est dans la page, .flotte-pause est créé par fixnowRelief (refonte.js).
+   Avec une souris : invisible, il apparaît quand elle entre dans la section ou au clavier, et reste visible en pause.
+   Au doigt : toujours là, plus petit et presque transparent. */
+.flotte-pause, .visite-pause { position: absolute; z-index: 5; right: 0; bottom: 0; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--ink); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.visite-pause[hidden] { display: none; }
+:is(.flotte-pause, .visite-pause)::before { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: currentColor; opacity: .1; transition: opacity .2s ease; }
+:is(.flotte-pause, .visite-pause):hover::before { opacity: .2; }
+:is(.flotte-pause, .visite-pause) svg { position: relative; width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+.p-lecture, .flottement-arrete > .flotte-pause .p-pause, .en-pause .visite-pause .p-pause { display: none; }
+.flottement-arrete > .flotte-pause .p-lecture, .en-pause .visite-pause .p-lecture { display: block; }
+.on-dark :is(.flotte-pause, .visite-pause) { color: #D6D6D6; }
+@media (hover: hover) and (pointer: fine) {
+  .flotte-pause, .visite-pause { opacity: 0; transition: opacity .3s ease; }
+  section:hover :is(.flotte-pause, .visite-pause), section:has(:focus-visible) :is(.flotte-pause, .visite-pause), .flottement-arrete > .flotte-pause, .en-pause .visite-pause { opacity: 1; }
+}
+@media not all and (hover: hover) and (pointer: fine) {
+  :is(.flotte-pause, .visite-pause) { opacity: .42; }
+  :is(.flotte-pause, .visite-pause)::before { inset: 9px; opacity: .16; }
+  :is(.flotte-pause, .visite-pause) svg { width: 13px; height: 13px; stroke-width: 3.2; }
+  .flottement-arrete > .flotte-pause, .en-pause .visite-pause { opacity: .8; }
+}
+/* L'objet : un halo, dix tranches empilées pour l'épaisseur, une face, une ombre au sol. --s : sa largeur */
+.garde { --s: min(51vw, 210px); --tx: 0; --ty: 0; --a: 0deg; position: relative; height: calc(var(--s) * 1.5); perspective: calc(var(--s) * 5); }
+.garde-formes { position: absolute; }
+.garde-bloc { position: absolute; left: 50%; top: 47%; width: var(--s); height: calc(var(--s) * 1.19); margin: calc(var(--s) * -.595) 0 0 calc(var(--s) * -.5); transform-style: preserve-3d; transform: rotate3d(calc(var(--ty) * -1), var(--tx), 0, var(--a)); }
+/* Pendant le défilement, le halo s'éteint sous le menu : un fondu de la couleur du fond, placé juste au-dessus du halo et derrière tout le reste.
+   Il ne passe devant aucune carte, aucun texte, aucun élément 3D, et reste dans la section jaune. --fondu : largeur, en parts de --s. */
+.halo-fondu { --fondu: 2.5; position: absolute; left: 50%; top: -260px; bottom: 0; width: calc(var(--s) * var(--fondu)); margin-left: calc(var(--s) * var(--fondu) / -2); clip-path: inset(0); pointer-events: none; }
+.halo-fondu i { position: sticky; top: var(--nav-h); display: block; height: 88px; background: linear-gradient(#F1BC2E, rgba(241,188,46,.96) 14%, rgba(241,188,46,.82) 30%, rgba(241,188,46,.58) 48%, rgba(241,188,46,.3) 66%, rgba(241,188,46,.1) 84%, rgba(241,188,46,0)); }
+.garde-halo { --hw: 1.86; --hh: 1.8; position: absolute; left: 50%; top: 47%; width: calc(var(--s) * var(--hw)); height: calc(var(--s) * var(--hh)); margin: calc(var(--s) * var(--hh) / -2) 0 0 calc(var(--s) * var(--hw) / -2); background: radial-gradient(closest-side, rgba(255,246,214,.95) 20%, rgba(255,244,206,.86) 38%, rgba(255,242,198,.66) 52%, rgba(255,240,190,.42) 65%, rgba(255,239,186,.21) 77%, rgba(255,238,182,.08) 87%, rgba(255,238,182,.02) 95%, rgba(255,238,182,0)); }
+.garde .halo-fondu { bottom: calc(var(--s) * -.24); }
+.garde::after { content: ""; position: absolute; left: 50%; bottom: 0; width: calc(var(--s) * .9); height: calc(var(--s) * .13); margin-left: calc(var(--s) * -.45); border-radius: 50%; background: radial-gradient(closest-side, rgba(70,45,0,.6), rgba(70,45,0,.2) 55%, rgba(70,45,0,0)); transform: translate(calc(var(--tx) * -9%), calc(var(--ty) * -14%)); }
+.garde-tranches { position: absolute; inset: 0; transform-style: preserve-3d; }
+.garde-tranches svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: #9A6E08; transform: translateZ(calc(var(--s) * -.0125 * var(--n))) scale(calc(1 + var(--n) * .0032)); }
+.garde-tranches svg:nth-child(-n+2) { fill: #171004; }
+.garde-tranches svg:nth-child(3) { fill: #6E4C00; }
+.garde-tranches svg:nth-child(n+8) { fill: #C08D14; }
+.garde-face { position: absolute; inset: 0; }
+.garde-face > * { position: absolute; }
+.garde-face > svg { inset: 0; width: 100%; height: 100%; }
+
+/* Icône du métier, en haut des pages de services (_includes/metier-3d.html). Même construction que le bouclier, avec un trait épais comme le point
+   d'interrogation de /aide/ : bord doré, trait noir, tranches plus sombres. --plein : la couleur des formes fermées de l'icône.
+   Téléphone : sous les boutons, qui restent à leur place. Tablette : à droite des boutons. Ordinateur : à droite du texte. */
+.metier-hero { overflow: clip; }
+.metier-hero::before { display: none; }
+.metier-hero .hero-inner { position: relative; gap: 0; padding-bottom: 22px; }
+.metier-hero .hero-copy { position: relative; z-index: 2; }
+.metier { --s: 136px; --f: 0px; height: calc(var(--s) * 1.34); }
+.metier .garde-bloc { height: var(--s); margin-top: calc(var(--s) * -.5); transform: translateY(calc(var(--f) * -1)) rotate3d(calc(var(--ty) * -1), var(--tx), 0, var(--a)) rotateX(calc(var(--r, 1) * 8deg)) rotateY(calc(var(--r, 1) * -26deg)); }
+.metier .garde-halo { --hw: 2.1; --hh: 1.8; }
+.metier::after { width: calc(var(--s) * .84); margin-left: calc(var(--s) * -.42); bottom: calc(var(--s) * .02); }
+.metier :is(.garde-tranches, .garde-face) svg { --plein: none; fill: none; stroke-width: 2.85; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.metier .garde-tranches svg { --plein: currentColor; stroke: currentColor; color: #9A6E08; transform: translateZ(calc(var(--s) * -.016 * var(--n))) scale(calc(1 + var(--n) * .0032)); }
+.metier .garde-tranches svg:nth-child(-n+2) { color: #171004; }
+.metier .garde-tranches svg:nth-child(3) { color: #6E4C00; }
+.metier .garde-tranches svg:nth-child(n+8) { color: #C08D14; }
+/* formes pleines : rectangles, tracés fermés, et les deux que le dessin laisse ouvertes (brosse du balai, manche et tête du marteau) */
+#metier-forme * { fill: none; }
+#metier-forme :is(rect, path[d$="z"]), #metier-forme.m-menage path:nth-child(3), #metier-forme.m-menuiserie path:not(:nth-child(2)) { fill: var(--plein); }
+@media (min-width: 600px) {
+  .metier-hero .hero-inner { padding-bottom: 56px; }
+  .metier-hero :is(.hero-copy, .metier) { grid-area: 1 / 1; }
+  .metier { --s: 148px; align-self: end; justify-self: end; width: calc(var(--s) * 1.4); margin-bottom: -40px; }
+}
+@media (min-width: 960px) {
+  .metier-hero .hero-inner { grid-template-columns: minmax(0, 1fr) auto; gap: 20px; padding-bottom: 96px; }
+  .metier-hero :is(.hero-copy, .metier) { grid-area: auto; }
+  .metier { --s: clamp(230px, 23vw, 330px); align-self: center; width: calc(var(--s) * 1.1); height: calc(var(--s) * 1.4); margin-bottom: 0; }
+}
+/* le bouton pause est dans .hero-inner : il ne passe pas sous le texte */
+.metier-hero .flotte-pause { right: 10px; bottom: 8px; }
+@media (min-width: 960px) { .metier-hero .flotte-pause { bottom: 40px; } }
+@media (prefers-reduced-motion: no-preference) {
+  /* au doigt : un flottement doux, qui part de la pose de repos. Avec une souris, il vient de refonte.js (--f) */
+  .metier.flotte .garde-bloc { animation: metier-flotte 6s ease-in-out infinite; }
+  @keyframes metier-flotte { 0%, 100% { transform: rotateX(8deg) rotateY(-26deg); } 50% { transform: translateY(-7px) rotateX(5deg) rotateY(-13deg); } }
+  .flottement-arrete .metier .garde-bloc { animation-play-state: paused; }
+}
+/* Section des prix : mêmes rues lumineuses que les autres zones noires, un peu moins vives derrière le texte, plus clair, pour qu'il se lise toujours */
+#prix.lueur { --rues: .4; }
+#prix .pros-lead { color: #EDEDED; }

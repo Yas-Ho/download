@@ -53,6 +53,7 @@ function fixnowTourner(p, x, y, z, a) {
    - cible : l'élément qui sert de centre ; doux : au doigt, léger flottement CSS (classe flotte), oui par défaut
    - onde : flottement continu, en px dans --f : { haut, duree en s, phase de 0 à 1 }, avec la souris comme au doigt
    - hote : où poser l'icône pause du flottement ; false si une icône pause existe déjà à côté
+   - quoi : ce que l'icône met en pause, pour son étiquette (« le flottement » par défaut)
    - vu : l'élément qui doit être à l'écran pour que le mouvement tourne (el par défaut)
    - rendu : appelé après chaque image, avec les valeurs [x, y, repos], l'angle en degrés, le flottement en px et l'horloge du mouvement en s (arrêtée en pause et hors écran)
    Au doigt : pas de suivi. Animations réduites : ni suivi ni flottement. */
@@ -116,16 +117,16 @@ var fixnowRelief = (function () {
   document.addEventListener("visibilitychange", function () { if (document.hidden) { cancelAnimationFrame(image); image = avant = 0; } else lancer(); });
   // Icône pause, posée une fois par scène
   function pause(o) {
-    var b = o.hote.querySelector(":scope > .flotte-pause");
+    var b = o.hote.querySelector(":scope > .flotte-pause"), quoi = o.quoi || "le flottement";
     if (!b) {
       b = document.createElement("button");
       b.type = "button"; b.className = "flotte-pause";
       b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="p-pause" d="M9 6v12M15 6v12"/><path class="p-lecture" d="M8.5 5.5v13l10-6.5z"/></svg>';
-      b.setAttribute("aria-label", "Mettre le flottement en pause");
+      b.setAttribute("aria-label", "Mettre " + quoi + " en pause");
       o.hote.appendChild(b);
       b.addEventListener("click", function () {
         var arrete = o.hote.classList.toggle("flottement-arrete");
-        b.setAttribute("aria-label", arrete ? "Reprendre le flottement" : "Mettre le flottement en pause");
+        b.setAttribute("aria-label", arrete ? "Reprendre " + quoi : "Mettre " + quoi + " en pause");
         liste.forEach(function (x) { if (x.hote === o.hote) x.arrete = arrete; });
         lancer();
       });
@@ -153,7 +154,7 @@ var fixnowRelief = (function () {
   };
 })();
 
-/* Fond lumineux : le halo suit le curseur. Au doigt ou avec les animations réduites, le halo reste fixe. */
+/* Fond lumineux : le halo et les bordures des cartes suivent le curseur. Au doigt ou avec les animations réduites, le halo reste fixe. */
 (function () {
   if (!matchMedia("(hover: hover) and (pointer: fine)").matches || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   document.querySelectorAll(".lueur").forEach(function (zone) {
@@ -161,17 +162,20 @@ var fixnowRelief = (function () {
     // Le plan éclairé est dessiné une fois, en entier. Une fenêtre ronde se déplace devant ; le plan recule d'autant et reste en place.
     var fond = zone.querySelector(".lueur-fond"), rond = creer("lueur-rond", fond), plan = creer("lueur-plan", rond), halo = fond.querySelector(".lueur-halo");
     creer("lueur-rues", plan); fond.appendChild(halo);
+    var cartes = [].slice.call(zone.querySelectorAll(".lueur-carte")).map(function (c) { return { el: c, lumiere: creer("", creer("lueur-bord", c)) }; });
     var b, x = 0, y = 0, touche = false, image = 0;
     function glisser(el, x, y) { el.style.transform = "translate3d(" + x + "px," + y + "px,0)"; }
     function placer() {
       image = 0;
       var X = Math.round(touche ? x - b.x : b.l * .88), Y = Math.round(touche ? y - b.y : b.h * .06);
       glisser(rond, X, Y); glisser(plan, -X, -Y); glisser(halo, X, Y);
+      cartes.forEach(function (c) { glisser(c.lumiere, Math.round(touche ? x - c.place.x : c.place.l / 2), Math.round(touche ? y - c.place.y : 0)); });
     }
     zone.classList.add("vive");
     fixnowMesurer(function () {
       b = fixnowPlace(zone);
       plan.style.width = b.l + "px"; plan.style.height = zone.getBoundingClientRect().height + "px";
+      cartes.forEach(function (c) { c.place = fixnowPlace(c.el); });
       placer();
     });
     zone.addEventListener("pointermove", function (e) {

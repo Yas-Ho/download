@@ -1,0 +1,23 @@
+{%- comment -%}
+  Haut des pages de services : l'icône du métier en relief, sur un halo clair. Même construction que bouclier.html et interrogation.html.
+  L'icône vient de _data/metiers.yml (celle de la page, trouvée par son url) : aucune image à charger. Décorative, visible sans JavaScript.
+  Styles : .garde et .metier, dans site.css. Mouvement : fixnowRelief (refonte.js), lancé à la fin de service.html.
+{%- endcomment -%}
+{%- assign m = site.data.metiers | where: "url", page.url | first -%}
+{%- if m %}
+      <div class="garde metier" id="metier" aria-hidden="true">
+        <svg class="garde-formes" width="0" height="0">
+          <defs>
+            <g id="metier-forme" class="m-{{ m.nom | slugify: "latin" }}">{{ m.icone }}</g>
+            <linearGradient id="m-bord" gradientUnits="userSpaceOnUse" x1="1" y1="0" x2="22" y2="24"><stop offset="0" stop-color="#FFE9A6"/><stop offset=".3" stop-color="#F1BC2E"/><stop offset=".62" stop-color="#D99C12"/><stop offset="1" stop-color="#F7CF5C"/></linearGradient>
+            <linearGradient id="m-face" gradientUnits="userSpaceOnUse" x1="4" y1="0" x2="18" y2="24"><stop offset="0" stop-color="#343434"/><stop offset=".45" stop-color="#101010"/><stop offset="1" stop-color="#050505"/></linearGradient>
+            <linearGradient id="m-plein" gradientUnits="userSpaceOnUse" x1="4" y1="0" x2="19" y2="24"><stop offset="0" stop-color="#FFE794"/><stop offset=".55" stop-color="#F6C338"/><stop offset="1" stop-color="#E3A81B"/></linearGradient>
+          </defs>
+        </svg>
+        <span class="garde-halo"></span><span class="halo-fondu"><i></i></span>
+        <div class="garde-bloc">
+          <div class="garde-tranches">{% for i in (1..10) %}<svg viewBox="0 0 24 24" style="--n:{{ 11 | minus: i }}"><use href="#metier-forme"/></svg>{% endfor %}</div>
+          <div class="garde-face"><svg viewBox="0 0 24 24"><use href="#metier-forme" stroke="url(#m-bord)" style="--plein:url(#m-plein)"/><use href="#metier-forme" stroke="#6E4C00" stroke-width="2.2"/><use href="#metier-forme" stroke="url(#m-face)" stroke-width="2"/><use href="#metier-forme" stroke="#fff" stroke-opacity=".3" stroke-width=".34" transform="translate(-.37 -.42)"/></svg></div>
+        </div>
+      </div>
+{%- endif %}

@@ -49,13 +49,15 @@
 }
 </script>
 
-<link rel="stylesheet" href="/assets/css/site.css?v=7">
+<link rel="stylesheet" href="/assets/css/site.css?v=8">
 {%- comment %} script (front matter) : fichier de assets/js/ qui cache une partie du haut de page, pour l'animer. Le premier affichage l'attend (blocking) : rien ne clignote. S'il ne charge pas, tout reste affiché ; la classe sans-js cache les formulaires sans effet. {% endcomment %}
 {%- if page.refonte %}
-<link rel="stylesheet" href="/assets/css/refonte.css?v=21">{% if page.style %}
-<link rel="stylesheet" href="/assets/css/{{ page.style }}.css?v=2">{% endif %}
-<script src="/assets/js/refonte.js?v=4" defer onerror="document.documentElement.classList.add('sans-js')"></script>{% if page.script %}
+<link rel="stylesheet" href="/assets/css/refonte.css?v=22">{% if page.style %}
+<link rel="stylesheet" href="/assets/css/{{ page.style }}.css?v={{ page.style_v | default: 2 }}">{% endif %}
+<script src="/assets/js/refonte.js?v=5" defer onerror="document.documentElement.classList.add('sans-js')"></script>{% if page.script %}
 <script src="/assets/js/{{ page.script }}" defer blocking="render" onerror="document.documentElement.classList.add('sans-js')"></script>{% endif %}
+{%- elsif page.layout == "service" %}
+<script src="/assets/js/refonte.js?v=5" defer></script>
 {%- endif %}
 </head>
 <body>

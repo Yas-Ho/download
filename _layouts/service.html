@@ -11,7 +11,7 @@
 layout: base
 ---
   <!-- HERO -->
-  <section class="hero hero-page" id="top" aria-labelledby="hero-title">
+  <section class="hero hero-page metier-hero" id="top" aria-labelledby="hero-title">
     <div class="wrap hero-inner">
       <div class="hero-copy">
         <nav class="crumbs" aria-label="Fil d'Ariane">
@@ -39,6 +39,7 @@ layout: base
           Télécharger pour mon téléphone
         </a>
       </div>
+{% include metier-3d.html %}
     </div>
   </section>
 
@@ -122,7 +123,8 @@ layout: base
   </section>
 
   <!-- OFFRES ET PRIX -->
-  <section class="section pros on-dark" id="prix" aria-labelledby="prix-title">
+  <section class="section pros lueur on-dark" id="prix" aria-labelledby="prix-title">
+    {% include glow.html %}
     <div class="wrap pros-inner">
       <div>
         <h2 id="prix-title">Le bon prix, grâce à la mise en concurrence</h2>
@@ -184,3 +186,12 @@ layout: base
       <p class="cta-pro"><a href="/prestataires/">Vous êtes artisan ? Devenez prestataire</a></p>
     </div>
   </section>
+
+  <script>
+  /* Icône du métier : avec une souris, elle flotte et suit le curseur ; au doigt, elle flotte doucement (site.css). refonte.js est en defer, donc prêt ici. */
+  document.addEventListener("DOMContentLoaded", function () {
+    var m = document.getElementById("metier");
+    if (!m || !window.fixnowRelief) return;
+    fixnowRelief(m, { angle: 24, hote: m.parentNode, onde: matchMedia("(hover: hover) and (pointer: fine)").matches && { haut: 9, duree: 6 } });
+  });
+  </script>
