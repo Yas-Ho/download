@@ -241,3 +241,6 @@
   .legende { clip-path: inset(0); }
   .attente .legende { opacity: 0; clip-path: inset(0 100% 0 0); }
 }
+
+/* « Subject » est plus long que « Objet » */
+:lang(en) .courriel-ligne > span { min-width: 70px; }

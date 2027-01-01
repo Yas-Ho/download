@@ -1,13 +1,13 @@
 {%- assign ex = site.data.chiffres.exemple %}{% assign choisi = ex.offres | where: "id", ex.choisi | first %}
-      <div class="s-tete"><i class="e-rond"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></i><b>Profil</b></div>
+      <div class="s-tete"><i class="e-rond"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></i><b>{{ T.ecrans.profil }}</b></div>
       <div class="s-profil">
         <img src="/assets/img/visage-{{ choisi.id }}-grand.webp" alt="" width="360" height="360" loading="lazy">
-        <p><b>{{ choisi.nom }}</b>{{ ex.artisan }}</p>
-        <span class="verifie"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Vérifié</span>
-        <p class="s-note"><svg viewBox="0 0 24 24"><path d="{{ site.data.chiffres.etoile }}"/></svg><b>{{ choisi.note }}</b></p>
+        <p><b>{{ X[choisi.nom] | default: choisi.nom }}</b>{{ X[ex.artisan] | default: ex.artisan }}</p>
+        <span class="verifie"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>{{ T.ecrans.verifie }}</span>
+        <p class="s-note"><svg viewBox="0 0 24 24"><path d="{{ site.data.chiffres.etoile }}"/></svg><b>{{ X[choisi.note] | default: choisi.note }}</b></p>
       </div>
       <div class="s-avis">
-        <b>Avis des clients</b>
+        <b>{{ T.ecrans.avis_des_clients }}</b>
 {%- for i in (1..3) %}
         <div><i></i><span class="s-etoiles">{% for e in (1..5) %}<svg viewBox="0 0 24 24"><path d="{{ site.data.chiffres.etoile }}"/></svg>{% endfor %}</span><u></u><u></u></div>
 {%- endfor %}

@@ -1,0 +1,8 @@
+# Page /download/ : elle ouvre le store sur téléphone et l'accueil sur ordinateur.
+titre: "Télécharger FixNow"
+description: "Téléchargez FixNow sur l'App Store ou Google Play : un pro chez vous, au prix qui vous convient."
+og_description: "Un pro chez vous, au prix qui vous convient. iOS et Android."
+attente: "Ouverture du store… Si rien ne se passe, choisissez votre téléphone :"
+iphone: "iPhone : App Store"
+android: "Android : Google Play"
+decouvrir: "Découvrir FixNow"

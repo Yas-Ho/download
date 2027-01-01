@@ -2,10 +2,10 @@
       <div class="p-voile"></div>
       <div class="e-feuille p-offre">
         <span class="e-prise"></span>
-        <p class="p-h">Votre offre</p>
-        <p class="p-champ"><b>{{ site.data.chiffres.exemple_electricite.prix }}</b><i></i><span>DH</span></p>
-        <p class="p-pars">Je pars</p>
-        <ul class="p-temps"><li>Maintenant</li><li>5 min</li><li>10 min</li><li>15 min</li><li>30 min</li></ul>
-        <span class="e-cta">Envoyer l'offre à {{ site.data.chiffres.exemple_electricite.prix }} DH</span>
+        <p class="p-h">{{ T.ecrans.votre_offre }}</p>
+        <p class="p-champ"><b>{{ site.data.chiffres.exemple_electricite.prix }}</b><i></i><span>{{ T.ecrans.dh }}</span></p>
+        <p class="p-pars">{{ T.ecrans.je_pars }}</p>
+        <ul class="p-temps"><li>{{ T.ecrans.maintenant }}</li><li>{{ T.ecrans.n_5_min }}</li><li>{{ T.ecrans.n_10_min }}</li><li>{{ T.ecrans.n_15_min }}</li><li>{{ T.ecrans.n_30_min }}</li></ul>
+        <span class="e-cta">{{ T.ecrans.envoyer_l_offre_a_prix_dh | replace: "[prix]", site.data.chiffres.exemple_electricite.prix }}</span>
         <span class="e-barre"></span>
       </div>

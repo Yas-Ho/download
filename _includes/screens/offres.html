@@ -4,13 +4,13 @@
 {%- for o in ex.offres %}
         <div class="e-offre" data-offre="{{ o.id }}">
           <img src="/assets/img/visage-{{ o.id }}.webp" alt="" width="144" height="144">
-          <p class="e-qui"><b>{{ o.nom }}</b><span><svg viewBox="0 0 24 24"><path fill="#f1bc2e" stroke="#0A0A0A" stroke-width="1.4" stroke-linejoin="round" d="m12 2.8 2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg>{{ o.note }}</span></p>
-          <p class="e-prix"><b>{{ o.prix }} DH</b><span>{{ o.minutes }} min</span></p>
-          <span class="e-btn">Rejeter</span><span class="e-btn e-oui">Accepter{% if include.demo and o.id == ex.choisi %}<svg class="e-doigt" viewBox="0 0 48 48"><path fill="#fff" stroke="#0A0A0A" stroke-width="2.6" stroke-linejoin="round" d="M17 24.5V8.2a3.7 3.7 0 0 1 7.4 0v12l10.8 2.2a5.6 5.6 0 0 1 4.4 6.3l-1.4 9.6A7 7 0 0 1 31.3 44H22.4a8 8 0 0 1-6.3-3L7.6 30.3a3.5 3.5 0 0 1 5.2-4.7z"/></svg>{% endif %}</span>
+          <p class="e-qui"><b>{{ X[o.nom] | default: o.nom }}</b><span><svg viewBox="0 0 24 24"><path fill="#f1bc2e" stroke="#0A0A0A" stroke-width="1.4" stroke-linejoin="round" d="m12 2.8 2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg>{{ X[o.note] | default: o.note }}</span></p>
+          <p class="e-prix"><b>{{ T.ecrans.prix_dh | replace: "[prix]", o.prix }}</b><span>{{ T.ecrans.minutes_min | replace: "[minutes]", o.minutes }}</span></p>
+          <span class="e-btn">{{ T.ecrans.rejeter }}</span><span class="e-btn e-oui">{{ T.ecrans.accepter }}{% if include.demo and o.id == ex.choisi %}<svg class="e-doigt" viewBox="0 0 48 48"><path fill="#fff" stroke="#0A0A0A" stroke-width="2.6" stroke-linejoin="round" d="M17 24.5V8.2a3.7 3.7 0 0 1 7.4 0v12l10.8 2.2a5.6 5.6 0 0 1 4.4 6.3l-1.4 9.6A7 7 0 0 1 31.3 44H22.4a8 8 0 0 1-6.3-3L7.6 30.3a3.5 3.5 0 0 1 5.2-4.7z"/></svg>{% endif %}</span>
         </div>
 {%- endfor %}
       </div>
       <div class="e-feuille e-recherche">
-        <p>{% if include.demo %}3 offres : à vous de choisir{% else %}{% if ex.recherche %}{{ ex.recherche }}{% else %}Recherche de {{ ex.metier | downcase }}{% endif %}{% endif %}</p>
+        <p>{% if include.demo %}{{ T.ecrans.trois_offres_a_vous_de_choisir }}{% elsif ex.recherche %}{{ X[ex.recherche] | default: ex.recherche }}{% else %}{{ T.ecrans.recherche_de_plomberie }}{% endif %}</p>
         <span class="e-barre"></span>
       </div>

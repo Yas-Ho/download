@@ -1,0 +1,95 @@
+{%- assign support_alt = X[site.data.securite.support_alt] | default: site.data.securite.support_alt %}
+  <!-- EN-TÊTE : le bouclier et les quatre contrôles -->
+  <section class="hero hero-page garde-hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <nav class="crumbs" aria-label="{{ T.securite.fil_d_ariane }}">
+          <ol>
+            <li><a href="{{ U["/"] | default: "/" }}">{{ T.securite.accueil }}</a></li>
+            <li aria-current="page">{{ T.securite.securite }}</li>
+          </ol>
+        </nav>
+        <h1 id="hero-title">{{ T.securite.des_prestataires_verifies_chez_vous }}</h1>
+        <p class="hero-sub">{{ T.securite.fixnow_est_une_application_marocaine_de_services }}</p>
+        {% include stores.html id="telecharger" %}
+      </div>
+      {% include bouclier.html %}
+    </div>
+  </section>
+
+  <!-- QUATRE PROTECTIONS : des onglets avec assets/js/securite.js, une liste sans -->
+  <section class="section" aria-labelledby="parcours-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="parcours-title">{{ T.securite.une_protection_a_chaque_etape }}</h2>
+        <p>{{ T.securite.du_choix_du_prestataire_au_paiement_apres }}</p>
+        <div class="secours-note mention-exemple">{{ T.securite.exemple_noms_prix_et_notes_fictifs }}</div>
+      </div>
+      <div class="visite" id="visite">
+{%- for v in site.data.securite.protections %}{% assign v_alt = X[v.alt] | default: v.alt %}
+        <div class="volet{% if forloop.first %} actif{% endif %}">
+          <div class="volet-texte" id="volet-{{ forloop.index }}">
+            <img src="/assets/img/illustrations/{{ v.image }}.webp" alt="" width="{{ v.largeur }}" height="{{ v.hauteur }}" loading="lazy">
+            <h3>{{ X[v.titre] | default: v.titre }}</h3>
+            <p>{{ X[v.texte] | default: v.texte }}</p>
+          </div>
+          <div class="volet-tel" id="volet-{{ forloop.index }}-tel"><div class="trio solo">{% include phone.html ecran=v.ecran relief=true alt=v_alt %}</div></div>
+        </div>
+{%- endfor %}
+        <div class="onglets" role="tablist" aria-label="{{ T.securite.les_quatre_protections }}" hidden>
+{%- for v in site.data.securite.protections %}
+          <button type="button" role="tab" id="onglet-{{ forloop.index }}" aria-controls="volet-{{ forloop.index }} volet-{{ forloop.index }}-tel" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"{% unless forloop.first %} tabindex="-1"{% endunless %}><b aria-hidden="true">{{ forloop.index }}</b><span>{{ X[v.titre] | default: v.titre }}</span><i aria-hidden="true"></i></button>
+{%- endfor %}
+        </div>
+        <button type="button" class="visite-pause" aria-label="{{ T.securite.mettre_en_pause_le_changement_automatique }}" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p-pause" d="M9 6v12M15 6v12"/><path class="p-lecture" d="M8.5 5.5v13l10-6.5z"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PENDANT : l'interface fixe et quatre onglets ; sans JavaScript ou avec les animations réduites, les quatre textes sont affichés -->
+  <section class="section lueur pendant on-dark" aria-labelledby="pendant-title">
+    {% include glow.html %}
+    <div class="wrap">
+      <h2 id="pendant-title">{{ T.securite.pendant_le_travail_de_l_aide_a }}</h2>
+      <div class="mesures" id="mesures">
+        {% include securite-app.html %}
+        <div class="mesures-textes">
+{%- for m in site.data.securite.mesures %}
+          <div class="mesure{% if forloop.first %} actif{% endif %}" id="mesure-{{ forloop.index }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{ m.icone }}"/></svg><h3>{{ X[m.titre] | default: m.titre }}</h3><p>{{ X[m.texte] | default: m.texte }}</p></div>
+{%- endfor %}
+        </div>
+        <div class="reperes-rang">
+        <div class="reperes" role="tablist" aria-label="{{ T.securite.les_quatre_mesures }}" hidden>
+{%- for m in site.data.securite.mesures %}
+          <button type="button" role="tab" id="repere-{{ forloop.index }}" aria-controls="mesure-{{ forloop.index }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"{% unless forloop.first %} tabindex="-1"{% endunless %}><i aria-hidden="true"></i><span>{{ X[m.titre] | default: m.titre }}</span></button>
+{%- endfor %}
+        </div>
+        <button type="button" class="visite-pause" aria-label="{{ T.securite.mettre_en_pause_le_changement_automatique }}" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p-pause" d="M9 6v12M15 6v12"/><path class="p-lecture" d="M8.5 5.5v13l10-6.5z"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EN CAS DE PROBLÈME : le chat du support et trois étapes -->
+  <section class="section secours" aria-labelledby="secours-title">
+    <div class="wrap secours-inner">
+      <h2 id="secours-title">{{ T.securite.un_probleme_notre_equipe_vous_repond }}</h2>
+      <div class="trio solo secours-tel" id="secours-tel">{% include phone.html ecran="support" relief=true alt=support_alt %}</div>
+      <div class="secours-suite">
+        <ol class="secours-etapes">
+{%- for e in site.data.securite.secours %}
+          <li><h3>{{ X[e.titre] | default: e.titre }}</h3><p>{{ X[e.texte] | default: e.texte }}</p></li>
+{%- endfor %}
+        </ol>
+        <a class="btn btn-ink btn-lg" href="{{ U["/contact/"] | default: "/contact/" }}">{{ T.securite.voir_tous_les_moyens_de_contact }}</a>
+        <p class="secours-note">{{ T.securite.vous_pouvez_aussi_signaler_ou_bloquer_un }}</p>
+        <p class="secours-note mention-exemple">{{ T.securite.exemple_conversation_fictive }}</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="faq-large steps-section">
+{% include faq.html title=T.securite.questions_de_securite %}
+  </div>
+
+{% include bloc-telecharger.html titre=T.securite.choisissez_un_pro_connaissez_son_visage texte=T.securite.telechargez_fixnow_et_recevez_les_offres_de %}

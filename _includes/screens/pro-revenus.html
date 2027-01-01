@@ -1,19 +1,19 @@
 {%- comment -%} Écran « Revenus », onglet 30 jours. « Gagné » est le montant total, commission non retirée. Barres par semaine : l'app n'a pas été capturée sur cet onglet. {%- endcomment -%}
-{%- assign ex = site.data.chiffres.exemple_electricite %}
+{%- assign ex = site.data.chiffres.exemple_electricite %}{% assign gagne = X[ex.gagne] | default: ex.gagne %}{% assign solde = X[ex.solde] | default: ex.solde %}
       <div class="p-ecran r-ecran">
         <span class="r-menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span>
-        <p class="r-titre">Revenus</p>
-        <ul class="r-onglets"><li>Aujourd'hui</li><li>7 jours</li><li class="oui">30 jours</li><li>Total</li></ul>
+        <p class="r-titre">{{ T.ecrans.revenus }}</p>
+        <ul class="r-onglets"><li>{{ T.ecrans.aujourd_hui }}</li><li>{{ T.ecrans.n_7_jours }}</li><li class="oui">{{ T.ecrans.n_30_jours }}</li><li>{{ T.ecrans.total }}</li></ul>
         <div class="r-carte">
-          <p>Gagné sur 30 jours</p>
-          <p class="r-montant"><span data-compte>{{ ex.gagne }}</span> DH</p>
-          <p>{{ ex.missions }} missions</p>
+          <p>{{ T.ecrans.gagne_sur_30_jours }}</p>
+          <p class="r-montant">{{ T.ecrans.gagne_dh | replace: "[gagne]", gagne }}</p>
+          <p>{{ T.ecrans.missions_missions | replace: "[missions]", ex.missions }}</p>
           <div class="r-barres">
 {%- for h in ex.semaines %}
-            <span><i style="height:{{ h }}%"></i>Sem. {{ forloop.index }}</span>
+            <span><i style="height:{{ h }}%"></i>{{ T.ecrans.sem_index | replace: "[index]", forloop.index }}</span>
 {%- endfor %}
           </div>
-          <dl><div><dt>Encaissé en cash</dt><dd>{{ ex.gagne }} DH</dd></div><div><dt>Dû par FixNow</dt><dd>0 DH</dd></div></dl>
+          <dl><div><dt>{{ T.ecrans.encaisse_en_cash }}</dt><dd>{{ T.ecrans.gagne_dh_2 | replace: "[gagne]", gagne }}</dd></div><div><dt>{{ T.ecrans.du_par_fixnow }}</dt><dd>{{ T.ecrans.n_0_dh }}</dd></div></dl>
         </div>
-        <div class="r-solde">Solde FixNow<b>{{ ex.solde }}&nbsp;DH</b></div>
+        <div class="r-solde">{{ T.ecrans.solde_fixnow_solde_dh | replace: "[solde]", solde }}</div>
       </div>

@@ -1,9 +1,9 @@
-      <div class="s-tete s-tete-support"><i class="e-rond"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></i><span class="s-logo"><svg viewBox="0 0 24 24"><path d="M4.5 13v-1a7.5 7.5 0 0 1 15 0v1M4.5 13h2.8v5.5H6a1.5 1.5 0 0 1-1.5-1.5zM19.5 13h-2.8v5.5H18a1.5 1.5 0 0 0 1.5-1.5zM18 18.5c0 1.7-1.8 2.5-4.5 2.5"/></svg></span><p><b>Équipe FixNow</b>Support</p></div>
+      <div class="s-tete s-tete-support"><i class="e-rond"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></i><span class="s-logo"><svg viewBox="0 0 24 24"><path d="M4.5 13v-1a7.5 7.5 0 0 1 15 0v1M4.5 13h2.8v5.5H6a1.5 1.5 0 0 1-1.5-1.5zM19.5 13h-2.8v5.5H18a1.5 1.5 0 0 0 1.5-1.5zM18 18.5c0 1.7-1.8 2.5-4.5 2.5"/></svg></span><p>{{ T.ecrans.equipe_fixnow_support }}</p></div>
       <ol class="s-chat">
 {%- assign chat = include.chat | default: site.data.chiffres.support_chat %}
 {%- for m in chat %}
-        <li{% if m.client %} class="s-moi"{% endif %}>{% if m.ecrit %}<i class="s-ecrit"></i>{% endif %}<small>{{ m.de }}{% if m.heure %}, {{ m.heure }}{% endif %}</small><span>{{ m.texte }}</span></li>
+        <li{% if m.client %} class="s-moi"{% endif %}>{% if m.ecrit %}<i class="s-ecrit"></i>{% endif %}<small>{{ X[m.de] | default: m.de }}{% if m.heure %}{% if L == "ar" %}&rlm;،{% else %},{% endif %} {{ m.heure }}{% endif %}</small><span>{{ X[m.texte] | default: m.texte }}</span></li>
 {%- endfor %}
       </ol>
-      <div class="s-saisie"><span>Votre message</span><i><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></i></div>
+      <div class="s-saisie"><span>{{ T.ecrans.votre_message }}</span><i><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></i></div>
       <span class="e-barre"></span>

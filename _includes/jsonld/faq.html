@@ -1,7 +1,7 @@
     {
       "@type": "FAQPage",
       "@id": "{{ site.url }}{{ page.url }}#faq",
-      "inLanguage": "fr-MA",
+      "inLanguage": {{ T.jsonld.langue | jsonify }},
       "isPartOf": { "@id": "{{ site.url }}{{ page.url }}#webpage" },
       "mainEntity": [{% for item in page.faq %}
         {

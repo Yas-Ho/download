@@ -1,0 +1,17 @@
+@media (hover: none) { .besoins::after { content: "عرض الصفحة"; } }
+/* Carte du Maroc : la silhouette ne se retourne pas, donc le repère de Casablanca n'est pas à la même distance du plan */
+@media (min-width: 960px) {
+  .zoom-plan { transform-origin: calc(100% + 285px) calc(100% - 306px); }
+  .faisceau { width: 305px; margin-right: -285px; }
+}
+/* « moins de » en toutes lettres : le signe < se lit mal de droite à gauche */
+.chiffres dd small, .ap-chiffres dd small { font-size: .5em; font-weight: 700; }
+/* « درهم » est plus long que « DH » */
+.gains-net output { font-size: clamp(2.4rem, 11.4vw, 4.2rem); }
+@media (min-width: 960px) and (max-width: 1240px) { .gains-net output { font-size: 3rem; } }
+/* Texte à côté de la silhouette du Maroc : en bas à droite, dans le vide, comme en français */
+@media (min-width: 960px) { .maroc-bientot { right: auto; left: 58%; width: 142px; } }
+.plan-source { direction: ltr; }
+/* Flèche de retour des écrans de l'app */
+.s-tete .e-rond path[d="M15 5l-7 7 7 7"] { transform: scaleX(-1); transform-origin: 50% 50%; transform-box: view-box; }
+.simu-net b { font-size: clamp(2.5rem, 12.6vw, 5rem); }

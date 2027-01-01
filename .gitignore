@@ -8,3 +8,6 @@ _site/
 Gemfile.lock
 vendor/
 .bundle/
+
+# Outils locaux des langues
+_outils/langues/node_modules/

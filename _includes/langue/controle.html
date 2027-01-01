@@ -1,0 +1,21 @@
+{%- comment -%}
+  Arrête la construction du site si un texte français n'est pas traduit, et nomme ce qui manque :
+  « Could not locate the included file 'TEXTE-NON-TRADUIT-en.accueil.annulation_gratuite' ». Inclus une seule fois, par sitemap.xml.
+  Pour construire quand même pendant une traduction : un deuxième fichier de configuration avec « sans_controle: true » (jekyll build --config _config.yml,autre.yml).
+  Vérifie les textes (_data/textes/), les services, les mots du menu, des quartiers et de la sécurité. Le reste (JavaScript, exemples, feuilles arabes, mots français oubliés) : _outils/langues/verifier.cjs.
+{%- endcomment -%}
+{%- assign manque = "" -%}
+{%- assign codes = "en,ar" | split: "," -%}
+{%- for code in codes -%}
+  {%- assign textes = site.data.textes[code] -%}
+  {%- for section in site.data.textes.fr -%}
+    {%- assign nom = section[0] -%}{%- assign traduits = textes[nom] -%}
+    {%- for texte in section[1] -%}{%- assign id = texte[0] -%}
+      {%- unless traduits[id] -%}{%- assign manque = manque | append: "-" | append: code | append: "." | append: nom | append: "." | append: id -%}{%- endunless -%}
+    {%- endfor -%}
+  {%- endfor -%}
+  {%- for m in site.data.metiers -%}{%- unless textes.metiers[m.url] -%}{%- assign manque = manque | append: "-" | append: code | append: ".metier." | append: forloop.index -%}{%- endunless -%}{%- endfor -%}
+  {%- for l in site.data.menu -%}{%- unless textes.lexique[l.nom] -%}{%- assign manque = manque | append: "-" | append: code | append: ".menu." | append: forloop.index -%}{%- endunless -%}{%- endfor -%}
+  {%- for q in site.data.zone.quartiers -%}{%- unless textes.lexique[q] -%}{%- assign manque = manque | append: "-" | append: code | append: ".quartier." | append: forloop.index -%}{%- endunless -%}{%- endfor -%}
+{%- endfor -%}
+{%- if manque != "" and site.sans_controle != true -%}{%- capture erreur -%}TEXTE-NON-TRADUIT{{ manque | truncate: 600, "" }}{%- endcapture -%}{%- include {{ erreur }} -%}{%- endif -%}

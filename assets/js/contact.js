@@ -18,7 +18,7 @@
     pause.hidden = false;
     pause.addEventListener("click", function () {
       var arrete = zone.classList.toggle("en-pause");
-      pause.setAttribute("aria-label", arrete ? "Relancer le chat" : "Mettre le chat en pause");
+      pause.setAttribute("aria-label", fixnowT(arrete ? "Relancer le chat" : "Mettre le chat en pause"));
     });
     new IntersectionObserver(function (e) { zone.classList.toggle("hors-ecran", !e[e.length - 1].isIntersecting); }, { threshold: .1 }).observe(zone);
   })();
@@ -36,7 +36,7 @@
       return ok;
     }
     function dire(ok) {
-      texte.textContent = etat.textContent = ok ? "Adresse copiée" : "Copie impossible";
+      texte.textContent = etat.textContent = fixnowT(ok ? "Adresse copiée" : "Copie impossible");
       b.classList.toggle("fait", ok);
       clearTimeout(minuteur);
       minuteur = setTimeout(function () { texte.textContent = nom; etat.textContent = ""; b.classList.remove("fait"); }, 2500);

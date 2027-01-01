@@ -1,13 +1,12 @@
-{%- assign modif = page.date_modified %}{% if page.a_publier %}{% assign modif = site.data.publication.date %}{% endif %}
-{%- assign metier = site.pages | where: "url", page.service_url | first %}
+{%- assign service_url = U[modele.service_url] | default: modele.service_url %}{% assign metier = site.pages | where: "url", service_url | first %}{% assign publie = page.date_published %}{% if page.langue %}{% assign publie = site.data.publication.langues %}{% endif %}
     {
       "@type": "WebPage",
       "@id": "{{ site.url }}{{ page.url }}#webpage",
       "url": "{{ site.url }}{{ page.url }}",
       "name": {{ page.title | jsonify }},
       "description": {{ page.description | jsonify }},
-      "inLanguage": "fr-MA",
-      "datePublished": {{ page.date_published | jsonify }},
+      "inLanguage": {{ T.jsonld.langue | jsonify }},
+      "datePublished": {{ publie | jsonify }},
       "dateModified": {{ modif | jsonify }},
       "isPartOf": { "@id": "https://fixnowapp.com/#website" },
       "breadcrumb": { "@id": "{{ site.url }}{{ page.url }}#breadcrumb" },
@@ -19,20 +18,20 @@
       "headline": {{ page.h1 | jsonify }},
       "description": {{ page.description | jsonify }},
       "url": "{{ site.url }}{{ page.url }}",
-      "inLanguage": "fr-MA",
-      "datePublished": {{ page.date_published | jsonify }},
+      "inLanguage": {{ T.jsonld.langue | jsonify }},
+      "datePublished": {{ publie | jsonify }},
       "dateModified": {{ modif | jsonify }},
-      "image": "https://fixnowapp.com/og-image.png",
+      "image": "https://fixnowapp.com/{{ T.jsonld.og_image }}",
       "author": { "@id": "https://fixnowapp.com/#organization" },
       "publisher": { "@id": "https://fixnowapp.com/#organization" },
       "mainEntityOfPage": { "@id": "{{ site.url }}{{ page.url }}#webpage" },
       "isPartOf": { "@id": "{{ site.url }}{{ page.url }}#webpage" },
       "mentions": {
         "@type": "Service",
-        "@id": "{{ site.url }}{{ page.service_url }}#service",
+        "@id": "{{ site.url }}{{ service_url }}#service",
         "name": {{ metier.service.name | jsonify }},
         "serviceType": {{ metier.service.type | jsonify }},
-        "url": "{{ site.url }}{{ page.service_url }}",
+        "url": "{{ site.url }}{{ service_url }}",
         "provider": { "@id": "https://fixnowapp.com/#organization" }
       }
     },
@@ -40,8 +39,8 @@
       "@type": "BreadcrumbList",
       "@id": "{{ site.url }}{{ page.url }}#breadcrumb",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://fixnowapp.com/" },
-        { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://fixnowapp.com/guides/" },
+        { "@type": "ListItem", "position": 1, "name": {{ T.jsonld.accueil | jsonify }}, "item": "{{ site.url }}{{ accueil }}" },
+        { "@type": "ListItem", "position": 2, "name": {{ T.jsonld.guides | jsonify }}, "item": "{{ site.url }}{{ U["/guides/"] | default: "/guides/" }}" },
         { "@type": "ListItem", "position": 3, "name": {{ page.breadcrumb | jsonify }}, "item": "{{ site.url }}{{ page.url }}" }
       ]
     },

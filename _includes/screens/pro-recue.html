@@ -1,18 +1,18 @@
 {%- comment -%} Demandes reçues. fond=true : même écran derrière la feuille « Votre offre », sans les cartes qu'elle cache. {%- endcomment -%}
 {%- assign ex = site.data.chiffres.exemple_electricite %}
       <div class="p-ecran">
-      <div class="p-notif"><span class="p-logo"><svg><use href="#fx-mark"/></svg></span><p><b>Nouvelle demande de service</b>Demande d'électricité à proximité</p></div>
-      <div class="p-actif"><span>Inactif</span><b>Actif</b></div>
-      <p class="p-titre">Nouvelles demandes</p>
+      <div class="p-notif"><span class="p-logo"><svg><use href="#fx-mark"/></svg></span><p>{{ T.ecrans.nouvelle_demande_de_service_demande_d_electricit }}</p></div>
+      <div class="p-actif"><span>{{ T.ecrans.inactif }}</span><b>{{ T.ecrans.actif }}</b></div>
+      <p class="p-titre">{{ T.ecrans.nouvelles_demandes }}</p>
 {%- unless include.fond %}
       <div class="p-demandes">
-{%- for d in ex.demandes %}
+{%- for d in ex.demandes %}{% assign besoin = X[d.besoin] | default: d.besoin %}{% assign ex_metier = X[ex.metier] | default: ex.metier %}{% assign km = X[d.km] | default: d.km %}
         <div class="p-demande">
-          <span class="p-rond">{{ d.initiale }}</span>
-          <p class="p-client"><b>{{ d.client }}</b>{{ d.quand }}</p>
-          <p class="p-besoin"><img src="/assets/img/{{ d.image }}" alt="" width="160" height="160"><span><b>{{ d.besoin }}</b>{{ ex.metier }}, à {{ d.km }} km</span></p>
+          <span class="p-rond">{{ X[d.initiale] | default: d.initiale }}</span>
+          <p class="p-client"><b>{{ X[d.client] | default: d.client }}</b>{{ X[d.quand] | default: d.quand }}</p>
+          <p class="p-besoin"><img src="/assets/img/{{ d.image }}" alt="" width="160" height="160"><span>{{ T.ecrans.besoin_metier_a_km_km | replace: "[besoin]", besoin | replace: "[metier]", ex_metier | replace: "[km]", km }}</span></p>
 {%- if forloop.first %}
-          <p class="p-btns"><span>Détails</span><span class="p-vert">Faire une offre</span></p>
+          <p class="p-btns"><span>{{ T.ecrans.details }}</span><span class="p-vert">{{ T.ecrans.faire_une_offre }}</span></p>
 {%- endif %}
         </div>
 {%- endfor %}

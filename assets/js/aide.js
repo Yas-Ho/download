@@ -44,7 +44,7 @@
   cartes.forEach(function (c, i) {
     c.addEventListener("click", function (e) { e.preventDefault(); arreter(); choisir(i); adresse(themes[i].id); });
     c.addEventListener("keydown", function (e) {
-      var n = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: cartes.length - 1 }[e.key];
+      var n = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: cartes.length - 1 }[fixnowFleche(e.key)];
       if (e.key === " ") { e.preventDefault(); return c.click(); }
       if (n === undefined) return;
       e.preventDefault();
@@ -70,7 +70,7 @@
     var montree = function () { carte.classList.toggle("hors-ecran", !visible || document.hidden); };
     pause.hidden = false;
     pause.addEventListener("click", function () {
-      pause.setAttribute("aria-label", carte.classList.toggle("en-pause") ? "Relancer la démonstration" : "Mettre la démonstration en pause");
+      pause.setAttribute("aria-label", fixnowT(carte.classList.toggle("en-pause") ? "Relancer la démonstration" : "Mettre la démonstration en pause"));
     });
     nav.addEventListener("animationend", function (e) { if (e.animationName === "aide-barre" && carte.classList.contains("defile")) choisir((actuel() + 1) % cartes.length); });
     // une souris immobile pendant que la page défile ne compte pas : il faut un vrai mouvement
@@ -127,9 +127,9 @@
   addEventListener("hashchange", function () { selonAdresse(true); });
 
   /* ---------- Recherche : d'abord les questions, puis les réponses ---------- */
-  var VIDES = " a ai au aux avec ce ces comment dans de des du elle en est et il ils je l la le les leur ma mes mon ne nous on ou par pas plus pour puis que quel quelle qui sa se ses si son sont sur t un une vos votre vous y d j m n qu s ".split(" ");
+  var VIDES = (FIXNOW_TEXTES.vides_aide || " a ai au aux avec ce ces comment dans de des du elle en est et il ils je l la le les leur ma mes mon ne nous on ou par pas plus pour puis que quel quelle qui sa se ses si son sont sur t un une vos votre vous y d j m n qu s ").split(" ");
   // mots proches : ce que l'on tape, puis ce que l'on cherche
-  var PROCHES = {
+  var PROCHES = FIXNOW_TEXTES.proches || {
     facture: ["recu"], ticket: ["recu"], recu: ["recu"],
     carte: ["carte", "payer"], espece: ["payer", "espece"], cash: ["payer", "espece"], argent: ["payer"], paiement: ["payer", "paiement"], paye: ["payer"], regler: ["payer"],
     retard: ["tarde"], artisan: ["prestataire"], pro: ["prestataire"], professionnel: ["prestataire"], technicien: ["prestataire"],
@@ -138,7 +138,7 @@
     effacer: ["supprimer"], identite: ["identite", "nationale"], arnaque: ["probleme", "verifie"], litige: ["probleme"], ville: ["quartier"], zone: ["quartier", "zone"]
   };
   function mots(t) {
-    return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").split(/[^a-z0-9]+/).filter(function (m) { return m && VIDES.indexOf(m) < 0; })
+    return fixnowSimple(t).split(" ").filter(function (m) { return m && VIDES.indexOf(m) < 0; })
       .map(function (m) { return m.length > 3 ? m.replace(/[sx]$/, "") : m; });
   }
   // « reçu d'offre » ne parle pas du reçu
@@ -181,7 +181,7 @@
     champ.setAttribute("aria-activedescendant", "res-" + n);
   }
   function aller(n) {
-    if (vide) { location.href = "/contact/"; return; }
+    if (vide) { location.href = document.querySelector(".aide-fin .cta-link").href; return; }
     var d = trouves[n] && trouves[n].el;
     if (!d) return;
     fermer();
@@ -203,7 +203,7 @@
         b.textContent = t.question; s.textContent = t.theme; bloc.append(b, s);
       } else {
         var lien = document.createElement("span");
-        lien.textContent = "Écrivez-nous"; bloc.append("Pas de réponse trouvée. ", lien, ", l'équipe vous répond.");
+        lien.textContent = fixnowT("Écrivez-nous"); bloc.append(fixnowT("Pas de réponse trouvée. "), lien, fixnowT(", l'équipe vous répond."));
       }
       li.append(bloc);
       li.addEventListener("click", function () { aller(n); });
@@ -213,7 +213,7 @@
     champ.removeAttribute("aria-activedescendant");
     liste.hidden = false; liste.scrollTop = 0;
     champ.setAttribute("aria-expanded", "true");
-    etat.textContent = vide ? "Pas de réponse trouvée. Écrivez-nous, l'équipe vous répond." : trouves.length + (trouves.length > 1 ? " réponses trouvées" : " réponse trouvée");
+    etat.textContent = vide ? liste.textContent : fixnowT(trouves.length > 1 ? "[n] réponses trouvées" : "[n] réponse trouvée").replace("[n]", trouves.length);
   }
   champ.addEventListener("input", montrer);
   champ.addEventListener("focus", function () { if (champ.value && liste.hidden) montrer(); });

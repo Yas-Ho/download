@@ -1,0 +1,8 @@
+# Textes en anglais : telecharger. Mêmes clés que fr/telecharger.yml. [nom] : valeur mise par le modèle.
+titre: "Download FixNow"
+description: "Download FixNow from the App Store or Google Play: a pro at your door, at a price that suits you."
+og_description: "A pro at your door, at a price that suits you. iOS and Android."
+attente: "Opening the store… If nothing happens, choose your phone:"
+iphone: "iPhone: App Store"
+android: "Android: Google Play"
+decouvrir: "Discover FixNow"

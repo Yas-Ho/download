@@ -1,13 +1,13 @@
 {%- assign ex = site.data.chiffres.exemple %}{% assign choisi = ex.offres | where: "id", ex.choisi | first %}
       <div class="s-appel">
         <span class="s-ondes"><img src="/assets/img/visage-{{ choisi.id }}-grand.webp" alt="" width="360" height="360" loading="lazy"></span>
-        <p class="s-nom">{{ choisi.nom }}</p>
-        <p class="s-duree">Appel en cours, 00:42</p>
-        <span class="s-masque"><svg viewBox="0 0 24 24"><path d="M7 10.5V8a5 5 0 0 1 10 0v2.5M6 10.5h12a1 1 0 0 1 1 1V19a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7.5a1 1 0 0 1 1-1z"/></svg>Numéro masqué</span>
+        <p class="s-nom">{{ X[choisi.nom] | default: choisi.nom }}</p>
+        <p class="s-duree">{{ T.ecrans.appel_en_cours_00_42 }}</p>
+        <span class="s-masque"><svg viewBox="0 0 24 24"><path d="M7 10.5V8a5 5 0 0 1 10 0v2.5M6 10.5h12a1 1 0 0 1 1 1V19a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7.5a1 1 0 0 1 1-1z"/></svg>{{ T.ecrans.numero_masque }}</span>
         <div class="s-touches">
-          <span><i><svg viewBox="0 0 24 24"><path d="M12 3.5a3 3 0 0 1 3 3V11a3 3 0 0 1-6 0V6.5a3 3 0 0 1 3-3zM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></i>Micro</span>
-          <span class="s-fin"><i><svg viewBox="0 0 24 24"><path d="M3 14.5c0-6 18-6 18 0v1.2a1.3 1.3 0 0 1-1.6 1.3l-3-.7a1.3 1.3 0 0 1-1-1.3v-1.6a11 11 0 0 0-6.8 0V15a1.3 1.3 0 0 1-1 1.3l-3 .7A1.3 1.3 0 0 1 3 15.7z"/></svg></i>Raccrocher</span>
-          <span><i><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg></i>Haut-parleur</span>
+          <span><i><svg viewBox="0 0 24 24"><path d="M12 3.5a3 3 0 0 1 3 3V11a3 3 0 0 1-6 0V6.5a3 3 0 0 1 3-3zM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></i>{{ T.ecrans.micro }}</span>
+          <span class="s-fin"><i><svg viewBox="0 0 24 24"><path d="M3 14.5c0-6 18-6 18 0v1.2a1.3 1.3 0 0 1-1.6 1.3l-3-.7a1.3 1.3 0 0 1-1-1.3v-1.6a11 11 0 0 0-6.8 0V15a1.3 1.3 0 0 1-1 1.3l-3 .7A1.3 1.3 0 0 1 3 15.7z"/></svg></i>{{ T.ecrans.raccrocher }}</span>
+          <span><i><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg></i>{{ T.ecrans.haut_parleur }}</span>
         </div>
       </div>
       <span class="e-barre"></span>

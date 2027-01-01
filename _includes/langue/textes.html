@@ -1,0 +1,25 @@
+{%- comment -%}
+  À placer au début de chaque page, gabarit de _layouts/ compris. N'affiche rien. Prépare pour la suite :
+  L : langue de la page (fr, en, ar).            T : textes de cette langue, _data/textes/<langue>/.
+  X : mots traduits des fichiers de _data/ (T.lexique). En français il est vide, donc {{ X[mot] | default: mot }} rend le mot français.
+  U : adresses traduites, _data/liens.yml. {{ U["/aide/"] | default: "/aide/" }} rend l'adresse française si la page n'existe pas dans la langue.
+  cle : adresse de la page française.            modele : la page française, pour les réglages communs (style, script, ordre, icône…).
+  alt_fr, alt_en, alt_ar : adresse de cette page dans chaque langue, vides si elle n'existe qu'en français.
+  modif : date de la page, pour « Dernière mise à jour », le JSON-LD et le sitemap.
+  Une page traduite a « langue » et « fr » (adresse de la page française) dans son en-tête, et seulement des textes.
+{%- endcomment -%}
+{%- assign L = page.langue | default: "fr" -%}
+{%- assign T = site.data.textes[L] -%}
+{%- assign X = T.lexique -%}
+{%- assign U = site.data.liens[L] -%}
+{%- assign cle = page.fr | default: page.url -%}
+{%- assign modele = page -%}
+{%- if page.fr -%}{%- assign modele = site.pages | where: "url", page.fr | first -%}{%- endif -%}
+{%- assign accueil = U["/"] | default: "/" -%}
+{%- assign alt_en = site.data.liens.en[cle] -%}{%- assign alt_ar = site.data.liens.ar[cle] -%}
+{%- assign existe = site.pages | where: "url", alt_en | first -%}{%- unless existe -%}{%- assign alt_en = nil -%}{%- endunless -%}
+{%- assign existe = site.pages | where: "url", alt_ar | first -%}{%- unless existe -%}{%- assign alt_ar = nil -%}{%- endunless -%}
+{%- if alt_en or alt_ar -%}{%- assign alt_fr = cle -%}{%- else -%}{%- assign alt_fr = nil -%}{%- endif -%}
+{%- assign credit_affiche = X[site.data.chiffres.credit_affiche] | default: site.data.chiffres.credit_affiche -%}
+{%- assign travaux_affiche = X[site.data.chiffres.travaux_affiche] | default: site.data.chiffres.travaux_affiche -%}
+{%- assign modif = page.date_modified -%}{%- if page.a_publier -%}{%- assign modif = site.data.publication.date -%}{%- endif -%}{%- if page.langue -%}{%- assign modif = site.data.publication.langues -%}{%- endif -%}

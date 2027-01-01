@@ -34,7 +34,7 @@
     }
     boutons.forEach(function (o, i) { o.addEventListener("click", function () { ouvrir(i); }); });
     liste.addEventListener("keydown", function (e) {
-      var n = { ArrowDown: actif + 1, ArrowRight: actif + 1, ArrowUp: actif - 1, ArrowLeft: actif - 1, Home: 0, End: boutons.length - 1 }[e.key];
+      var n = { ArrowDown: actif + 1, ArrowRight: actif + 1, ArrowUp: actif - 1, ArrowLeft: actif - 1, Home: 0, End: boutons.length - 1 }[fixnowFleche(e.key)];
       if (n === undefined) return;
       e.preventDefault();
       ouvrir(n);
@@ -46,7 +46,7 @@
     pause.addEventListener("click", function () {
       arrete = !arrete;
       racine.classList.toggle("en-pause", arrete);
-      pause.setAttribute("aria-label", arrete ? "Reprendre le changement automatique" : "Mettre en pause le changement automatique");
+      pause.setAttribute("aria-label", fixnowT(arrete ? "Reprendre le changement automatique" : "Mettre en pause le changement automatique"));
     });
     new IntersectionObserver(function (e) { racine.classList.toggle("hors-ecran", !e[e.length - 1].isIntersecting); }, { threshold: .25 }).observe(racine);
   }

@@ -430,6 +430,8 @@
 .lueur-carte .gains-net { margin-top: 12px; color: var(--paper); font-size: 1.125rem; font-weight: 600; }
 .lueur-carte .gains-net output { display: block; }
 .gains-net output { font-size: clamp(2.9rem, 13.4vw, 4.75rem); font-weight: 800; letter-spacing: -.055em; line-height: 1; white-space: nowrap; }
+/* En anglais, « 10,096 DH » est plus large qu'en français : il dépassait de la carte entre 960 et 1000 px */
+@media (min-width: 960px) and (max-width: 1009px) { :lang(en) > body .gains-net output { font-size: 4.4rem; } }
 /* « ≈ » manque dans Plus Jakarta Sans : il vient de la police du système, pas de la police d'attente */
 .gains-net [aria-hidden] { font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 .part-barre { display: flex; gap: 4px; height: 84px; font-weight: 800; font-size: 1.25rem; letter-spacing: -.03em; color: var(--ink); }
@@ -798,7 +800,7 @@
 .noeud-nom, .noeud-icone svg { transition: opacity .2s ease; }
 .actif .noeud:not(.choisi) :is(.noeud-nom, .noeud-icone svg) { opacity: .38; }
 /* au doigt, la deuxième touche ouvre la page du métier */
-@media (hover: none) { .besoins::after { content: "Voir la page"; margin-top: 4px; color: var(--yellow); text-decoration: underline; text-underline-offset: 3px; } }
+@media (hover: none) { .besoins::after { content: "Voir la page"; margin-top: 4px; color: var(--yellow); text-decoration: underline; text-underline-offset: 3px; } :lang(en) .besoins::after { content: "See the page"; } }
 .noeud a:focus-visible { outline-offset: 2px; border-radius: 14px; }
 @media (max-width: 759px) {
   /* 11 métiers autour du logo, le déménagement (10e) seul en dessous : le logo reste au centre de la 3e ligne sur 5 */

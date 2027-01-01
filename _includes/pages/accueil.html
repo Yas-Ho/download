@@ -1,0 +1,282 @@
+
+  <!-- HERO -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <span class="pill"><span class="pill-dot" aria-hidden="true"></span>{{ T.accueil.casablanca_et_bouskoura_ios_et_android }}</span>
+        <h1 id="hero-title">{{ T.accueil.un_pro_chez_vous_au_prix_qui }}</h1>
+        <p class="hero-sub">{{ T.accueil.fixnow_est_une_application_marocaine_de_services }}</p>
+
+        {% include stores.html id="telecharger" %}
+        <a class="direct" href="{{ U["/download/"] | default: "/download/" }}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>
+          {{ T.accueil.telecharger_pour_mon_telephone }}
+        </a>
+      </div>
+
+{% include maquette.html %}
+      <button class="visite-pause" id="hero-pause" type="button" hidden aria-label="{{ T.accueil.mettre_le_telephone_en_pause }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p-pause" d="M9 6v12M15 6v12"/><path class="p-lecture" d="M8.5 5.5v13l10-6.5z"/></svg></button>
+    </div>
+  </section>
+
+{%- assign c = site.data.chiffres %}
+{%- assign disponibles = site.data.metiers | where_exp: "m", "m.bientot != true" %}
+
+  <!-- CONFIANCE -->
+  <section class="confiance on-dark" aria-label="{{ T.accueil.confiance }}">
+    <div class="wrap">
+      <ul>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 5.8v5.4c0 4.4 2.9 7.9 7 9.8 4.1-1.9 7-5.4 7-9.8V5.8z"/><path d="m8.8 11.8 2.3 2.3 4.2-4.5"/></svg>{{ T.accueil.identite_et_casier_controles }}</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 9.5A8 8 0 1 1 4 13"/><path d="M4 4.5v5h5"/></svg>{{ T.accueil.annulation_gratuite }}</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/></svg>{{ T.accueil.paiement_apres_le_travail }}</li>
+      </ul>
+      <a href="{{ U["/securite/"] | default: "/securite/" }}">{{ T.accueil.voir_comment_nous_vous_protegeons }}</a>
+    </div>
+  </section>
+
+  <!-- CHIFFRES (_data/chiffres.yml) -->
+  <section class="chiffres" aria-label="{{ T.accueil.fixnow_en_chiffres }}">
+    <dl class="wrap">
+      <div><dt>{{ T.accueil.prestataires_valides_decembre_2026 }}</dt><dd>+{{ c.prestataires }}</dd></div>
+      <div><dt>{{ T.accueil.metiers_disponibles }}</dt><dd>{{ disponibles.size }}</dd></div>
+      <div><dt>{{ T.accueil.pour_l_arrivee_d_un_pro_en }}</dt><dd>{{ T.accueil.moins_de_arrivee_heures_h | replace: "[arrivee_heures]", c.arrivee_heures }}</dd></div>
+      <div><dt>{{ T.accueil.reponse_du_support_en_general }}</dt><dd>{{ T.accueil.moins_de_support_minutes_min | replace: "[support_minutes]", c.support_minutes }}</dd></div>
+      <div><dt>{{ T.accueil.de_frais_d_annulation }}</dt><dd>{{ T.accueil.frais_annulation_dh | replace: "[frais_annulation]", c.frais_annulation }}</dd></div>
+    </dl>
+  </section>
+
+  <!-- COMMENT ÇA MARCHE : côté client, avec la démo automatique -->
+  <section class="section steps-section" id="comment-ca-marche" aria-labelledby="steps-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="steps-title">{{ T.accueil.comment_ca_marche }}</h2>
+      </div>
+      <div class="entree entree-client">
+        <div>
+          <h3>{{ T.accueil.je_cherche_un_pro }}</h3>
+          <ol id="demo-etapes">
+            <li><p>{{ T.accueil.decrivez_votre_probleme_texte_photo_note_vocale }}</p></li>
+            <li><p>{{ T.accueil.comparez_prix_note_et_temps_d_arrivee }}</p></li>
+            <li><p>{{ T.accueil.choisissez_vous_payez_une_fois_le_travail }}</p></li>
+          </ol>
+          <a class="btn btn-ink btn-lg" href="{{ U["/clients/"] | default: "/clients/" }}">{{ T.accueil.voir_une_demande_de_a_a_z }}</a>
+          <p class="secours-note mention-exemple">{{ T.accueil.exemple_noms_prix_et_notes_fictifs }}</p>
+        </div>
+{% include demo.html %}
+      </div>
+    </div>
+  </section>
+
+  <!-- SÉCURITÉ : la porte et le visage au centre, reliés aux quatre protections -->
+  <section class="section rassure" id="securite" aria-labelledby="securite-title">
+    <div class="wrap">
+      <div class="rassure-tete">
+        <h2 id="securite-title">{{ T.accueil.vous_connaissez_son_visage_avant_qu_il }}</h2>
+        <p class="rassure-lead">{{ T.accueil.chaque_prestataire_ajoute_sa_photo_de_profil }}</p>
+      </div>
+      <div class="schema" id="schema">
+        <svg class="liens liens-large" viewBox="0 0 1096 470" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M466 138H372L322 88H286"/><path d="M630 138H724L774 88H810"/><path d="M548 222V252H384L340 296V338L296 382H286"/><path d="M548 222V252H712L756 296V338L800 382H810"/>
+        </svg>
+        <svg class="liens liens-mobile" viewBox="0 0 350 692" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M114 97H64L48 113V350"/><path d="M236 97H286L302 113V350"/><path d="M122 126H26L-9 161V600H8"/><path d="M228 126H324L359 161V600H342"/>
+        </svg>
+        <div class="porte" id="porte" role="img" aria-label="{{ T.accueil.illustration_le_visage_de_youssef_a_prestataire }}">
+          <div class="porte-bloc" aria-hidden="true">
+            <span class="porte-dedans"><i></i><i></i><i></i><i></i></span>
+            <span class="porte-cadre"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <div class="battant">
+              <i class="battant-dos"></i><i class="battant-dos"></i><i class="battant-dos"></i>
+              <div class="battant-face"><i></i></div>
+              <span class="judas"><img src="/assets/img/visage-youssef.webp" alt="" width="144" height="144" loading="lazy"><i class="paupiere"></i><i class="paupiere"></i></span>
+              <p class="plaque"><b>{{ T.accueil.youssef_a }}</b><span class="verifie"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>{{ T.accueil.verifie }}</span></p>
+              <i class="poignee"><i></i><i></i><i></i></i>
+            </div>
+            <span class="sonnette"><i></i><i></i><b></b></span>
+          </div>
+        </div>
+        <ul class="protections">
+        <li class="p-g1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.6" cy="11" r="2.1"/><path d="M5.6 16c.5-1.5 1.6-2.2 3-2.2s2.5.7 3 2.2M14.5 10h3.5M14.5 14h3.5"/></svg><h3>{{ T.accueil.identite_et_casier_controles }}</h3><p>{{ T.accueil.avant_sa_premiere_demande }}</p></li>
+        <li class="p-d1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3.3"/><path d="M2.5 19.5c.6-3.5 2.6-5.3 5.5-5.3 1.5 0 2.8.5 3.7 1.4"/><path d="M14 17.5h7M18 14.3l3.2 3.2-3.2 3.2"/></svg><h3>{{ T.accueil.partage_avec_un_proche }}</h3><p>{{ T.accueil.il_suit_l_intervention }}</p></li>
+        <li class="p-g2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3"/><rect x="4.5" y="11" width="15" height="9.5" rx="2.5"/><path d="M8.5 15.7h.01M12 15.7h.01M15.5 15.7h.01"/></svg><h3>{{ T.accueil.numero_protege }}</h3><p>{{ T.accueil.votre_numero_n_est_jamais_affiche }}</p></li>
+        <li class="p-d2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h3.6l1.7 4.6-2.3 1.7a13 13 0 0 0 6.2 6.2l1.7-2.3 4.6 1.7V19a2 2 0 0 1-2.2 2C10.3 20.3 3.7 13.7 3 5.7A2 2 0 0 1 5 3.5z"/></svg><h3>{{ T.accueil.appel_a_la_police | replace: "[police]", site.data.chiffres.police }}</h3><p>{{ T.accueil.depuis_l_app }}</p></li>
+        </ul>
+      </div>
+      <p class="rassure-fin"><a class="btn btn-ink btn-lg" href="{{ U["/securite/"] | default: "/securite/" }}">{{ T.accueil.tout_sur_la_securite }}</a></p>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section services" id="services" aria-labelledby="services-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="services-title">{{ T.accueil.de_la_fuite_d_eau_a_la }}</h2>
+      </div>
+      <ul class="grid grid-riche">
+{% include service-tiles.html exemples=true %}
+      </ul>
+      <button type="button" class="visite-pause" id="metiers-pause" aria-label="{{ T.accueil.mettre_les_icones_en_pause }}" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p-pause" d="M9 6v12M15 6v12"/><path class="p-lecture" d="M8.5 5.5v13l10-6.5z"/></svg></button>
+    </div>
+  </section>
+
+  <!-- RECHERCHE DE MÉTIER (assets/js/accueil.js, à partir des cartes ci-dessus) -->
+  <section class="trouver" id="probleme" aria-labelledby="probleme-title">
+    <div class="wrap">
+      <div class="trouver-boite">
+        <h2 id="probleme-title">{{ T.accueil.quel_est_votre_probleme }}</h2>
+        <form id="trouver" role="search">
+          <label for="trouver-q">{{ T.accueil.decrivez_le_nous_trouvons_le_bon_pro }}</label>
+          <div class="recherche-champ">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+            <input id="trouver-q" type="text" placeholder="{{ T.accueil.fuite_porte_claquee }}" autocomplete="off" enterkeyhint="go" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="trouver-liste">
+            <ul class="trouver-liste" id="trouver-liste" role="listbox" aria-label="{{ T.accueil.metiers_proposes }}" hidden></ul>
+          </div>
+          <p class="trouver-idees">
+            <button type="button">{{ T.accueil.fuite_d_eau }}</button> <button type="button">{{ T.accueil.porte_claquee }}</button> <button type="button">{{ T.accueil.panne_de_courant }}</button> <button type="button">{{ T.accueil.lavage_auto }}</button>
+          </p>
+          <p class="invisible" id="trouver-etat" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+  <noscript><style>.trouver { display: none; }</style></noscript>
+
+  <!-- JE SUIS UN PRO -->
+  <section class="section pro-bloc" id="je-suis-un-pro" aria-labelledby="pro-title">
+    <div class="wrap">
+      <div class="entree entree-pro on-dark">
+        <h2 id="pro-title">{{ T.accueil.je_suis_un_pro }}</h2>
+        <ol>
+          <li>{{ T.accueil.recevez_les_demandes_proches }}</li>
+          <li>{{ T.accueil.envoyez_votre_prix }}</li>
+          <li>{{ T.accueil.soyez_paye_en_especes }}</li>
+        </ol>
+        <a class="btn btn-yellow btn-lg" href="{{ U["/prestataires/"] | default: "/prestataires/" }}#fonctionnement">{{ T.accueil.voir_le_parcours_d_un_pro }}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRESTATAIRES -->
+{%- assign garde = 100 | minus: c.commission %}
+  <section class="section pros lueur on-dark" id="prestataires" aria-labelledby="pros-title">
+    {% include glow.html %}
+    <div class="wrap pros-inner">
+      <div>
+        <h2 id="pros-title">{{ T.accueil.prestataire_vous_gardez_garde | replace: "[garde]", garde }}</h2>
+        <p class="pros-lead">{{ T.accueil.vous_fixez_le_prix_de_votre_offre | replace: "[commission]", c.commission }}</p>
+        <div class="pros-cta">
+          <a class="btn btn-yellow btn-lg" href="{{ U["/prestataires/"] | default: "/prestataires/" }}">{{ T.accueil.devenir_prestataire }}</a>
+        </div>
+      </div>
+{%- comment -%} Exemple calculé ici, sans JavaScript : 215 DH x 12 interventions x 4,3 semaines, moins la commission. Même calcul que gains.js {%- endcomment -%}
+{%- assign brut = 215 | times: 12 | times: 4.3 | round %}
+{%- assign com = 215 | times: 12 | times: 4.3 | times: c.commission | divided_by: 100.0 | round %}
+{%- assign net_mois = brut | minus: com %}
+{%- assign k = net_mois | divided_by: 1000 %}{% assign r = net_mois | modulo: 1000 | prepend: "000" | slice: -3, 3 %}{% capture net_affiche %}{{ k }}{{ T.mots.milliers }}{{ r }}{% endcapture %}
+      <form class="lueur-carte part" id="gains" data-commission="{{ c.commission }}" aria-label="{{ T.accueil.simulateur_de_gains }}">
+        <div class="curseurs">
+          <div>
+            <label for="g-prix">{{ T.accueil.votre_prix_moyen_215_dh }}</label>
+            <input class="curseur" id="g-prix" type="range" min="50" max="600" step="1" value="215" autocomplete="off">
+          </div>
+          <div>
+            <label for="g-nombre">{{ T.accueil.interventions_par_semaine_12 }}</label>
+            <input class="curseur" id="g-nombre" type="range" min="1" max="20" value="12" autocomplete="off">
+          </div>
+        </div>
+        <noscript><style>.curseurs { display: none !important; }</style><p>{{ T.accueil.exemple_12_interventions }}</p></noscript>
+        <p class="gains-net">{{ T.accueil.environ_net_affiche_dh_par_mois_a | replace: "[net_affiche]", net_affiche }}</p>
+        <div class="part-barre"><span style="width:{{ garde }}%">{{ T.accueil.net_affiche_dh_pour_vous | replace: "[net_affiche]", net_affiche }}</span><i aria-hidden="true"></i></div>
+        <h3>{{ T.accueil.n_0_dh_de_commission_sur_environ_travaux | replace: "[travaux_affiche]", travaux_affiche | replace: "[credit_affiche]", credit_affiche }}</h3>
+      </form>
+    </div>
+  </section>
+
+  <!-- CARTE -->
+  <section class="section carte-section" id="zone" aria-labelledby="zone-title">
+    <div class="wrap carte" id="carte">
+      <div class="carte-texte">
+        <h2 id="zone-title">{{ T.accueil.a_casablanca_et_bouskoura_puis_dans_d }}</h2>
+      </div>
+      <i class="faisceau" aria-hidden="true"></i>
+      <div class="maroc">
+        <img src="/assets/img/maroc.svg" alt="{{ T.accueil.carte_du_maroc_fixnow_est_disponible_a }}" width="1012" height="1084" loading="lazy">
+        <svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5a8 8 0 0 0-8 8C4 15.5 12 22.5 12 22.5s8-7 8-13a8 8 0 0 0-8-8z"/><circle cx="12" cy="9.5" r="3"/></svg>
+        <p class="maroc-bientot">{{ T.accueil.tout_casablanca_et_bouskoura_les_autres_villes }}</p>
+      </div>
+      <div class="zoom"><div class="zoom-plan" id="plan">
+        <img src="/assets/img/carte-casablanca.webp" alt="{{ T.accueil.plan_de_casablanca_et_bouskoura_la_zone }}" width="1400" height="1223" loading="lazy">
+        <ul id="lieux" role="listbox" tabindex="0" aria-label="{{ T.accueil.quartiers_couverts_par_fixnow_fleches_pour_passe }}">
+{%- for q in site.data.zone.carte %}
+          <li class="lieu lieu-{{ q.cote }}{% if q.cle %} lieu-cle{% endif %}{% if q.ville %} lieu-ville{% endif %}" id="lieu-{{ forloop.index }}" role="option" aria-label="{{ X[q.nom] | default: q.nom }}" aria-selected="false" style="left:{{ q.x }}%;top:{{ q.y }}%"><i></i><span>{{ X[q.nom] | default: q.nom }}</span></li>
+{%- endfor %}
+        </ul>
+        <div class="repere" id="repere" aria-hidden="true" hidden><svg viewBox="0 0 24 24"><path d="M12 1.5a8 8 0 0 0-8 8C4 15.5 12 22.5 12 22.5s8-7 8-13a8 8 0 0 0-8-8z"/><circle cx="12" cy="9.500" r="3"/></svg></div>
+        <p class="bulle" id="bulle" aria-hidden="true" hidden><b></b>{{ T.accueil.couvert_par_fixnow }}</p>
+        <button class="pause" id="plan-pause" type="button" hidden aria-label="{{ T.accueil.mettre_la_carte_en_pause }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg></button>
+        <a class="plan-source" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">{{ T.accueil.openstreetmap }}</a>
+      </div></div>
+      <p class="carte-liste">{%- capture v_quartiers %}{% for q in site.data.zone.quartiers %}{{ X[q] | default: q }}{% unless forloop.last %}{{ T.mots.virgule }}{% endunless %}{% endfor %}{% endcapture -%}{{ T.accueil.quartiers_couverts_notamment_quartiers | replace: "[quartiers]", v_quartiers }}</p>
+    </div>
+  </section>
+
+  <!-- QU'EST-CE QUE FIXNOW : la définition longue. La définition courte, identique sur toutes les pages et dans llms.txt, est en haut de page -->
+  <section class="section about" id="fixnow" aria-labelledby="about-title">
+    <div class="wrap">
+      <div class="about-texte">
+      <h2 id="about-title">{{ T.accueil.qu_est_ce_que_fixnow }}</h2>
+      <p>{{ T.accueil.fixnow_est_une_application_mobile_de_services }}</p>
+      <p>{{ T.accueil.le_client_decrit_son_besoin_recoit_les }}</p>
+      <p>{{ T.accueil.fixnow_est_disponible_a_casablanca_et_bouskoura }}</p>
+      <p>{{ T.accueil.une_panne_ou_une_fuite_en_attendant }}</p>
+      </div>
+      <div class="about-logo" id="logo-3d">
+        <div class="coeur" aria-hidden="true"><div class="coeur-bloc"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span><svg><use href="#fx-mark"/></svg></span></div></div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z"/></svg>{{ T.accueil.size_metiers | replace: "[size]", disponibles.size }}</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.1 7.9-7.5 9.5-4.4-1.6-7.5-4.9-7.5-9.5V6zM8.5 12l2.5 2.5 4.5-5"/></svg>{{ T.accueil.prestataires_verifies }}</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21zM12 7a2.6 2.6 0 1 0 0 5.2A2.6 2.6 0 0 0 12 7z"/></svg>{{ T.accueil.casablanca_et_bouskoura }}</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ (générée depuis le front matter, identique à la FAQPage du JSON-LD) -->
+  <section class="section questions" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="questions-titre">
+        <h2 id="faq-title">{{ T.accueil.questions_frequentes }}</h2>
+        {%- include bulles.html decor=true %}
+        <a class="btn btn-ink btn-lg" href="{{ U["/aide/"] | default: "/aide/" }}">{{ T.accueil.toutes_les_reponses }}</a>
+      </div>
+{% include faq-liste.html ouverte=true %}
+    </div>
+  </section>
+
+  <!-- BLOC FINAL -->
+  <section class="section cta-band final final-ecrans" aria-labelledby="final-title">
+    <div class="wrap final-inner">
+      <div>
+        <span class="pill"><span class="pill-dot" aria-hidden="true"></span>{{ T.accueil.disponible_maintenant }}</span>
+        <h2 id="final-title">{{ T.accueil.votre_prochaine_panne_a_deja_sa_solution }}</h2>
+        <p>{{ T.accueil.installez_fixnow_decrivez_votre_besoin_et_receve }}</p>
+        <div class="final-telecharger">
+          <figure class="qr">
+            <img src="/assets/img/qr-telecharger.svg" alt="{{ T.accueil.qr_code_vers_fixnowapp_com_download }}" width="168" height="168" loading="lazy">
+            <figcaption>{{ T.accueil.scannez_avec_votre_telephone }}</figcaption>
+          </figure>
+          {% include stores.html %}
+        </div>
+        <p class="secours-note mention-exemple">{{ T.accueil.exemple_noms_prix_et_notes_fictifs }}</p>
+      </div>
+      <div class="trio" id="trio">
+        {% include phone.html ecran="demande" relief=true alt=T.accueil.ecran_d_exemple_la_demande_fuite_sous %}
+        {% include phone.html ecran="offres" relief=true alt=T.accueil.ecran_d_exemple_trois_offres_avec_leur %}
+        {% include phone.html ecran="suivi" relief=true alt=T.accueil.ecran_d_exemple_le_prestataire_choisi_arrive %}
+      </div>
+    </div>
+  </section>
+
+  <script src="/assets/js/gains.js?v=5" defer onerror="document.documentElement.classList.add('sans-js')"></script>
+  <script src="/assets/js/accueil.js?v=9" defer onerror="document.documentElement.classList.add('sans-js')"></script>
+  <script src="/assets/js/trio.js?v=1" defer></script>

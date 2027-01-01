@@ -9,9 +9,9 @@
     var form = $("#simu"), prix = $("#s-prix"), nombre = $("#s-nombre");
     function calculer() {
       var p = +prix.value, n = +nombre.value;
-      $("#s-prix-vu").textContent = p + "\u00a0DH";
+      $("#s-prix-vu").textContent = p + "\u00a0" + fixnowT("DH");
       $("#s-vu").textContent = n;
-      prix.setAttribute("aria-valuetext", p + " DH");
+      prix.setAttribute("aria-valuetext", p + " " + fixnowT("DH"));
       prix.style.setProperty("--p", (p - prix.min) / (prix.max - prix.min) * 100 + "%");
       nombre.style.setProperty("--p", (n - 1) / 19 * 100 + "%");
       $("#r-net").textContent = fixnowDH(fixnowGains(p, n, +form.dataset.commission).net);
@@ -31,7 +31,7 @@
        transformations que le CSS (.outil-tel .tel, .papier-bloc) : rien n'est mesuré pendant le mouvement. */
     var fil = $(".fil", bloc), cote = matchMedia("(min-width: 1440px)"), doigt = !matchMedia("(hover: hover) and (pointer: fine)").matches;
     var scene = $(".outil-tel", bloc), tel = $(".tel", scene), feuille = $(".billet", bloc), semaine = $(".r-barres span:last-child", bloc), M = null, entree = 0;
-    var P = { d: [0, 0, 1], a: 0, f: 0 }, Q = { d: [0, 0, 1], a: 0, f: 0 }, tourner = fixnowTourner;
+    var P = { d: [0, 0, 1], a: 0, f: 0 }, Q = { d: [0, 0, 1], a: 0, f: 0 }, tourner = fixnowTourner, sens = fixnowSens; // sens : -1 sur la page arabe, où le ticket est à gauche du téléphone
     // Les places de repos, à l'arrivée et quand la mise en page change. Les deux points partent du centre de leur objet.
     function mesurer() {
       M = null;
@@ -43,16 +43,16 @@
       var l = parseFloat(s.width), h = parseFloat(s.height);
       M = {
         tel: [t.left - v.left + t.width / 2, t.top - v.top + t.height / 2], loin: parseFloat(getComputedStyle(scene).perspective),
-        p: [b.left + b.width / 2 + parseFloat(i.width) / 2 - t.left - t.width / 2, bas - parseFloat(i.height) * .62 - t.top - t.height / 2, 0],
+        p: [b.left + b.width / 2 + sens * parseFloat(i.width) / 2 - t.left - t.width / 2, bas - parseFloat(i.height) * .62 - t.top - t.height / 2, 0],
         billet: [parseFloat(s.left) + l / 2, parseFloat(s.top) + h / 2], recul: parseFloat(s.perspective),
-        q: [parseFloat(s.getPropertyValue("--ax")) - l / 2, parseFloat(s.getPropertyValue("--ay")) - h / 2, 0], pente: parseFloat(s.getPropertyValue("--pente")),
+        q: [sens * (parseFloat(s.getPropertyValue("--ax")) - l / 2), parseFloat(s.getPropertyValue("--ay")) - h / 2, 0], pente: parseFloat(s.getPropertyValue("--pente")),
         g: $(cote.matches ? ".fil-cote" : ".fil-coin", fil)
       };
       M.chemin = $("path", M.g); M.rond = $("circle", M.g);
     }
     function tracer() {
       if (!M) return;
-      var p = tourner(tourner(tourner(M.p, 0, 1, 0, 9 * P.d[2]), 1, 0, 0, 2 * P.d[2]), -P.d[1], P.d[0], 0, P.a), k = M.loin / (M.loin - p[2]);
+      var p = tourner(tourner(tourner(M.p, 0, 1, 0, sens * 9 * P.d[2]), 1, 0, 0, 2 * P.d[2]), -P.d[1], P.d[0], 0, P.a), k = M.loin / (M.loin - p[2]);
       var x = M.tel[0] + p[0] * k, y = M.tel[1] + (p[1] + P.f) * k, d;
       var q = tourner(tourner(M.q, 0, 0, 1, M.pente), -Q.d[1], Q.d[0], 0, Q.a);
       k = M.recul / (M.recul - q[2]);
@@ -60,13 +60,13 @@
       // Pendant l'arrivée du ticket (translate(50px, 40px) rotate(6deg) dans le CSS), le bout de la ligne arrive avec lui
       if (entree && feuille.getAnimations) {
         var a = feuille.getAnimations().filter(function (a) { return a.transitionProperty === "transform"; })[0], r = a && a.effect.getComputedTiming().progress;
-        if (r == null) entree = 0; else { q = tourner(q, 0, 0, 1, 6 * (1 - r)); q[0] += 50 * (1 - r); q[1] += 40 * (1 - r); }
+        if (r == null) entree = 0; else { q = tourner(q, 0, 0, 1, sens * 6 * (1 - r)); q[0] += sens * 50 * (1 - r); q[1] += 40 * (1 - r); }
       }
       var X = M.billet[0] + q[0], Y = M.billet[1] + q[1];
       if (cote.matches) {
-        var c = x + (X - x) * .42, l = Math.min(Math.abs(Y - y), X - c - 14); // un coude à 45 degrés
-        d = [x, y, "H", c, "L", c + l, Y, "H", X];
-      } else d = [x, y, "H", X - 26, "L", X, y + 26, "V", Y];
+        var c = x + (X - x) * .42, l = Math.min(Math.abs(Y - y), (X - c) * sens - 14); // un coude à 45 degrés
+        d = [x, y, "H", c, "L", c + sens * l, Y, "H", X];
+      } else d = [x, y, "H", X - sens * 26, "L", X, y + 26, "V", Y];
       M.chemin.setAttribute("d", "M" + d.map(function (n) { return n.toFixed ? n.toFixed(2) : n; }).join(" "));
       M.rond.setAttribute("cx", x.toFixed(2)); M.rond.setAttribute("cy", y.toFixed(2));
     }

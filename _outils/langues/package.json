@@ -1,0 +1,1 @@
+{ "private": true, "description": "Outils des pages anglaises et arabes. Jamais publiés (dossier _outils).", "scripts": { "miroir": "node miroir.cjs", "verifier": "node verifier.cjs" }, "dependencies": { "rtlcss": "^4.3.0", "postcss": "^8.4.0", "js-yaml": "^4.1.0" } }

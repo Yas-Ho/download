@@ -1,0 +1,8 @@
+# Textes en arabe : telecharger. Mêmes clés que fr/telecharger.yml. [nom] : valeur mise par le modèle.
+titre: "تحميل FixNow"
+description: "حمّل FixNow من App Store أو Google Play: مهني في بيتك، بالسعر الذي يناسبك."
+og_description: "مهني في بيتك، بالسعر الذي يناسبك. iOS وAndroid."
+attente: "جارٍ فتح المتجر… إذا لم يحدث شيء، اختر هاتفك:"
+iphone: "iPhone: ‏App Store"
+android: "Android: ‏Google Play"
+decouvrir: "اكتشف FixNow"

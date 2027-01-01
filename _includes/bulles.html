@@ -4,7 +4,7 @@
 {%- endcomment %}
       <div class="bulles" id="bulles"{% if include.decor %} aria-hidden="true"{% endif %}>
         <div class="bulles-bloc">
-          <p class="ab ab-moi"><i class="ab-dos" aria-hidden="true">{% for i in (1..9) %}<i style="--n:{{ 10 | minus: i }}"></i>{% endfor %}</i><span>Je ne trouve pas ma réponse.</span></p>
-          <p class="ab ab-equipe"><i class="ab-dos" aria-hidden="true">{% for i in (1..9) %}<i style="--n:{{ 10 | minus: i }}"></i>{% endfor %}</i><span><svg aria-hidden="true"><use href="#fx-mark"/></svg><b><span class="lie">Expliquez-nous,</span> <span class="lie">on s'en occupe.</span></b></span></p>
+          <p class="ab ab-moi"><i class="ab-dos" aria-hidden="true">{% for i in (1..9) %}<i style="--n:{{ 10 | minus: i }}"></i>{% endfor %}</i><span>{{ T.commun.je_ne_trouve_pas_ma_reponse }}</span></p>
+          <p class="ab ab-equipe"><i class="ab-dos" aria-hidden="true">{% for i in (1..9) %}<i style="--n:{{ 10 | minus: i }}"></i>{% endfor %}</i><span><svg aria-hidden="true"><use href="#fx-mark"/></svg><b><span class="lie">{{ T.commun.expliquez_nous }}</span> <span class="lie">{{ T.commun.on_s_en_occupe }}</span></b></span></p>
         </div>
       </div>

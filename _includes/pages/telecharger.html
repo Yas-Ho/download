@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="{{ T.jsonld.langue }}"{% if L == "ar" %} dir="rtl"{% endif %}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{ T.telecharger.titre }}</title>
+<meta name="description" content="{{ T.telecharger.description }}">
+<meta name="theme-color" content="#f1bc2e">
+<!-- Page de redirection : non indexée. Pas de canonical (il contredirait le noindex). -->
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FixNow">
+<meta property="og:url" content="https://fixnowapp.com{% if L == "fr" %}/download{% else %}{{ page.url }}{% endif %}">
+<meta property="og:title" content="{{ T.telecharger.titre }}">
+<meta property="og:description" content="{{ T.telecharger.og_description }}">
+<meta property="og:image" content="https://fixnowapp.com/{{ T.jsonld.og_image }}?v=2">
+<meta name="twitter:card" content="summary_large_image">
+{% include favicons.html %}
+<script>
+  /* Liens officiels des stores : à modifier ici si besoin */
+  var APP_STORE_URL  = "{{ T.mots.app_store }}";
+  var PLAY_STORE_URL = "{{ T.mots.google_play }}";
+
+  (function () {
+    var ua = navigator.userAgent || "";
+    var isAndroid = /android/i.test(ua);
+    var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+    // Téléphone : on passe par la vitrine, qui ouvre ensuite le bon store. Ainsi, derrière le store
+    // (feuille App Store, retour depuis Google Play, navigateur d'Instagram), c'est le site qui s'affiche.
+    // Les paramètres UTM suivent : la vitrine les transmet à Google Play.
+    // location.replace : le bouton « retour » ne ramène pas sur cette page vide.
+    var p = new URLSearchParams(location.search), accueil = "{{ accueil }}";
+    // Langue déjà choisie par le visiteur (_includes/langue/tete.html)
+    try { accueil = { fr: "/", en: {{ site.data.liens.en["/"] | jsonify }}, ar: {{ site.data.liens.ar["/"] | jsonify }} }[localStorage.getItem("fixnow-langue")] || accueil; } catch (e) {}
+    // Page du site où l'on a cliqué : la vitrine la garde dans l'étiquette Google Play, à la place de « download ».
+    try {
+      var from = new URL(document.referrer);
+      if (from.origin === location.origin && !/^(\/en|\/ar)?\/download\b/.test(from.pathname)) p.set("origine", from.pathname);
+    } catch (e) {} // arrivée directe : pas de page d'origine
+    if (isAndroid || isIOS) {
+      p.set("store", "1");
+      location.replace(accueil + "?" + p.toString());
+    } else {
+      location.replace(accueil + (p.toString() ? "?" + p.toString() : "") + "#telecharger"); // ordinateur : vitrine avec les deux stores
+    }
+  })();
+</script>
+<style>
+  :root { --ink: #0A0A0A; --yellow: #f1bc2e; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; min-height: 100svh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
+    padding: 24px; background: var(--yellow); color: var(--ink); text-align: center;
+    font: 600 1rem/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  svg.mark { width: 64px; height: 80px; }
+  p { margin: 0; max-width: 28ch; }
+  .links { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 260px; }
+  .links a {
+    display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 12px;
+    background: var(--ink); color: #fff; text-decoration: none; font-weight: 700;
+  }
+  .links a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .home { color: var(--ink); font-weight: 700; }
+</style>
+</head>
+<body>
+  <svg class="mark" viewBox="236 160 568 706" aria-hidden="true">
+    <path fill="currentColor" fill-rule="evenodd" d="M243 312V860H373V662C380 626 402 604 440 600C470 597 505 612 540 627L578 641V378C580 348 596 326 612 310H797V289C772 252 735 210 683 188C625 164 562 163 520 184C482 203 452 232 422 256C382 287 345 303 305 309ZM387 378H513Q527 378 527 392V516Q527 530 513 530H387Q373 530 373 516V392Q373 378 387 378Z"/>
+    <path fill="currentColor" d="M606 455H797V476C780 510 742 545 692 567C662 581 632 590 606 592Z"/>
+    <path d="M406 414 491 393M406 461 491 440M406 507 491 486" stroke="currentColor" stroke-width="22" stroke-linecap="round" fill="none"/>
+  </svg>
+  <p>{{ T.telecharger.attente }}</p>
+  <div class="links">
+    <a href="{{ T.mots.app_store }}">{{ T.telecharger.iphone }}</a>
+    <a href="{{ T.mots.google_play }}">{{ T.telecharger.android }}</a>
+  </div>
+  <a class="home" href="{{ accueil }}">{{ T.telecharger.decouvrir }}</a>
+</body>
+</html>

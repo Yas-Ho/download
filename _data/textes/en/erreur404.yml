@@ -1,0 +1,13 @@
+# Textes en anglais : erreur404. Mêmes clés que fr/erreur404.yml. [nom] : valeur mise par le modèle.
+titre_onglet: "Page not found · FixNow"
+accueil: "FixNow, home page"
+titre: "We can't find this page"
+texte: "The address may have changed, or it may contain a typo. No problem, we'll take you to the right place."
+retour: "Back to the home page"
+telecharger: "Download the app"
+liens_utiles: "Useful links"
+services: "Services"
+comment_ca_marche: "How it works"
+devenir_prestataire: "Become a provider"
+questions_frequentes: "Frequently asked questions"
+contact: "Contact"

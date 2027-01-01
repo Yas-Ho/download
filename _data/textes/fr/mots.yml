@@ -1,0 +1,11 @@
+# Petits mots et formats communs à toutes les pages. Les espaces à l'intérieur des guillemets comptent.
+virgule: ", "
+et: "et "
+dh: "DH"
+min: "min"
+milliers: "&nbsp;"
+decimale: ","
+mois: ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
+# Liens des stores. Ailleurs, seule la langue de la page du store change : FixNow n'est pas annoncé dans une autre langue.
+app_store: "https://apps.apple.com/ma/app/fixnow/id6761471898?l=fr-FR"
+google_play: "https://play.google.com/store/apps/details?id=com.houmane.fixnow"

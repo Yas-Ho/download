@@ -66,8 +66,8 @@
   /* Mobile : les étiquettes sont sur une ligne qui défile. Un bord s'efface tant qu'il reste des noms de ce côté */
   var ligne = document.querySelector(".quartiers");
   function bords() {
-    ligne.classList.toggle("suite-g", ligne.scrollLeft > 4);
-    ligne.classList.toggle("suite-d", ligne.scrollLeft + ligne.clientWidth < ligne.scrollWidth - 4);
+    ligne.classList.toggle("suite-g", Math.abs(ligne.scrollLeft) > 4);
+    ligne.classList.toggle("suite-d", Math.abs(ligne.scrollLeft) + ligne.clientWidth < ligne.scrollWidth - 4);
   }
   ligne.addEventListener("scroll", bords, { passive: true });
   addEventListener("resize", bords);

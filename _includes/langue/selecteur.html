@@ -1,0 +1,12 @@
+{%- comment -%} Sélecteur de langue : la même page dans les autres langues. Absent si la page n'existe qu'en français. Paramètre classe. {%- endcomment -%}
+{%- if alt_en or alt_ar %}
+<div class="langues {{ include.classe }}" role="group" aria-label="{{ T.commun.langue }}">
+  <a href="{{ alt_fr }}" hreflang="fr" lang="fr" data-langue="fr" aria-label="Français"{% if L == "fr" %} aria-current="true"{% endif %}>FR</a>
+{%- if alt_en %}
+  <a href="{{ alt_en }}" hreflang="en" lang="en" data-langue="en" aria-label="English"{% if L == "en" %} aria-current="true"{% endif %}>EN</a>
+{%- endif %}
+{%- if alt_ar %}
+  <a href="{{ alt_ar }}" hreflang="ar" lang="ar" data-langue="ar"{% if L == "ar" %} aria-current="true"{% endif %}>العربية</a>
+{%- endif %}
+</div>
+{%- endif %}

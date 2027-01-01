@@ -1,0 +1,9 @@
+# Textes en anglais : guides. Mêmes clés que fr/guides.yml. [nom] : valeur mise par le modèle.
+fil_d_ariane: "Breadcrumb"
+accueil: "Home"
+derniere_mise_a_jour: "Last updated:"
+liste_des_guides: "List of guides"
+service_lie_service_name: "Related service: [service_name]"
+besoin_d_un_pro: "Need a pro?"
+fixnow_est_une_application_marocaine_de_services: "FixNow is a Moroccan home services app, available in Casablanca and Bouskoura. You describe what you need once, and several <a href=\"/en/safety/\">verified providers</a> send you their offer. You compare price, rating and arrival time, then you choose the best one or make a counter-offer."
+avec_maintenant_un_pro_arrive_en_general: "With “Now”, a pro generally arrives in under an hour. You pay in cash, once the work is done. <a href=\"/en/#services\">See all services</a>"

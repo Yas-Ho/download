@@ -1,9 +1,11 @@
-{%- if page.url == "/" -%}{%- assign home = "" -%}{%- else -%}{%- assign home = "/" -%}{%- endif -%}
+{%- include langue/textes.html -%}
+{%- if cle == "/" -%}{%- assign home = "" -%}{%- else -%}{%- assign home = accueil -%}{%- endif -%}
 <!DOCTYPE html>
-<html lang="fr-MA">
+<html lang="{{ T.jsonld.langue }}"{% if L == "ar" %} dir="rtl"{% endif %}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+{%- include langue/tete.html %}
 {% include store-config.html %}
 <title>{{ page.title }}</title>
 <meta name="description" content="{{ page.description }}">
@@ -13,18 +15,18 @@
 <!-- Open Graph : aperçu WhatsApp / Instagram / Facebook -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FixNow">
-<meta property="og:locale" content="fr_MA">
+<meta property="og:locale" content="{{ T.jsonld.og_locale }}">
 <meta property="og:url" content="{{ site.url }}{{ page.url }}">
 <meta property="og:title" content="{{ page.og_title | default: page.title }}">
 <meta property="og:description" content="{{ page.og_description | default: page.description }}">
-<meta property="og:image" content="https://fixnowapp.com/og-image.png?v=2">
+<meta property="og:image" content="https://fixnowapp.com/{{ T.jsonld.og_image }}?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Logo FixNow sur fond jaune : un pro chez vous, au prix qui vous convient">
+<meta property="og:image:alt" content="{{ T.jsonld.og_image_alt }}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ page.og_title | default: page.title }}">
 <meta name="twitter:description" content="{{ page.twitter_description | default: page.og_description | default: page.description }}">
-<meta name="twitter:image" content="https://fixnowapp.com/og-image.png?v=2">
+<meta name="twitter:image" content="https://fixnowapp.com/{{ T.jsonld.og_image }}?v=2">
 
 <!-- Liens app natifs (bannière Safari iOS) -->
 <meta name="apple-itunes-app" content="app-id=6761471898">
@@ -35,32 +37,42 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+{%- if L == "ar" %}
+<link rel="preload" href="/assets/fonts/plex-arabe-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plex-arabe-500.woff2" as="font" type="font/woff2" crossorigin>
+{%- else %}
 <!-- Police du slogan de l'app, chargée uniquement pour les lettres du slogan -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Covered+By+Your+Grace&display=swap&text=comparez%2Cchois%20">
+{%- endif %}
 
 <!-- Données structurées. La FAQPage doit rester identique, mot pour mot, aux questions visibles de la section #faq. -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
-{% include jsonld-base.html %}{% if page.jsonld %},
-{% include {{ page.jsonld }} %}{% endif %}
+{% include jsonld-base.html %}{% if modele.jsonld %},
+{% include {{ modele.jsonld }} %}{% endif %}
   ]
 }
 </script>
 
-<link rel="stylesheet" href="/assets/css/site.css?v=8">
+{%- comment %} Pages arabes : les mêmes feuilles, retournées de droite à gauche par _outils/langues/miroir.cjs {% endcomment %}
+{%- assign css = "/assets/css/" %}{% if L == "ar" %}{% assign css = "/assets/css/rtl/" %}{% endif %}
+<link rel="stylesheet" href="{{ css }}site.css?v=9">
 {%- comment %} script (front matter) : fichier de assets/js/ qui cache une partie du haut de page, pour l'animer. Le premier affichage l'attend (blocking) : rien ne clignote. S'il ne charge pas, tout reste affiché ; la classe sans-js cache les formulaires sans effet. {% endcomment %}
-{%- if page.refonte %}
-<link rel="stylesheet" href="/assets/css/refonte.css?v=22">{% if page.style %}
-<link rel="stylesheet" href="/assets/css/{{ page.style }}.css?v={{ page.style_v | default: 2 }}">{% endif %}
-<script src="/assets/js/refonte.js?v=5" defer onerror="document.documentElement.classList.add('sans-js')"></script>{% if page.script %}
-<script src="/assets/js/{{ page.script }}" defer blocking="render" onerror="document.documentElement.classList.add('sans-js')"></script>{% endif %}
+{%- if modele.refonte %}
+<link rel="stylesheet" href="{{ css }}refonte.css?v=23">{% if modele.style %}
+<link rel="stylesheet" href="{{ css }}{{ modele.style }}.css?v={{ modele.style_v | default: 2 }}">{% endif %}
+<script src="/assets/js/refonte.js?v=6" defer onerror="document.documentElement.classList.add('sans-js')"></script>{% if modele.script %}
+<script src="/assets/js/{{ modele.script }}" defer blocking="render" onerror="document.documentElement.classList.add('sans-js')"></script>{% endif %}
 {%- elsif page.layout == "service" %}
-<script src="/assets/js/refonte.js?v=5" defer></script>
-{%- elsif page.layout == "guide" or page.url == "/guides/" %}
-<link rel="stylesheet" href="/assets/css/guides.css?v=1">
-<script src="/assets/js/refonte.js?v=5" defer></script>
+<script src="/assets/js/refonte.js?v=6" defer></script>
+{%- elsif page.layout == "guide" or cle == "/guides/" %}
+<link rel="stylesheet" href="{{ css }}guides.css?v=1">
+<script src="/assets/js/refonte.js?v=6" defer></script>
+{%- endif %}
+{%- if alt_fr %}
+<script src="/assets/js/langue.js?v=1" defer></script>
 {%- endif %}
 </head>
 <body>
@@ -69,7 +81,7 @@
 
 {% include header.html %}
 
-<main id="contenu"{% if page.url == "/" %} class="accueil"{% elsif page.url == "/prestataires/" %} class="pro-page"{% endif %}>
+<main id="contenu"{% if cle == "/" %} class="accueil"{% elsif cle == "/prestataires/" %} class="pro-page"{% endif %}>
 
 {{ content }}
 </main>

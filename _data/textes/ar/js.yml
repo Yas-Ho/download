@@ -1,0 +1,78 @@
+# Textes du JavaScript en arabe. Clé : le texte français de fixnowT("…"), dans assets/js/. [n] : un nombre.
+milliers: "\u00a0"
+"DH": "درهم"
+", ": "، "
+"Mettre le flottement en pause": "إيقاف الحركة"
+"Reprendre le flottement": "استئناف الحركة"
+"Mettre la scène en pause": "إيقاف المشهد"
+"Reprendre la scène": "استئناف المشهد"
+"Mettre la carte en pause": "إيقاف حركة الخريطة"
+"Lire la carte": "تشغيل حركة الخريطة"
+"Rechercher": "ابحث عن"
+"Mettre le téléphone en pause": "إيقاف حركة الهاتف"
+"Relancer le téléphone": "تشغيل حركة الهاتف"
+"Mettre les icônes en pause": "إيقاف حركة الأيقونات"
+"Relancer les icônes": "تشغيل حركة الأيقونات"
+"Étape [n] sur 3 affichée": "تظهر الخطوة [n] من 3"
+"Mettre la démo en pause": "إيقاف العرض"
+"Relancer la démo": "تشغيل العرض"
+"Bientôt": "قريباً"
+", bientôt disponible": "، متوفرة قريباً"
+"Aucun métier trouvé avec ces mots. Essayez un mot plus simple, ou choisissez dans les services plus haut.": "لم نجد خدمة بهذه الكلمات. جرّب كلمة أبسط، أو اختر من الخدمات أعلاه."
+"[n] métiers proposés : ": "عدد الخدمات المقترحة [n]: "
+"[n] métier proposé : ": "خدمة واحدة مقترحة: "
+"Mettre la démonstration en pause": "إيقاف العرض"
+"Relancer la démonstration": "تشغيل العرض"
+"Écrivez-nous": "راسلنا"
+"Pas de réponse trouvée. ": "لم نجد جواباً. "
+", l'équipe vous répond.": "، وسيجيبك الفريق."
+"[n] réponses trouvées": "عدد الأجوبة: [n]"
+"[n] réponse trouvée": "جواب واحد"
+"Mettre le chat en pause": "إيقاف المحادثة"
+"Relancer le chat": "تشغيل المحادثة"
+"Adresse copiée": "تم نسخ العنوان"
+"Copie impossible": "تعذر النسخ"
+"Mettre en pause le changement automatique": "إيقاف التغيير التلقائي"
+"Reprendre le changement automatique": "استئناف التغيير التلقائي"
+# Recherches : mots ignorés (accueil, puis aide) et mots proches, écrits comme fixnowSimple les rend : sans voyelles, ه pour ة, ي pour ى, sans article
+vides: "في من الي علي عن مع هل ما ماذا انا لي هو هي و او لا لم عندي عندنا اريد احتاج بغيت هذا هذه يا"
+vides_aide: "في من الي علي عن مع هل ما ماذا كيف متي اين كم انا لي هو هي و او لا لم اذا ان عندي يمكن يمكنني هذا هذه يا كيفاش واش بغيت فين ديال نقدر"
+proches:
+  شحال: ["سعر"]
+  بشحال: ["سعر"]
+  نخلص: ["دفع"]
+  خلص: ["دفع"]
+  نلغي: ["الغاء"]
+  الغيت: ["الغاء"]
+  فاتوره: ["ايصال"]
+  وصل: ["ايصال"]
+  بون: ["ايصال"]
+  بطاقه: ["بطاقه", "دفع"]
+  نقدا: ["نقدا", "دفع"]
+  كاش: ["نقدا", "دفع"]
+  فلوس: ["دفع"]
+  مال: ["دفع"]
+  ادفع: ["دفع"]
+  خلاص: ["دفع"]
+  ثمن: ["سعر"]
+  تمن: ["سعر"]
+  سعر: ["سعر"]
+  اسعار: ["سعر"]
+  تكلفه: ["سعر"]
+  تاخر: ["تاخر"]
+  مهني: ["مقدم"]
+  عامل: ["مقدم"]
+  صنايعي: ["مقدم"]
+  حرفي: ["مقدم"]
+  رقم: ["رقم"]
+  هاتف: ["هاتف", "رقم"]
+  تيليفون: ["هاتف", "رقم"]
+  الغي: ["الغاء"]
+  مسح: ["حذف"]
+  امسح: ["حذف"]
+  هويه: ["هويه", "بطاقه"]
+  نصب: ["مشكله"]
+  شكايه: ["مشكله"]
+  شكوي: ["مشكله"]
+  مدينه: ["حي", "احياء"]
+  منطقه: ["حي", "احياء"]

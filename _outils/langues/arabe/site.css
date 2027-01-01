@@ -1,0 +1,11 @@
+/* Pages arabes : police hébergée sur le site (IBM Plex Sans Arabic et Aref Ruqaa, licence OFL). Les chiffres et les mots latins gardent Plus Jakarta Sans. */
+@font-face { font-family: "FixNow Arabe"; font-weight: 400 600; font-display: swap; src: url("/assets/fonts/plex-arabe-500.woff2") format("woff2"); unicode-range: U+060C, U+061B, U+061F, U+0621-063A, U+0640-0655, U+0660-066C, U+0670-0671, U+200C-200E; }
+@font-face { font-family: "FixNow Arabe"; font-weight: 700 900; font-display: swap; src: url("/assets/fonts/plex-arabe-700.woff2") format("woff2"); unicode-range: U+060C, U+061B, U+061F, U+0621-063A, U+0640-0655, U+0660-066C, U+0670-0671, U+200C-200E; }
+@font-face { font-family: "FixNow Slogan"; font-weight: 400 900; font-display: swap; src: url("/assets/fonts/slogan-arabe.woff2") format("woff2"); }
+:root { --font: "FixNow Arabe", "Plus Jakarta Sans", "FixNow attente", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --hand: "FixNow Slogan", "FixNow Arabe", serif; }
+
+/* Logo : l'icône à gauche, « FixNow » à droite, dans toutes les langues. Le bloc reste à droite de la page. 404.html a la même règle : elle ne charge pas cette feuille.
+   Nom serré comme en français ; la marge rend la place gagnée (6 lettres x .035em), pour que le menu ne bouge pas. */
+.brand { direction: ltr; letter-spacing: -0.035em; margin-left: .21em; }
+.dock-text { order: -1; flex: 0 1 auto; direction: ltr; }
+.dock .btn { margin-right: auto; }

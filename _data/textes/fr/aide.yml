@@ -1,0 +1,19 @@
+# Textes français : aide. Une ligne par texte. Chaque clé existe aussi dans en/aide.yml et ar/aide.yml.
+# [nom] : valeur mise par le modèle. Les liens internes d'un texte sont écrits dans sa langue.
+fil_d_ariane: "Fil d'Ariane"
+accueil: "Accueil"
+aide: "Aide"
+comment_pouvons_nous_vous_aider: "Comment <span class=\"lie\">pouvons-nous</span> vous aider ?"
+fixnow_est_une_application_marocaine_de_services: "FixNow est une application marocaine de services à domicile, disponible à Casablanca et Bouskoura."
+rechercher_dans_l_aide: "Rechercher dans l'aide"
+prix_annuler_recu: "Prix, annuler, reçu…"
+reponses_trouvees: "Réponses trouvées"
+questions_par_theme: "Questions par thème"
+themes: "Thèmes"
+mettre_la_demonstration_en_pause: "Mettre la démonstration en pause"
+exemple_noms_prix_et_notes_fictifs: "Exemple : noms, prix et notes fictifs"
+vous_ne_trouvez_pas_votre_reponse: "Vous ne trouvez pas votre réponse ?"
+dans_l_app_ouvrez_aide_pour_parler: "Dans l'app, ouvrez «&nbsp;Aide&nbsp;» pour parler à l'équipe. Ou écrivez-nous : nous répondons en général en moins de [support_minutes] minutes."
+ecrire_a_l_equipe: "Écrire à l'équipe"
+tous_nos_contacts: "Tous nos contacts"
+mots_rapides: ["Prix", "Annuler", "Reçu", "Paiement", "Compte"]

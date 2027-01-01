@@ -1,0 +1,61 @@
+# Les 12 services en anglais. Clé : adresse française. pro : après « Find », dans la maquette de l'app. mots : ce que le client peut taper dans la recherche.
+/plombier-casablanca/:
+  nom: "Plumbing"
+  pro: "a plumber"
+  exemples: ["Water leak", "blocked drain", "tap, toilet"]
+  mots: "leak leaking water tap faucet sink siphon trap pipe drain blocked clogged toilet wc flush shower bathtub bath water heater boiler plumber"
+/lavage-auto-domicile-casablanca/:
+  nom: "Car wash"
+  pro: "a car wash pro"
+  exemples: ["Full wash", "interior", "seats and fabric"]
+  mots: "wash car cleaning auto interior exterior seat rims polish detailing vacuum valet"
+/electricien-casablanca/:
+  nom: "Electrical"
+  pro: "an electrician"
+  exemples: ["Power cut", "breaker that trips", "sockets"]
+  mots: "power electricity electric outage cut breaker trips fuse socket outlet switch light lamp lighting panel short circuit electrician"
+/femme-de-menage-casablanca/:
+  nom: "Cleaning"
+  pro: "a cleaner"
+  exemples: ["Regular cleaning", "deep cleaning", "ironing"]
+  mots: "clean cleaning cleaner housekeeping housekeeper maid house windows ironing laundry dust kitchen after works"
+/serrurier-casablanca/:
+  nom: "Locksmith"
+  pro: "a locksmith"
+  exemples: ["Locked out", "lost keys", "lock change"]
+  mots: "door slammed locked out key keys lost broken stuck outside lock bolt cylinder gate locksmith"
+/reparation-electromenager-casablanca/:
+  nom: "Home appliances"
+  pro: "a repair technician"
+  exemples: ["Washing machine", "fridge", "oven"]
+  mots: "washing machine washer fridge refrigerator freezer oven cooker stove hob dishwasher dryer hood microwave appliance broken repair"
+/peintre-casablanca/:
+  nom: "Painting"
+  pro: "a painter"
+  exemples: ["One room", "whole flat", "damaged walls"]
+  mots: "paint painting wall ceiling repaint damp humidity crack filler facade colour color painter"
+/menuisier-casablanca/:
+  nom: "Carpentry"
+  pro: "a carpenter"
+  exemples: ["Sticking door", "flat-pack furniture", "cupboard, wardrobe"]
+  mots: "furniture wood wooden door cupboard wardrobe closet shelf shelves assemble assembly flat-pack kit ikea window shutter table chair carpenter joiner"
+/jardinier-casablanca/:
+  nom: "Gardening"
+  pro: "a gardener"
+  exemples: ["Lawn", "hedges", "weeding"]
+  mots: "garden lawn grass mow mowing hedge trim prune tree plants weed weeding water terrace gardener"
+/demenagement-casablanca/:
+  nom: "Moving"
+  pro: "a mover"
+  exemples: ["Studio, flat", "moving one item"]
+  mots: "move moving movers relocation box boxes transport furniture van truck removal"
+/mecanicien-a-domicile-casablanca/:
+  nom: "Mechanic"
+  pro: "a mechanic"
+  exemples: ["Flat battery", "flat tyre", "oil change"]
+  mots: "car battery start starting tyre tire puncture flat oil change brake engine warning light garage mechanic"
+/coiffeur-a-domicile-casablanca/:
+  nom: "Hairdressing"
+  pro: "a hairdresser"
+  exemples: ["Haircut", "beard", "blow-dry"]
+  mots: "hair haircut cut beard blow-dry blowdry brushing style styling wedding child barber hairdresser"

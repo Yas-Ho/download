@@ -1,3 +1,12 @@
+/* Recherche : texte sans accents ni majuscules, mots séparés par un espace. Arabe : sans voyelles, une seule forme pour les lettres proches, sans article (sauf « الغاء », où ال fait partie du mot). */
+function fixnowSimple(x) {
+  return x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f\u064b-\u065f\u0670\u0640]/g, "").replace(/\u0629/g, "\u0647").replace(/\u0649/g, "\u064a")
+    .replace(/[^a-z0-9\u0621-\u064a]+/g, " ").replace(/(^| )(?:[\u0648\u0628\u0643\u0641]?\u0627\u0644|\u0644\u0644)(?=[\u0621-\u064a]{3})(?!\u063a(?:\u0627\u0621|\u064a(?:\u062a)?(?: |$)))/g, "$1").trim();
+}
+/* Pages de droite à gauche (arabe) : 1 dans le sens de la lecture vers la droite, -1 vers la gauche. Flèches du clavier : « suivant » est du côté de la fin de ligne. */
+var fixnowSens = document.documentElement.dir === "rtl" ? -1 : 1;
+function fixnowFleche(touche) { return fixnowSens > 0 ? touche : { ArrowLeft: "ArrowRight", ArrowRight: "ArrowLeft" }[touche] || touche; }
+
 /* Arrivée à l'écran, une seule fois. jouer : l'animation ; montrer : l'état final, sans attendre (par défaut, jouer).
    - la part voulue (seuil, de 0 à 1) est visible : jouer
    - l'élément est arrivé par le haut (page remontée, saut, rechargement plus bas) : montrer
@@ -122,11 +131,11 @@ var fixnowRelief = (function () {
       b = document.createElement("button");
       b.type = "button"; b.className = "flotte-pause";
       b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="p-pause" d="M9 6v12M15 6v12"/><path class="p-lecture" d="M8.5 5.5v13l10-6.5z"/></svg>';
-      b.setAttribute("aria-label", "Mettre " + quoi + " en pause");
+      b.setAttribute("aria-label", fixnowT("Mettre " + quoi + " en pause"));
       o.hote.appendChild(b);
       b.addEventListener("click", function () {
         var arrete = o.hote.classList.toggle("flottement-arrete");
-        b.setAttribute("aria-label", arrete ? "Reprendre " + quoi : "Mettre " + quoi + " en pause");
+        b.setAttribute("aria-label", fixnowT(arrete ? "Reprendre " + quoi : "Mettre " + quoi + " en pause"));
         liste.forEach(function (x) { if (x.hote === o.hote) x.arrete = arrete; });
         lancer();
       });

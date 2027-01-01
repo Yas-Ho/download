@@ -1,0 +1,185 @@
+{%- assign c = site.data.chiffres %}
+{%- assign garde = 100 | minus: c.commission %}
+  <!-- HAUT DE PAGE : même présentation que /clients/, une demande vue par le prestataire sur trois téléphones (mouvement : assets/js/trio.js) -->
+  <section class="hero hero-page parcours-hero pro-hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <nav class="crumbs" aria-label="{{ T.prestataires.fil_d_ariane }}">
+          <ol>
+            <li><a href="{{ U["/"] | default: "/" }}">{{ T.prestataires.accueil }}</a></li>
+            <li aria-current="page">{{ T.prestataires.devenir_prestataire }}</li>
+          </ol>
+        </nav>
+        <span class="pill"><span class="pill-dot" aria-hidden="true"></span>{{ T.prestataires.artisans_et_agences_casablanca_et_bouskoura }}</span>
+        <h1 id="hero-title">{{ T.prestataires.trouvez_des_clients_a_casablanca_avec_fixnow }}</h1>
+        <p class="hero-sub">{{ T.prestataires.recevez_les_demandes_de_clients_proches_de }}</p>
+        <p class="hero-credit"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M16 15h2"/><path d="M7 6V4.5h10V6"/></svg>{{ T.prestataires.credit_affiche_dh_de_credit_offerts_aux | replace: "[credit_affiche]", credit_affiche }}</p>
+        {% include stores.html id="telecharger" %}
+        <p class="secours-note mention-exemple">{{ T.prestataires.exemple_noms_et_prix_fictifs }}</p>
+      </div>
+      <ol class="trio parcours-trio" tabindex="0" aria-label="{{ T.prestataires.une_demande_de_service_vue_par_le }}">
+        <li>
+          {% include phone.html ecran="pro-recue" relief=true alt=T.prestataires.ecran_de_l_app_une_nouvelle_demande %}
+          <p class="etape"><span>1</span><b>{{ T.prestataires.recevez }}</b><span>{{ T.prestataires.les_demandes_proches_de_vous }}</span></p>
+        </li>
+        <li>
+          {% include phone.html ecran="pro-offre" relief=true alt=T.prestataires.ecran_de_l_app_votre_offre_150 %}
+          <p class="etape"><span>2</span><b>{{ T.prestataires.proposez }}</b><span>{{ T.prestataires.votre_prix_votre_decision }}</span></p>
+        </li>
+        <li>
+          {% include phone.html ecran="pro-acceptee" relief=true alt=T.prestataires.ecran_de_l_app_offre_acceptee_en %}
+          <p class="etape"><span>3</span><b>{{ T.prestataires.intervenez }}</b><span>{{ T.prestataires.paye_en_especes_sur_place }}</span></p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- SIMULATEUR : 4,3 semaines par mois. Sans JavaScript, l'exemple calculé ici reste affiché. -->
+{%- comment -%}
+  Exemple de départ : 215 DH x 12 par semaine, le même que sur l'accueil. Même calcul que gains.js.
+  Le crédit n'a pas de durée : sa phrase est fixe, elle ne dépend pas des curseurs.
+{%- endcomment -%}
+{%- assign brut = 215 | times: 12 | times: 4.3 | round %}
+{%- assign com = 215 | times: 12 | times: 4.3 | times: c.commission | divided_by: 100.0 | round %}
+{%- assign net_mois = brut | minus: com %}
+  <section class="section" id="simulateur" aria-labelledby="simu-title">
+    <div class="wrap simu">
+      <div class="simu-choix">
+        <h2 id="simu-title">{{ T.prestataires.combien_pouvez_vous_gagner }}</h2>
+        <form id="simu" data-commission="{{ c.commission }}">
+          <label for="s-prix">{{ T.prestataires.votre_prix_moyen_par_intervention_215_dh }}</label>
+          <input id="s-prix" type="range" min="50" max="600" step="1" value="215" autocomplete="off">
+          <label for="s-nombre">{{ T.prestataires.interventions_par_semaine_12 }}</label>
+          <input id="s-nombre" type="range" min="1" max="20" value="12" autocomplete="off">
+        </form>
+        <noscript><style>#simu { display: none; } .simu-exemple { display: block; }</style></noscript>
+        <p class="simu-exemple">{{ T.prestataires.exemple_12_interventions_par_semaine_a_215 }}</p>
+      </div>
+      <div class="simu-resultat on-dark" aria-live="polite">
+        <p class="simu-net"><span>{{ T.prestataires.il_vous_reste_environ }}</span><b><span id="r-net">{% assign k = net_mois | divided_by: 1000 %}{% assign r = net_mois | modulo: 1000 | prepend: "000" | slice: -3, 3 %}{{ k }}{{ T.mots.milliers }}{{ r }}</span> {{ T.mots.dh }}</b><span>{{ T.prestataires.par_mois_a_ce_rythme }}</span></p>
+        <p style="margin-top:22px;padding:12px 0;border:solid #333;border-width:1px 0;color:#BDBDBD">{{ T.prestataires.commission_fixnow_commission_du_prix_du_service | replace: "[commission]", c.commission }}</p>
+        <p class="simu-credit">{{ T.prestataires.n_0_dh_de_commission_sur_environ_travaux | replace: "[travaux_affiche]", travaux_affiche | replace: "[credit_affiche]", credit_affiche }}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMISSION -->
+  <section class="section commission" id="commission" aria-labelledby="com-title">
+    <div class="wrap commission-inner">
+      <div class="section-head">
+        <h2 id="com-title">{{ T.prestataires.commission_sur_le_prix_du_service | replace: "[commission]", c.commission }}</h2>
+        <p>{{ T.prestataires.la_commission_ne_porte_pas_sur_le }}</p>
+        <p>{{ T.prestataires.vos_credit_affiche_dh_de_credit_paient | replace: "[credit_affiche]", credit_affiche | replace: "[travaux_affiche]", travaux_affiche }}</p>
+      </div>
+      <figure class="partage">
+        <figcaption>{{ T.prestataires.exemple_pour_un_service_a_200_dh }}</figcaption>
+        <div class="part-barre" aria-hidden="true"><span style="width:{{ garde }}%">{{ T.prestataires.n_182_dh_pour_vous }}</span><i></i></div>
+        <p><span>{{ T.prestataires.il_vous_reste_182_dh }}</span></p>
+      </figure>
+    </div>
+  </section>
+
+  <!-- OUTIL DE TRAVAIL -->
+  <section class="section lueur outil on-dark" id="avantages" aria-labelledby="outil-title">
+    {% include glow.html %}
+    <div class="wrap outil-inner">
+      <div>
+        <h2 id="outil-title">{{ T.prestataires.votre_metier_enfin_digitalise }}</h2>
+        <p class="lueur-lead">{{ T.prestataires.gerez_votre_travail_suivez_vos_gains_et }}</p>
+        <ul class="outil-liste">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 17 6-6 4 4 8-8.5M15 6h6v6"/></svg><div><strong>{{ T.prestataires.gains }}</strong><span>{{ T.prestataires.prix_commission_et_net_percu_service_par }}</span></div></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9L4 8.5M4 4v4.5h4.5"/><path d="M12 8v4.3l3 1.8"/></svg><div><strong>{{ T.prestataires.historique }}</strong><span>{{ T.prestataires.chaque_intervention_est_enregistree_avec_son_num }}</span></div></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 16.9l-5.3 2.8 1.1-5.9-4.3-4.1 5.9-.8z"/></svg><div><strong>{{ T.prestataires.notes_et_avis }}</strong><span>{{ T.prestataires.ils_restent_sur_votre_profil_et_rassurent }}</span></div></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 3h13v18l-2.2-1.6-2.1 1.6-2.2-1.6L9.8 21l-2.1-1.6L5.5 21z"/><path d="M9 8h6M9 12h6"/></svg><div><strong>{{ T.prestataires.recus }}</strong><span>{{ T.prestataires.un_recu_pour_vous_et_votre_client }}</span></div></li>
+        </ul>
+        <p class="lueur-lead mention-exemple">{{ T.prestataires.exemple_nom_revenus_et_recu_fictifs }}</p>
+      </div>
+{%- assign ex = c.exemple_electricite %}
+{%- assign net = ex.prix | times: garde | divided_by: 100.0 | round: 2 | append: "0" | replace: ".", T.mots.decimale %}{% assign ex_metier = X[ex.metier] | default: ex.metier %}
+      <div class="outil-visuel" id="revenus">
+        <div class="trio solo outil-tel">{% include phone.html ecran="pro-revenus" relief=true alt=T.prestataires.ecran_de_l_app_revenus_sur_30 %}</div>
+        <svg class="fil" aria-hidden="true"><g class="fil-coin"><path pathLength="1" d="M264.6 337.2H331.9L357.9 363.2V610"/><circle cx="264.6" cy="337.2" r="5.5"/></g><g class="fil-cote"><path pathLength="1" d="M264.6 337.2H321.9L326 341.4H401"/><circle cx="264.6" cy="337.2" r="5.5"/></g></svg>
+        <div class="billet papier"><div class="papier-bloc"><div class="papier-feuilles">
+          <i class="papier-ombre"></i><i class="papier-tranche decoupe"></i><i class="papier-tranche decoupe"></i>
+          <div class="billet-papier decoupe">
+            <p class="billet-tete"><span class="p-logo"><svg viewBox="0 0 24 24" aria-hidden="true">{{ site.data.metiers[2].icone }}</svg></span><span>{{ T.prestataires.metier_n_numero | replace: "[metier]", ex_metier | replace: "[numero]", ex.numero }}</span></p>
+            <dl>
+              <div><dt>{{ T.prestataires.client }}</dt><dd>{% assign client = ex.demandes[0].client %}{{ X[client] | default: client }}</dd></div>
+              <div><dt>{{ T.prestataires.net_percu }}</dt><dd class="billet-net">{{ T.prestataires.net_dh | replace: "[net]", net }}</dd></div>
+              <div><dt>{{ T.prestataires.statut }}</dt><dd class="billet-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.3 3 3 6-6.5"/></svg>{{ T.prestataires.terminee }}</dd></div>
+            </dl>
+          </div>
+        </div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSCRIPTION : ce qu'il faut préparer, puis les étapes -->
+  <section class="section" id="fonctionnement" aria-labelledby="steps-title">
+    <div class="wrap inscription">
+      <div class="preparer">
+        <img src="/assets/img/illustrations/carte-identite.webp" alt="" width="399" height="390" loading="lazy">
+        <h2>{{ T.prestataires.a_preparer }}</h2>
+        <ul>
+          <li>{{ T.prestataires.votre_carte_nationale }}</li>
+          <li>{{ T.prestataires.votre_casier_judiciaire }}</li>
+          <li>{{ T.prestataires.un_selfie_avec_votre_carte }}</li>
+        </ul>
+      </div>
+      <div>
+        <h2 id="steps-title">{{ T.prestataires.de_l_inscription_a_la_premiere_demande }}</h2>
+        <ol class="guide-steps">
+          <li><h3>{{ T.prestataires.installez_l_app }}</h3><p>{{ T.prestataires.choisissez_le_profil_prestataire_ou_agence }}</p></li>
+          <li><h3>{{ T.prestataires.choisissez_vos_metiers }}</h3><p>{{ T.prestataires.un_seul_ou_plusieurs_vous_recevez_les }}</p></li>
+          <li><h3>{{ T.prestataires.envoyez_vos_documents }}</h3><p>{{ T.prestataires.carte_nationale_et_casier_judiciaire }}</p></li>
+          <li><h3>{{ T.prestataires.prenez_votre_selfie }}</h3><p>{{ T.prestataires.avec_votre_carte_puis_une_verification_en }}</p></li>
+          <li><h3>{{ T.prestataires.validation_en_validation_minutes_minutes_maximum | replace: "[validation_minutes]", c.validation_minutes }}</h3><p>{{ T.prestataires.l_equipe_fixnow_controle_votre_dossier_nuit }}</p></li>
+          <li><h3>{{ T.prestataires.recevez_vos_premieres_demandes }}</h3><p>{{ T.prestataires.dans_tout_casablanca_et_bouskoura_autour_de }}</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- AGENCES ET MÉTIERS -->
+  <section class="section agence" id="agences" aria-labelledby="agences-title">
+    <div class="wrap">
+      <div class="agence-boite">
+        <div>
+          <h2 id="agences-title">{{ T.prestataires.vous_dirigez_une_equipe_creez_un_compte }}</h2>
+          <p class="agence-note">{{ T.prestataires.meme_application_choisissez_le_profil_agence_a }}</p>
+        </div>
+        <ul>
+          <li>{{ T.prestataires.les_demandes_arrivent_sur_un_seul_compte }}</li>
+          <li>{{ T.prestataires.vous_les_repartissez_entre_vos_techniciens }}</li>
+          <li>{{ T.prestataires.vous_fixez_vos_prix_comme_un_independant }}</li>
+        </ul>
+      </div>
+      <div class="recherches" id="metiers">
+        <h2>{{ T.prestataires.les_metiers_recherches }}</h2>
+        <p>{{ T.prestataires.votre_metier_a_sa_place_choisissez_en }}</p>
+{%- comment -%} Place de chaque métier sur grand écran : x et y en %, taille (g, m, p), profondeur, et côté du nom (h : au-dessus). Dans l'ordre de _data/metiers.yml. {%- endcomment -%}
+{%- assign places = "22 25 g 1 h,48 16 m .55 h,74 24 g .9 h,89 45 m .7 b,35 41 p .4 h,9 50 m .75 b,64 43 p .35 h,25 74 m .6 b,69 78 g 1 b,94 11 p .2 h,45 86 g .8 b,88 80 m .55 b" | split: "," %}
+        <div class="reseau" id="reseau">
+          <svg class="rues" aria-hidden="true"></svg>
+          <div class="coeur" aria-hidden="true"><div class="coeur-bloc"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span><svg><use href="#fx-mark"/></svg></span></div></div>
+          <ul>
+{%- for m in site.data.metiers %}
+{%- assign q = places[forloop.index0] | split: " " %}{% assign mt = T.metiers[m.url] | default: m %}
+            <li class="noeud t-{{ q[2] }} cote-{{ q[4] }}{% if m.bientot %} loin{% endif %}" style="--px:{{ q[0] }}%;--py:{{ q[1] }}%" data-profondeur="{{ q[3] }}">
+              <a href="{{ U[m.url] | default: m.url }}"><span class="noeud-icone"><svg viewBox="0 0 24 24" aria-hidden="true">{{ m.icone }}</svg></span><span class="noeud-nom">{{ mt.nom }}{% if m.bientot %} <span class="bientot">{{ T.prestataires.bientot }}</span>{% endif %}</span><span class="besoins">{% for b in mt.exemples %}<span>{{ b | slice: 0 | upcase }}{{ b | slice: 1, 60 }}</span> {% endfor %}</span></a>
+            </li>
+{%- endfor %}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ (générée depuis le front matter, identique à la FAQPage du JSON-LD) -->
+{% include faq.html title=T.prestataires.questions_frequentes_des_prestataires %}
+
+{% include bloc-telecharger.html titre=T.prestataires.pret_a_recevoir_vos_premieres_demandes texte=T.prestataires.installez_fixnow_choisissez_le_profil_prestatair %}
+
+  <script src="/assets/js/gains.js?v=5" defer onerror="document.documentElement.classList.add('sans-js')"></script>
+  <script src="/assets/js/prestataires.js?v=11" defer onerror="document.documentElement.classList.add('sans-js')"></script>
+  <script src="/assets/js/trio.js?v=1" defer></script>

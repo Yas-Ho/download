@@ -2,6 +2,7 @@
 layout: null
 permalink: /404.html
 ---
+{%- include langue/textes.html -%}
 <!DOCTYPE html>
 <html lang="fr-MA">
 <head>
@@ -44,6 +45,10 @@ permalink: /404.html
   nav { margin-top: 36px; }
   nav ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; font-size: .9375rem; }
   nav a { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+  [lang="ar"] body { font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
+  [lang="ar"] h1, [lang="ar"] .btn { font-family: inherit; letter-spacing: 0; line-height: 1.35; }
+  [lang="ar"] .code { font-family: var(--font); }
+  [lang="ar"] .brand { direction: ltr; font-family: var(--font); }
 </style>
 </head>
 <body>
@@ -58,23 +63,27 @@ permalink: /404.html
   </a>
 
   <main>
-    <p class="code" aria-hidden="true">404</p>
-    <h1>Cette page est introuvable</h1>
-    <p>L'adresse a peut-être changé, ou elle contient une faute de frappe. Pas de souci, on vous ramène au bon endroit.</p>
-    <div class="actions">
-      <a class="btn btn-ink" href="/">Retour à l'accueil</a>
-      <a class="btn btn-line" href="/download/">Télécharger l'app</a>
-    </div>
-    <nav aria-label="Liens utiles">
-      <ul>
-        <li><a href="/#services">Services</a></li>
-        <li><a href="/#comment-ca-marche">Comment ça marche</a></li>
-        <li><a href="/prestataires/">Devenir prestataire</a></li>
-        <li><a href="/#faq">Questions fréquentes</a></li>
-        <li><a href="mailto:equipe.fixnow@gmail.com">Contact</a></li>
-      </ul>
-    </nav>
+{%- include langue/404.html langue="fr" %}
   </main>
+{%- for l in site.data.liens %}{% assign langue_404 = l[0] %}{% assign t_404 = site.data.textes[langue_404].erreur404 %}
+  <template id="page-{{ l[0] }}" data-titre="{{ t_404.titre_onglet }}" data-accueil="{{ l[1]["/"] }}" data-nom="{{ t_404.accueil }}">
+{%- include langue/404.html langue=langue_404 %}
+  </template>
+{%- endfor %}
+  <script>
+  /* Langue choisie par le visiteur (_includes/langue/tete.html), sinon celle de l'adresse demandée (/en/…, /ar/…), sinon le français */
+  (function () {
+    var l = null, p = /^\/(en|ar)(\/|$)/.exec(location.pathname);
+    try { l = localStorage.getItem("fixnow-langue"); } catch (e) {}
+    l = l || (p && p[1]);
+    var page = /^(en|ar)$/.test(l || "") && document.getElementById("page-" + l), marque = document.querySelector(".brand");
+    if (!page) return;
+    document.documentElement.lang = l; document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
+    document.title = page.getAttribute("data-titre");
+    marque.href = page.getAttribute("data-accueil"); marque.setAttribute("aria-label", page.getAttribute("data-nom"));
+    document.querySelector("main").replaceChildren(page.content);
+  })();
+  </script>
 {% include email-menu.html %}
 </body>
 </html>
