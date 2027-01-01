@@ -1,0 +1,13 @@
+# Données structurées (_includes/jsonld*) et aperçus WhatsApp / Facebook (_layouts/base.html).
+langue: "fr-MA"
+og_locale: "fr_MA"
+og_image: "og-image.png"
+og_image_alt: "Logo FixNow sur fond jaune : un pro chez vous, au prix qui vous convient"
+description: "FixNow est une application marocaine de services à domicile, disponible à Casablanca et Bouskoura. Sur iOS et Android depuis 2026, elle met en relation les particuliers avec des prestataires vérifiés dans [metiers] métiers."
+sans_lien: "Application mobile marocaine de services à domicile (fixnowapp.com), disponible depuis 2026 sur l'App Store et Google Play. Sans lien avec d'autres entreprises ou sites qui utilisent un nom similaire."
+casablanca: "Casablanca"
+bouskoura: "Bouskoura"
+accueil: "Accueil"
+guides: "Guides"
+liste_guides: "Guides pratiques FixNow"
+canal: "Application FixNow, sur iOS et Android"

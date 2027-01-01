@@ -1,0 +1,13 @@
+# Textes en anglais : jsonld. Mêmes clés que fr/jsonld.yml. [nom] : valeur mise par le modèle.
+langue: "en"
+og_locale: "en_GB"
+og_image: "og-image-en.png"
+og_image_alt: "FixNow logo on a yellow background: a pro at your door, at a price that suits you"
+description: "FixNow is a Moroccan home services app, available in Casablanca and Bouskoura. On iOS and Android since 2026, it connects people with verified providers in [metiers] services."
+sans_lien: "Moroccan mobile app for home services (fixnowapp.com), available since 2026 on the App Store and Google Play. Not related to other companies or websites that use a similar name."
+casablanca: "Casablanca"
+bouskoura: "Bouskoura"
+accueil: "Home"
+guides: "Guides"
+liste_guides: "FixNow practical guides"
+canal: "FixNow app, on iOS and Android"

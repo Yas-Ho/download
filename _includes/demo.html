@@ -6,7 +6,7 @@
       <div class="demo demo-client" id="demo" data-scene="offres">
         <div class="trio solo"><div class="tel tel-relief">
           <span class="tel-tranche" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-          <div class="phone" role="img" aria-label="Écrans d'exemple : une demande « Fuite sous le lavabo » avec une photo, une note vocale et une vidéo, puis trois offres à 90, 120 et 160 DH, puis Youssef A. en route, à 8 minutes"><div class="screen" aria-hidden="true">
+          <div class="phone" role="img" aria-label="{{ T.commun.ecrans_d_exemple_une_demande_fuite_sous }}"><div class="screen" aria-hidden="true">
             <div class="island"></div>
             <div class="scene scene-demande">
 {% include screens/demande.html medias=true %}
@@ -19,6 +19,6 @@
             </div>
           </div></div>
         </div></div>
-        <button class="visite-pause" id="demo-pause" type="button" hidden aria-label="Mettre la démo en pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p-pause" d="M9 6v12M15 6v12"/><path class="p-lecture" d="M8.5 5.5v13l10-6.5z"/></svg></button>
+        <button class="visite-pause" id="demo-pause" type="button" hidden aria-label="{{ T.commun.mettre_la_demo_en_pause }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p-pause" d="M9 6v12M15 6v12"/><path class="p-lecture" d="M8.5 5.5v13l10-6.5z"/></svg></button>
         <p class="invisible" id="demo-etat" role="status"></p>
       </div>

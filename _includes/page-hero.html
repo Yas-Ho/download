@@ -1,16 +1,20 @@
+{%- include langue/textes.html -%}
   <!-- EN-TÊTE DE PAGE (pages de texte) -->
   <section class="hero hero-page hero-text" id="top" aria-labelledby="hero-title">
     <div class="wrap hero-inner">
       <div class="hero-copy">
-        <nav class="crumbs" aria-label="Fil d'Ariane">
+        <nav class="crumbs" aria-label="{{ T.commun.fil_d_ariane }}">
           <ol>
-            <li><a href="/">Accueil</a></li>
+            <li><a href="{{ U["/"] | default: "/" }}">{{ T.commun.accueil }}</a></li>
             <li aria-current="page">{{ page.breadcrumb }}</li>
           </ol>
         </nav>
         <h1 id="hero-title">{{ page.h1 }}</h1>
         <p class="hero-sub">{{ page.intro }}</p>
-        <p class="updated">Dernière mise à jour : {% include maj.html %}</p>
+        <p class="updated">{{ T.commun.derniere_mise_a_jour }} {% include maj.html %}</p>
+{%- if page.avis %}
+        <p class="avis-traduction">{{ page.avis }} <a href="{{ cle }}" hreflang="fr">{{ page.avis_lien }}</a></p>
+{%- endif %}
       </div>
     </div>
   </section>

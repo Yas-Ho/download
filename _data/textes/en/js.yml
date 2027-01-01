@@ -1,0 +1,71 @@
+# Textes du JavaScript en anglais. Clé : le texte français de fixnowT("…"), dans assets/js/. [n] : un nombre.
+milliers: ","
+"DH": "DH"
+", ": ", "
+"Mettre le flottement en pause": "Pause the floating motion"
+"Reprendre le flottement": "Resume the floating motion"
+"Mettre la scène en pause": "Pause the scene"
+"Reprendre la scène": "Resume the scene"
+"Mettre la carte en pause": "Pause the map"
+"Lire la carte": "Play the map"
+"Rechercher": "Find"
+"Mettre le téléphone en pause": "Pause the phone"
+"Relancer le téléphone": "Play the phone"
+"Mettre les icônes en pause": "Pause the icons"
+"Relancer les icônes": "Play the icons"
+"Étape [n] sur 3 affichée": "Step [n] of 3 shown"
+"Mettre la démo en pause": "Pause the demo"
+"Relancer la démo": "Play the demo"
+"Bientôt": "Coming soon"
+", bientôt disponible": ", coming soon"
+"Aucun métier trouvé avec ces mots. Essayez un mot plus simple, ou choisissez dans les services plus haut.": "No service found with these words. Try a simpler word, or choose from the services above."
+"[n] métiers proposés : ": "[n] services suggested: "
+"[n] métier proposé : ": "[n] service suggested: "
+"Mettre la démonstration en pause": "Pause the demonstration"
+"Relancer la démonstration": "Play the demonstration"
+"Écrivez-nous": "Write to us"
+"Pas de réponse trouvée. ": "No answer found. "
+", l'équipe vous répond.": ", the team will reply."
+"[n] réponses trouvées": "[n] answers found"
+"[n] réponse trouvée": "[n] answer found"
+"Mettre le chat en pause": "Pause the chat"
+"Relancer le chat": "Play the chat"
+"Adresse copiée": "Address copied"
+"Copie impossible": "Couldn't copy"
+"Mettre en pause le changement automatique": "Pause the automatic change"
+"Reprendre le changement automatique": "Resume the automatic change"
+# Recherches : mots ignorés (accueil, puis aide) et mots proches, sans majuscules ni accents
+vides: "a an the is are am i my me it its in on at of to for and or not no won t doesn isn s need want someone have has got with do does can"
+vides_aide: "a an the is are am i my me it its in on at of to for and or not no won t doesn isn s how what when where who which do does can could my your you we our with if there be will would should have has get go"
+proches:
+  invoice: ["receipt"]
+  bill: ["receipt"]
+  ticket: ["receipt"]
+  card: ["card", "pay"]
+  cash: ["cash", "pay"]
+  money: ["pay"]
+  payment: ["pay", "payment"]
+  paid: ["pay"]
+  late: ["late"]
+  delay: ["late"]
+  pro: ["provider"]
+  worker: ["provider"]
+  professional: ["provider"]
+  technician: ["provider"]
+  plumber: ["provider"]
+  phone: ["phone", "number"]
+  tel: ["phone", "number"]
+  number: ["number"]
+  cost: ["price", "cost"]
+  price: ["price", "cost"]
+  fee: ["fee", "commission"]
+  remove: ["delete"]
+  erase: ["delete"]
+  refund: ["problem"]
+  id: ["identity", "id", "card"]
+  scam: ["problem", "check"]
+  dispute: ["problem"]
+  complaint: ["problem"]
+  city: ["neighbourhood"]
+  area: ["neighbourhood", "area"]
+  neighborhood: ["neighbourhood"]

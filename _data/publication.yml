@@ -2,3 +2,5 @@
 # Il remplit « Dernière mise à jour », le JSON-LD et le sitemap des pages nouvelles ou au contenu modifié : celles qui ont « a_publier: true ».
 # Ensuite, une page modifiée plus tard reçoit ses propres dates (updated et date_modified) à la place de « a_publier », et sa date dans sitemap.xml.
 date: "2026-12-30"
+# Jour de mise en ligne des pages anglaises et arabes : à mettre au vrai jour de publication. Même usage que « date ».
+langues: "2027-01-01"

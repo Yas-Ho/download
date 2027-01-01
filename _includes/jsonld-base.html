@@ -4,7 +4,7 @@
   Jamais : telephone, founder, aggregateRating, review, ni nom de personne.
 {%- endcomment %}
 {%- assign metiers_ouverts = site.data.metiers | where_exp: "m", "m.bientot != true" %}
-{%- capture description_fixnow %}FixNow est une application marocaine de services à domicile, disponible à Casablanca et Bouskoura. Sur iOS et Android depuis 2026, elle met en relation les particuliers avec des prestataires vérifiés dans {{ metiers_ouverts.size }} métiers.{% endcapture %}
+{%- assign description_fixnow = T.jsonld.description | replace: "[metiers]", metiers_ouverts.size %}
     {
       "@type": "Organization",
       "@id": "https://fixnowapp.com/#organization",
@@ -18,7 +18,7 @@
         "height": 180
       },
       "description": {{ description_fixnow | jsonify }},
-      "disambiguatingDescription": "Application mobile marocaine de services à domicile (fixnowapp.com), disponible depuis 2026 sur l'App Store et Google Play. Sans lien avec d'autres entreprises ou sites qui utilisent un nom similaire.",
+      "disambiguatingDescription": {{ T.jsonld.sans_lien | jsonify }},
       "email": "equipe.fixnow@gmail.com",
       "contactPoint": {
         "@type": "ContactPoint",
@@ -26,8 +26,8 @@
         "email": "equipe.fixnow@gmail.com"
       },
       "areaServed": [
-        { "@type": "City", "name": "Casablanca" },
-        { "@type": "City", "name": "Bouskoura" }
+        { "@type": "City", "name": {{ T.jsonld.casablanca | jsonify }} },
+        { "@type": "City", "name": {{ T.jsonld.bouskoura | jsonify }} }
       ],
       "sameAs": [
         "https://apps.apple.com/ma/app/fixnow/id6761471898",
@@ -43,7 +43,7 @@
       "url": "https://fixnowapp.com/",
       "name": "FixNow",
       "description": {{ description_fixnow | jsonify }},
-      "inLanguage": "fr-MA",
+      "inLanguage": {% if page.langue %}["fr-MA", "en", "ar"]{% else %}"fr-MA"{% endif %},
       "publisher": { "@id": "https://fixnowapp.com/#organization" },
       "about": { "@id": "https://fixnowapp.com/#app" }
     },

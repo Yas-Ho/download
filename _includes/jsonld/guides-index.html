@@ -2,8 +2,8 @@
     {
       "@type": "ItemList",
       "@id": "{{ site.url }}{{ page.url }}#liste",
-      "name": "Guides pratiques FixNow",
-      "itemListElement": [{% assign guides = site.pages | where: "layout", "guide" | sort: "order" %}{% for guide in guides %}
+      "name": {{ T.jsonld.liste_guides | jsonify }},
+      "itemListElement": [{% assign guides = site.pages | where: "layout", "guide" | where_exp: "g", "g.langue == nil" | sort: "order" %}{% for fiche in guides %}{% assign guide = fiche %}{% if U %}{% assign guide = site.pages | where: "url", U[fiche.url] | first %}{% endif %}
         { "@type": "ListItem", "position": {{ forloop.index }}, "name": {{ guide.h1 | jsonify }}, "url": "{{ site.url }}{{ guide.url }}" }{% unless forloop.last %},{% endunless %}{% endfor %}
       ]
     }

@@ -4,7 +4,7 @@
   L'icône vient de _data/metiers.yml. Facultatif : url (page du métier ; par défaut, celle de la page) ou livre=true (livre ouvert, pour /guides/).
   Styles : .garde et .metier, dans site.css. Mouvement : fixnowRelief (refonte.js), lancé par metier-relief.html à la fin de la page.
 {%- endcomment -%}
-{%- assign metier_url = include.url | default: page.url -%}
+{%- assign metier_url = include.url | default: cle -%}
 {%- assign m = site.data.metiers | where: "url", metier_url | first -%}
 {%- assign metier_nom = m.nom -%}
 {%- assign metier_icone = m.icone -%}

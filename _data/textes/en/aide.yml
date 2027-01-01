@@ -1,0 +1,18 @@
+# Textes en anglais : aide. Mêmes clés que fr/aide.yml. [nom] : valeur mise par le modèle.
+fil_d_ariane: "Breadcrumb"
+accueil: "Home"
+aide: "Help"
+comment_pouvons_nous_vous_aider: "How <span class=\"lie\">can we</span> help you?"
+fixnow_est_une_application_marocaine_de_services: "FixNow is a Moroccan home services app, available in Casablanca and Bouskoura."
+rechercher_dans_l_aide: "Search the help pages"
+prix_annuler_recu: "Price, cancel, receipt…"
+reponses_trouvees: "Answers found"
+questions_par_theme: "Questions by topic"
+themes: "Topics"
+mettre_la_demonstration_en_pause: "Pause the demonstration"
+exemple_noms_prix_et_notes_fictifs: "Example: names, prices and ratings are made up"
+vous_ne_trouvez_pas_votre_reponse: "Can't find your answer?"
+dans_l_app_ouvrez_aide_pour_parler: "In the app, open “Help” to talk to the team. Or write to us: we generally reply in under [support_minutes] minutes."
+ecrire_a_l_equipe: "Write to the team"
+tous_nos_contacts: "All our contact details"
+mots_rapides: ["Price","Cancel","Receipt","Payment","Account"]

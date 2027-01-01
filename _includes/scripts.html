@@ -15,12 +15,12 @@ var SOCIAL_URLS = {
   document.querySelectorAll('[data-store="auto"]').forEach(function (a) {
     if (os === "ios") a.href = APP_STORE_URL;
     else if (os === "android") a.href = playUrl();
-    else a.href = document.getElementById("telecharger") ? "#telecharger" : "/download/"; // ordinateur : boutons de la page, sinon ceux de l'accueil
+    else a.href = document.getElementById("telecharger") ? "#telecharger" : "{{ U["/download/"] | default: "/download/" }}"; // ordinateur : boutons de la page, sinon ceux de l'accueil
   });
   // Ordinateur ou appareil inconnu : fenêtre avec QR code et deux stores (Échap, bouton Fermer ou clic à côté pour la fermer)
   var modale = document.getElementById("modale-telecharger");
   if (os === "other" && modale && modale.showModal) {
-    document.querySelectorAll('a[data-store="auto"], a[href="/download/"]').forEach(function (a) {
+    document.querySelectorAll('a[data-store="auto"], a[href="{{ U["/download/"] | default: "/download/" }}"]').forEach(function (a) {
       a.setAttribute("aria-haspopup", "dialog");
       a.addEventListener("click", function (e) {
         if (e.ctrlKey || e.metaKey || e.shiftKey) return;

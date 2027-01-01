@@ -1,0 +1,18 @@
+# Textes en arabe : aide. Mêmes clés que fr/aide.yml. [nom] : valeur mise par le modèle.
+fil_d_ariane: "مسار التصفح"
+accueil: "الرئيسية"
+aide: "المساعدة"
+comment_pouvons_nous_vous_aider: "كيف <span class=\"lie\">يمكننا</span> مساعدتك؟"
+fixnow_est_une_application_marocaine_de_services: "FixNow تطبيق مغربي للخدمات المنزلية، متوفر في الدار البيضاء وبوسكورة."
+rechercher_dans_l_aide: "ابحث في المساعدة"
+prix_annuler_recu: "السعر، الإلغاء، الإيصال…"
+reponses_trouvees: "الأجوبة التي وجدناها"
+questions_par_theme: "أسئلة حسب الموضوع"
+themes: "المواضيع"
+mettre_la_demonstration_en_pause: "إيقاف العرض مؤقتاً"
+exemple_noms_prix_et_notes_fictifs: "مثال: الأسماء والأسعار والتقييمات خيالية"
+vous_ne_trouvez_pas_votre_reponse: "لم تجد جوابك؟"
+dans_l_app_ouvrez_aide_pour_parler: "في التطبيق، افتح «المساعدة» للتحدث مع الفريق. أو اكتب لنا: نجيبك عموماً في أقل من [support_minutes] دقائق."
+ecrire_a_l_equipe: "اكتب للفريق"
+tous_nos_contacts: "كل طرق التواصل معنا"
+mots_rapides: ["السعر","الإلغاء","الإيصال","الدفع","الحساب"]

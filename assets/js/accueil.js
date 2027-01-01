@@ -13,7 +13,7 @@
   // Petit bouton rond : pause ou lecture
   function icone(bouton, marche, quoi) {
     $("path", bouton).setAttribute("d", ICONES[marche ? "pause" : "lire"]);
-    bouton.setAttribute("aria-label", marche ? "Mettre " + quoi + " en pause" : "Lire " + quoi);
+    bouton.setAttribute("aria-label", fixnowT(marche ? "Mettre " + quoi + " en pause" : "Lire " + quoi));
   }
 
   /* ---------- Relief : le téléphone du haut de page et celui de la démo suivent le curseur dans toute leur section ---------- */
@@ -24,7 +24,7 @@
     var page = $("main.accueil");
     function dessiner() { page.classList.add("entier"); }
     if (location.hash.length > 1) dessiner();
-    document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest('a[href^="#"], a[href^="/#"]')) dessiner(); }, true);
+    document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest('a[href^="#"], a[href^="' + location.pathname + '#"]')) dessiner(); }, true);
     addEventListener("popstate", function () { if (location.hash.length > 1) dessiner(); });
   })();
 
@@ -80,7 +80,7 @@
       });
       bouton.classList.add("is-swapping");
       clearTimeout(echange);
-      echange = setTimeout(function () { bouton.textContent = "Rechercher " + cartes[actif].dataset.pro; bouton.classList.remove("is-swapping"); }, 180);
+      echange = setTimeout(function () { bouton.textContent = fixnowT("Rechercher") + " " + cartes[actif].dataset.pro; bouton.classList.remove("is-swapping"); }, 180);
     }
     function relancer() {
       clearInterval(minuteur);
@@ -95,7 +95,7 @@
     pause.hidden = false;
     pause.addEventListener("click", function () {
       arrete = section.classList.toggle("en-pause");
-      pause.setAttribute("aria-label", arrete ? "Relancer le téléphone" : "Mettre le téléphone en pause");
+      pause.setAttribute("aria-label", fixnowT(arrete ? "Relancer le téléphone" : "Mettre le téléphone en pause"));
       if (arrete) carte.pause(); else if (jouer) { if (!carte.src) carte.src = carte.dataset.src; jouer(); }
       relancer();
     });
@@ -124,7 +124,7 @@
     bouton.hidden = false;
     bouton.addEventListener("click", function () {
       pause = !pause;
-      section.classList.toggle("en-pause", pause); bouton.setAttribute("aria-label", pause ? "Relancer les icônes" : "Mettre les icônes en pause");
+      section.classList.toggle("en-pause", pause); bouton.setAttribute("aria-label", fixnowT(pause ? "Relancer les icônes" : "Mettre les icônes en pause"));
       regler();
     });
     document.addEventListener("visibilitychange", regler);
@@ -211,12 +211,12 @@
       // Changement net : les mouvements en cours se terminent tout de suite, seul le doigt garde son arrivée pendant la boucle
       mouvements(function (a, duree, sansFin) { if (!sansFin && (entier || !a.effect.target.classList.contains("e-doigt"))) a.finish(); });
       regler();
-      etat.textContent = "Étape " + (i + 1) + " sur 3 affichée";
+      etat.textContent = fixnowT("Étape [n] sur 3 affichée").replace("[n]", i + 1);
     }
     if (CALME) { t = COMPLET[1]; dessiner(); return; } // pas de boucle : un clic montre l'image fixe de l'étape
     bouton.addEventListener("click", function () {
       pause = !pause; manuel = true;
-      demo.classList.toggle("en-pause", pause); bouton.setAttribute("aria-label", pause ? "Relancer la démo" : "Mettre la démo en pause");
+      demo.classList.toggle("en-pause", pause); bouton.setAttribute("aria-label", fixnowT(pause ? "Relancer la démo" : "Mettre la démo en pause"));
       regler();
     });
     document.addEventListener("visibilitychange", regler);
@@ -233,8 +233,7 @@
   /* ---------- Recherche de métier, à partir des cartes de la section Services ---------- */
   (function () {
     var form = $("#trouver"), champ = $("#trouver-q"), liste = $("#trouver-liste"), etat = $("#trouver-etat"), actif = -1;
-    var VIDES = "de du des un une le la les et est ma mon mes ne pas plus au aux qui en ai je il ma chez pour a l d j m n c s".split(" ");
-    function simple(x) { return x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim(); }
+    var VIDES = (FIXNOW_TEXTES.vides || "de du des un une le la les et est ma mon mes ne pas plus au aux qui en ai je il ma chez pour a l d j m n c s").split(" "), simple = fixnowSimple;
     var metiers = $$("#services .tile").map(function (li) {
       return { li: li, nom: $("a", li).textContent, url: $("a", li).getAttribute("href"), bientot: li.classList.contains("tile-bientot"),
                exemples: $("p", li).textContent, mots: simple(li.dataset.mots).split(" ") };
@@ -268,15 +267,15 @@
         li.id = "metier-" + i; li.setAttribute("role", "option"); li.setAttribute("aria-selected", "false");
         a.href = m.url; a.tabIndex = -1; b.textContent = m.nom; s.textContent = m.exemples;
         a.appendChild($("svg", m.li).cloneNode(true)); txt.appendChild(b);
-        if (m.bientot) { var t = document.createElement("i"); t.className = "bientot"; t.textContent = "Bientôt"; txt.appendChild(t); }
+        if (m.bientot) { var t = document.createElement("i"); t.className = "bientot"; t.textContent = fixnowT("Bientôt"); txt.appendChild(t); }
         txt.appendChild(s); a.appendChild(txt); li.appendChild(a); liste.appendChild(li);
       });
       if (!r.length) {
         var vide = document.createElement("li"); vide.className = "trouver-vide"; vide.setAttribute("role", "option"); vide.setAttribute("aria-disabled", "true");
-        vide.textContent = "Aucun métier trouvé avec ces mots. Essayez un mot plus simple, ou choisissez dans les services plus haut.";
+        vide.textContent = fixnowT("Aucun métier trouvé avec ces mots. Essayez un mot plus simple, ou choisissez dans les services plus haut.");
         liste.appendChild(vide);
       }
-      etat.textContent = r.length ? r.length + (r.length > 1 ? " métiers proposés : " : " métier proposé : ") + r.map(function (m) { return m.nom + (m.bientot ? ", bientôt disponible" : ""); }).join(", ") : vide.textContent;
+      etat.textContent = r.length ? fixnowT(r.length > 1 ? "[n] métiers proposés : " : "[n] métier proposé : ").replace("[n]", r.length) + r.map(function (m) { return m.nom + (m.bientot ? fixnowT(", bientôt disponible") : ""); }).join(fixnowT(", ")) : vide.textContent;
       liste.hidden = false; champ.setAttribute("aria-expanded", "true");
     }
     champ.addEventListener("input", montrer);
@@ -339,7 +338,7 @@
     }
     function tracer(ici, a, o, flotte) {
       cartes.forEach(function (c, i) {
-        var s = i % 2 ? 1 : -1, bas = i > 1, r = M.cartes[i], y = r.y + flotte[i], d, z = M.w * .045, q, p;
+        var s = (i % 2 ? 1 : -1) * fixnowSens, bas = i > 1, r = M.cartes[i], y = r.y + flotte[i], d, z = M.w * .045, q, p;
         if (large.matches) {
           if (bas) { q = M.rail; d = [voir(0, M.jy + M.rayon, z, ici, a, o), voir(0, q, 0, ici, a, o)]; }
           else { q = M.jy; d = [voir(s * M.rayon, q, z, ici, a, o)]; }
@@ -398,7 +397,7 @@
     if (!window.fixnowGains) return; // gains.js n'a pas chargé : l'exemple reste affiché
     function calculer() {
       var g = fixnowGains(+prix.value, +nombre.value, +form.dataset.commission);
-      $("#g-prix-vu").textContent = prix.value; prix.setAttribute("aria-valuetext", prix.value + " DH");
+      $("#g-prix-vu").textContent = prix.value; prix.setAttribute("aria-valuetext", prix.value + " " + fixnowT("DH"));
       $("#g-nombre-vu").textContent = nombre.value;
       [prix, nombre].forEach(function (c) { c.style.setProperty("--p", (c.value - c.min) / (c.max - c.min) * 100 + "%"); });
       $("#g-net").textContent = $("#g-net-barre").textContent = fixnowDH(g.net);
@@ -469,7 +468,7 @@
     liste.addEventListener("focus", function () { if (liste.matches(":focus-visible")) { arreter(); montrer(0); } });
     liste.addEventListener("blur", function () { if (!auto) partir(); });
     liste.addEventListener("keydown", function (e) {
-      var n = lieux.length, i = { ArrowRight: actif + 1, ArrowDown: actif + 1, ArrowLeft: actif - 1, ArrowUp: actif - 1, Home: 0, End: n - 1 }[e.key];
+      var n = lieux.length, i = { ArrowRight: actif + 1, ArrowDown: actif + 1, ArrowLeft: actif - 1, ArrowUp: actif - 1, Home: 0, End: n - 1 }[fixnowFleche(e.key)];
       if (i === undefined) return;
       e.preventDefault(); arreter(); montrer((i + n) % n);
     });

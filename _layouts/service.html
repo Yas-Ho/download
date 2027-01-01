@@ -10,33 +10,34 @@
 # Données structurées : jsonld/service.html (service.name, service.type, service.description, service.areas).
 layout: base
 ---
+{%- include langue/textes.html -%}
   <!-- HERO -->
   <section class="hero hero-page metier-hero" id="top" aria-labelledby="hero-title">
     <div class="wrap hero-inner">
       <div class="hero-copy">
-        <nav class="crumbs" aria-label="Fil d'Ariane">
+        <nav class="crumbs" aria-label="{{ T.service.fil_d_ariane }}">
           <ol>
-            <li><a href="/">Accueil</a></li>
+            <li><a href="{{ U["/"] | default: "/" }}">{{ T.service.accueil }}</a></li>
             <li aria-current="page">{{ page.breadcrumb }}</li>
           </ol>
         </nav>
-        <span class="pill"><span class="pill-dot" aria-hidden="true"></span>Casablanca et Bouskoura • iOS & Android</span>
+        <span class="pill"><span class="pill-dot" aria-hidden="true"></span>{{ T.service.casablanca_et_bouskoura_ios_android }}</span>
         <h1 id="hero-title">{{ page.h1 }}</h1>
         <p class="hero-sub">{{ page.intro }}</p>
 
         <div class="stores" id="telecharger">
-          <a class="store store-ios" data-store="ios" href="https://apps.apple.com/ma/app/fixnow/id6761471898?l=fr-FR" rel="noopener">
+          <a class="store store-ios" data-store="ios" href="{{ T.mots.app_store }}" rel="noopener">
             <svg aria-hidden="true"><use href="#i-apple"/></svg>
-            <span><small>Télécharger dans</small><strong>l'App Store</strong></span>
+            <span><small>{{ T.service.telecharger_dans }}</small><strong>{{ T.service.l_app_store }}</strong></span>
           </a>
-          <a class="store store-android" data-store="android" href="https://play.google.com/store/apps/details?id=com.houmane.fixnow" rel="noopener">
+          <a class="store store-android" data-store="android" href="{{ T.mots.google_play }}" rel="noopener">
             <svg aria-hidden="true"><use href="#i-play"/></svg>
-            <span><small>DISPONIBLE SUR</small><strong>Google Play</strong></span>
+            <span><small>{{ T.service.disponible_sur }}</small><strong>{{ T.service.google_play }}</strong></span>
           </a>
         </div>
-        <a class="direct" href="/download/">
+        <a class="direct" href="{{ U["/download/"] | default: "/download/" }}">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>
-          Télécharger pour mon téléphone
+          {{ T.service.telecharger_pour_mon_telephone }}
         </a>
       </div>
 {% include metier-3d.html %}
@@ -47,8 +48,8 @@ layout: base
   <section class="section" id="fonctionnement" aria-labelledby="steps-title">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="steps-title">Comment ça marche sur FixNow</h2>
-        <p>Trois étapes, sans appel ni devis à rallonge</p>
+        <h2 id="steps-title">{{ T.service.comment_ca_marche_sur_fixnow }}</h2>
+        <p>{{ T.service.trois_etapes_sans_appel_ni_devis_a }}</p>
       </div>
       <ol class="steps">
 {%- for step in page.steps %}
@@ -67,34 +68,34 @@ layout: base
   <section class="section steps-section" id="reperes" aria-labelledby="reperes-title">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="reperes-title">Avant de faire votre demande</h2>
+        <h2 id="reperes-title">{{ T.service.avant_de_faire_votre_demande }}</h2>
       </div>
       <ul class="cards cards-2">
         <li class="card">
-          <h3>Délai</h3>
-{%- if page.delay == "urgent" %}
-          <p class="card-fact">En général en moins d'une heure</p>
-          <p>C'est le délai d'arrivée avec «&nbsp;Maintenant&nbsp;». Avec «&nbsp;Plus tard&nbsp;», {{ page.trade.a_pro }} vient au jour et à l'heure de votre choix</p>
+          <h3>{{ T.service.delai }}</h3>
+{%- if modele.delay == "urgent" %}
+          <p class="card-fact">{{ T.service.en_general_en_moins_d_une_heure }}</p>
+          <p>{{ T.service.c_est_le_delai_d_arrivee_avec | replace: "[a_pro]", page.trade.a_pro }}</p>
 {%- else %}
-          <p class="card-fact">Au jour et à l'heure de votre choix</p>
-          <p>Choisissez votre moment avec «&nbsp;Plus tard&nbsp;». Avec «&nbsp;Maintenant&nbsp;», {{ page.trade.a_pro }} arrive en général en moins d'une heure</p>
+          <p class="card-fact">{{ T.service.au_jour_et_a_l_heure_de }}</p>
+          <p>{{ T.service.choisissez_votre_moment_avec_plus_tard_avec | replace: "[a_pro]", page.trade.a_pro }}</p>
 {%- endif %}
         </li>
         <li class="card">
-          <h3>Vérification</h3>
-          <p class="card-fact">Quatre contrôles avant l'activation</p>
-          <p>Carte nationale, casier judiciaire, selfie avec la carte et vérification en direct : nous contrôlons tout avant d'activer le profil {{ page.trade.of_pro }}</p>
-          <p class="read-also">En savoir plus sur <a href="/securite/">la sécurité avec FixNow</a></p>
+          <h3>{{ T.service.verification }}</h3>
+          <p class="card-fact">{{ T.service.quatre_controles_avant_l_activation }}</p>
+          <p>{{ T.service.carte_nationale_casier_judiciaire_selfie_avec_la | replace: "[of_pro]", page.trade.of_pro }}</p>
+          <p class="read-also">{{ T.service.en_savoir_plus_sur_la_securite_avec }}</p>
         </li>
         <li class="card">
-          <h3>Paiement</h3>
-          <p class="card-fact">En espèces, après le travail</p>
-          <p>Vous payez directement {{ page.trade.the_pro }}, une fois le travail terminé, au prix de l'offre que vous avez acceptée</p>
+          <h3>{{ T.service.paiement }}</h3>
+          <p class="card-fact">{{ T.service.en_especes_apres_le_travail }}</p>
+          <p>{{ T.service.vous_payez_directement_the_pro_une_fois | replace: "[the_pro]", page.trade.the_pro }}</p>
         </li>
         <li class="card">
-          <h3>Annulation</h3>
-          <p class="card-fact">Gratuite à tout moment</p>
-          <p>FixNow ne facture aucun frais. En cas d'empêchement, prévenez {{ page.trade.the_pro }} au plus tôt par le chat</p>
+          <h3>{{ T.service.annulation }}</h3>
+          <p class="card-fact">{{ T.service.gratuite_a_tout_moment }}</p>
+          <p>{{ T.service.fixnow_ne_facture_aucun_frais_en_cas | replace: "[the_pro]", page.trade.the_pro }}</p>
         </li>
       </ul>
     </div>
@@ -115,9 +116,9 @@ layout: base
         </li>
 {%- endfor %}
       </ul>
-{%- assign guides_lies = site.pages | where: "service_url", page.url | sort: "order" %}
+{%- assign guides_lies = site.pages | where: "service_url", cle | sort: "order" %}
 {%- if guides_lies.size > 0 %}
-      <p class="read-also">Lire aussi : {% for guide in guides_lies %}{% if forloop.index > 1 %}{% if forloop.last %} et {% else %}, {% endif %}{% endif %}<a href="{{ guide.url }}">{{ guide.link_text }}</a>{% endfor %}</p>
+      <p class="read-also">{{ T.service.lire_aussi }}{% for guide in guides_lies %}{% assign gt = guide %}{% if U %}{% assign gt = site.pages | where: "url", U[guide.url] | first %}{% endif %}{% if forloop.index > 1 %}{% if forloop.last %} {{ T.mots.et }}{% else %}{{ T.mots.virgule }}{% endif %}{% endif %}<a href="{{ gt.url }}">{{ gt.link_text }}</a>{% endfor %}</p>
 {%- endif %}
     </div>
   </section>
@@ -127,25 +128,25 @@ layout: base
     {% include glow.html %}
     <div class="wrap pros-inner">
       <div>
-        <h2 id="prix-title">Le bon prix, grâce à la mise en concurrence</h2>
-        <p class="pros-lead">Sur FixNow, il n'y a pas de tarif imposé : ce sont les {{ page.trade.pros }} qui vous font une offre. Plusieurs pros proches de chez vous répondent à la même demande, vous comparez de vrais prix et vous choisissez</p>
+        <h2 id="prix-title">{{ T.service.le_bon_prix_grace_a_la_mise }}</h2>
+        <p class="pros-lead">{{ T.service.sur_fixnow_il_n_y_a_pas | replace: "[pros]", page.trade.pros }}</p>
       </div>
       <ul class="perks">
         <li class="perk">
           <span class="perk-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="16" r="3"/></svg></span>
-          <div><h3>Plusieurs offres pour une seule demande</h3><p>Vous décrivez {{ page.trade.need }} une fois, les {{ page.trade.pros }} disponibles autour de vous répondent avec leur prix</p></div>
+          <div><h3>{{ T.service.plusieurs_offres_pour_une_seule_demande }}</h3><p>{{ T.service.vous_decrivez_need_une_fois_les_pros | replace: "[need]", page.trade.need | replace: "[pros]", page.trade.pros }}</p></div>
         </li>
         <li class="perk">
           <span class="perk-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></span>
-          <div><h3>Comparez plus que le prix</h3><p>Chaque offre affiche le prix, la note {{ page.trade.of_pro }} et {% if page.delay == "urgent" %}son délai d'arrivée{% else %}sa disponibilité{% endif %}</p></div>
+          <div><h3>{{ T.service.comparez_plus_que_le_prix }}</h3><p>{% if modele.delay == "urgent" %}{{ T.service.chaque_offre_affiche_le_delai | replace: "[of_pro]", page.trade.of_pro }}{% else %}{{ T.service.chaque_offre_affiche_la_disponibilite | replace: "[of_pro]", page.trade.of_pro }}{% endif %}</p></div>
         </li>
         <li class="perk">
           <span class="perk-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="8" cy="8" r="1.5"/></svg></span>
-          <div><h3>Une contre-offre si besoin</h3><p>Une offre vous semble trop élevée ? Faites une contre-offre {{ page.trade.to_pro }} de votre choix</p></div>
+          <div><h3>{{ T.service.une_contre_offre_si_besoin }}</h3><p>{{ T.service.une_offre_vous_semble_trop_elevee_faites | replace: "[to_pro]", page.trade.to_pro }}</p></div>
         </li>
         <li class="perk">
           <span class="perk-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M16 15h2"/><path d="M7 6V4.5h10V6"/></svg></span>
-          <div><h3>Un prix connu avant l'intervention</h3><p>Le prix est celui de l'offre que vous acceptez dans l'app : vous le connaissez avant l'arrivée {{ page.trade.of_pro }}</p></div>
+          <div><h3>{{ T.service.un_prix_connu_avant_l_intervention }}</h3><p>{{ T.service.le_prix_est_celui_de_l_offre | replace: "[of_pro]", page.trade.of_pro }}</p></div>
         </li>
       </ul>
     </div>
@@ -155,17 +156,17 @@ layout: base
   <section class="section" id="zone" aria-labelledby="zone-title">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="zone-title">Zone couverte</h2>
+        <h2 id="zone-title">{{ T.service.zone_couverte }}</h2>
       </div>
       <ul class="cards cards-2">
         <li class="card">
-          <h3>Villes</h3>
-          <p class="card-fact">Tout Casablanca et Bouskoura</p>
-          <p>Les {{ page.trade.pros }} disponibles autour de votre adresse reçoivent votre demande</p>
+          <h3>{{ T.service.villes }}</h3>
+          <p class="card-fact">{{ T.service.tout_casablanca_et_bouskoura }}</p>
+          <p>{{ T.service.les_pros_disponibles_autour_de_votre_adresse | replace: "[pros]", page.trade.pros }}</p>
         </li>
         <li class="card">
-          <h3>Quartiers</h3>
-          <p class="card-areas">Notamment : {{ site.data.zone.quartiers | join: ", " }}</p>
+          <h3>{{ T.service.quartiers }}</h3>
+          <p class="card-areas">{%- capture v_quartiers %}{% for q in site.data.zone.quartiers %}{{ X[q] | default: q }}{% unless forloop.last %}{{ T.mots.virgule }}{% endunless %}{% endfor %}{% endcapture -%}{{ T.service.notamment_quartiers | replace: "[quartiers]", v_quartiers }}</p>
         </li>
       </ul>
     </div>
@@ -178,12 +179,12 @@ layout: base
   <section class="section cta-band" aria-labelledby="cta-title">
     <div class="wrap">
       <h2 id="cta-title">{{ page.cta_title }}</h2>
-      <p>Téléchargez FixNow, décrivez votre besoin et recevez les offres des {{ page.trade.pros }} proches de chez vous</p>
+      <p>{{ T.service.telechargez_fixnow_decrivez_votre_besoin_et_rece | replace: "[pros]", page.trade.pros }}</p>
       <div class="cta-actions">
-        <a class="btn btn-ink btn-lg" href="/download/">Télécharger FixNow</a>
-        <a class="cta-link" href="/#services">Voir tous les services</a>
+        <a class="btn btn-ink btn-lg" href="{{ U["/download/"] | default: "/download/" }}">{{ T.service.telecharger_fixnow }}</a>
+        <a class="cta-link" href="{{ U["/"] | default: "/" }}#services">{{ T.service.voir_tous_les_services }}</a>
       </div>
-      <p class="cta-pro"><a href="/prestataires/">Vous êtes artisan ? Devenez prestataire</a></p>
+      <p class="cta-pro"><a href="{{ U["/prestataires/"] | default: "/prestataires/" }}">{{ T.service.vous_etes_artisan_devenez_prestataire }}</a></p>
     </div>
   </section>
 {% include metier-relief.html %}

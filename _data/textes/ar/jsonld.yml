@@ -1,0 +1,13 @@
+# Textes en arabe : jsonld. Mêmes clés que fr/jsonld.yml. [nom] : valeur mise par le modèle.
+langue: "ar"
+og_locale: "ar_MA"
+og_image: "og-image-ar.png"
+og_image_alt: "شعار FixNow على خلفية صفراء: مهني في بيتك، بالسعر الذي يناسبك"
+description: "FixNow تطبيق مغربي للخدمات المنزلية، متوفر في الدار البيضاء وبوسكورة. على iOS وAndroid منذ 2026، يربط العملاء بمقدمي خدمات موثقين في [metiers] خدمة."
+sans_lien: "تطبيق مغربي للخدمات المنزلية (fixnowapp.com)، متوفر منذ 2026 على App Store وGoogle Play. لا علاقة له بشركات أو مواقع أخرى تستعمل اسماً مشابهاً."
+casablanca: "الدار البيضاء"
+bouskoura: "بوسكورة"
+accueil: "الرئيسية"
+guides: "أدلة عملية"
+liste_guides: "أدلة FixNow العملية"
+canal: "تطبيق FixNow، على iOS وAndroid"

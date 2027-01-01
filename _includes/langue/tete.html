@@ -1,0 +1,40 @@
+{%- comment -%}
+  Dans <head>, avant les autres scripts : balises hreflang, textes du JavaScript et langue choisie par le visiteur.
+  alt_fr, alt_en, alt_ar (langue/textes.html) : la même page dans chaque langue. Ils sont vides si la page n'est qu'en français : rien n'est alors proposé.
+  FIXNOW_TEXTES : textes du JavaScript (_data/textes/<langue>/js.yml), vide en français. fixnowT("texte français") rend le texte de la page.
+  Le choix du visiteur (sélecteur ou barre) est gardé sur son appareil : les visites suivantes ouvrent la même page dans sa langue. Sans choix, aucune redirection.
+  Sélecteur ouvert dans un nouvel onglet : on vient de la même page dans une autre langue, c'est un nouveau choix.
+  CGU et Confidentialité : aller lire la version française, qui fait foi, ne change pas la langue choisie.
+  Lien du sélecteur : la section affichée (#faq…) est gardée d'une langue à l'autre.
+{%- endcomment -%}
+{%- if alt_fr %}
+{%- unless page.noindex %}
+<link rel="alternate" hreflang="fr" href="{{ site.url }}{{ alt_fr }}">{% if alt_en %}
+<link rel="alternate" hreflang="en" href="{{ site.url }}{{ alt_en }}">{% endif %}{% if alt_ar %}
+<link rel="alternate" hreflang="ar" href="{{ site.url }}{{ alt_ar }}">{% endif %}{% if alt_en %}
+<link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ alt_en }}">{% endif %}
+{%- endunless %}
+{%- endif %}
+<script>
+var FIXNOW_LANGUE = "{{ L }}", FIXNOW_TEXTES = {% if T.js %}{{ T.js | jsonify }}{% else %}{}{% endif %};
+var FIXNOW_PAGES = { {% if alt_fr %}fr: "{{ alt_fr }}"{% if alt_en %}, en: "{{ alt_en }}"{% endif %}{% if alt_ar %}, ar: "{{ alt_ar }}"{% endif %}{% endif %} };
+function fixnowT(t) { return FIXNOW_TEXTES[t] || t; }
+function fixnowMemoire(cle, valeur) {
+  try { if (valeur === undefined) return localStorage.getItem(cle); localStorage.setItem(cle, valeur); } catch (e) {}
+  return null;
+}
+(function () {
+  var choix = fixnowMemoire("fixnow-langue"), page = FIXNOW_PAGES[choix];
+  if (page && choix !== FIXNOW_LANGUE && !/[?&]store=/.test(location.search)) {
+    var avant = document.referrer.indexOf(location.origin + "/") ? "" : document.referrer.slice(location.origin.length).split(/[?#]/)[0];
+    for (var l in FIXNOW_PAGES) if (avant && avant === FIXNOW_PAGES[l] && l !== FIXNOW_LANGUE) page = "";
+    if (page) location.replace(page + location.search + location.hash);{% unless cle == "/cgu/" or cle == "/confidentialite/" %} else fixnowMemoire("fixnow-langue", FIXNOW_LANGUE);{% endunless %}
+  }
+  document.addEventListener("click", function (e) {
+    var lien = e.target.closest && e.target.closest("a[data-langue]");
+    if (!lien) return;
+    fixnowMemoire("fixnow-langue", lien.getAttribute("data-langue"));
+    if (location.hash) lien.hash = location.hash;
+  }, true);
+})();
+</script>

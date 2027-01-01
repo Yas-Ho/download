@@ -2,7 +2,7 @@
 layout: base
 refonte: true
 style: aide
-script: "aide.js?v=4"
+script: "aide.js?v=5"
 title: "Aide : demande, offres, paiement | FixNow"
 description: "Une question sur FixNow ? Trouvez la réponse sur votre demande, les offres, le paiement, l'annulation ou votre compte, ou écrivez à notre équipe."
 jsonld: jsonld/webpage.html
@@ -109,84 +109,5 @@ faq:
     a: "L'application et l'inscription sont gratuites, et la commission est de 9 % sur le prix du service, pas sur le matériel. Vous recevez 1 000 DH de crédit, utilisable une seule fois, qui paie d'abord cette commission."
     mots: "commission frais gratuit"
 ---
-  <!-- EN-TÊTE : la recherche et le point d'interrogation en relief. Les résultats s'ouvrent sous le champ, par-dessus le visuel (assets/js/aide.js) -->
-  <section class="hero hero-page aide-hero" id="top" aria-labelledby="hero-title">
-    <div class="wrap hero-inner">
-      <div class="hero-copy">
-        <nav class="crumbs" aria-label="Fil d'Ariane">
-          <ol>
-            <li><a href="/">Accueil</a></li>
-            <li aria-current="page">Aide</li>
-          </ol>
-        </nav>
-        <h1 id="hero-title">Comment <span class="lie">pouvons-nous</span> vous aider ?</h1>
-        <p class="hero-sub">FixNow est une application marocaine de services à domicile, disponible à Casablanca et Bouskoura.</p>
-        <noscript><style>.recherche { display: none; }</style></noscript>
-        <form class="recherche" id="aide-recherche" role="search">
-          <label class="invisible" for="aide-q">Rechercher dans l'aide</label>
-          <div class="recherche-champ">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
-            <input id="aide-q" type="text" placeholder="Prix, annuler, reçu…" autocomplete="off" enterkeyhint="search" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="aide-resultats">
-            <ul class="resultats" id="aide-resultats" role="listbox" aria-label="Réponses trouvées" hidden></ul>
-          </div>
-          <p class="recherche-mots">{% assign mots = "Prix,Annuler,Reçu,Paiement,Compte" | split: "," %}{% for m in mots %}<button type="button">{{ m }}</button> {% endfor %}</p>
-          <p class="invisible" id="aide-etat" role="status"></p>
-        </form>
-      </div>
-      {% include interrogation.html %}
-    </div>
-  </section>
-
-  <!-- LES 6 THÈMES : des cartes, les questions du thème et l'écran qui correspond. Avant tout clic, ils défilent seuls (assets/js/aide.js). Sans JavaScript : toutes les questions, en liste -->
-  <section class="section aide-corps" id="faq" aria-label="Questions par thème">
-    <div class="wrap aide" id="aide-carte">
-      <nav class="themes" id="themes" aria-label="Thèmes">
-{%- for t in page.themes %}
-        <a class="theme-carte" href="#{{ t.nom | slugify: "latin" }}"><svg viewBox="0 0 24 24" aria-hidden="true">{{ t.icone }}</svg><span>{{ t.nom }}</span></a>
-{%- endfor %}
-      </nav>
-      <button type="button" class="visite-pause aide-pause" aria-label="Mettre la démonstration en pause" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p-pause" d="M9 6v12M15 6v12"/><path class="p-lecture" d="M8.5 5.5v13l10-6.500z"/></svg></button>
-      <div class="aide-questions">
-{%- for t in page.themes %}
-{%- assign i = forloop.index %}
-        <section class="aide-theme" id="{{ t.nom | slugify: "latin" }}" aria-labelledby="t-{{ i }}">
-          <h2 id="t-{{ i }}">{{ t.nom }}</h2>
-{%- assign questions = page.faq | where: "theme", t.nom %}
-{%- for item in questions %}
-          <details class="aide-item" id="q-{{ item.q | slugify: "latin" }}" name="aide-{{ i }}"{% if item.mots %} data-mots="{{ item.mots }}"{% endif %}{% if forloop.first %} open{% endif %}>
-            <summary>{{ item.q | escape }}<span class="plus" aria-hidden="true"></span></summary>
-            <div class="faq-body"><p>{{ item.a | escape }}</p>{% if item.lien %}<p class="suite"><a href="{{ item.lien }}">{{ item.texte }}</a></p>{% endif %}</div>
-          </details>
-{%- endfor %}
-        </section>
-{%- endfor %}
-      </div>
-      <template id="aide-tel">
-        <div class="aide-tel"><div class="trio solo"><div class="tel tel-relief">
-          <span class="tel-tranche" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-          <div class="phone" role="img"><div class="screen" aria-hidden="true"><div class="island"></div>
-{%- for t in page.themes %}
-            <div class="aide-ecran" data-alt="{{ t.alt | escape }}">
-{% if t.ecran == "demande" %}{% include screens/demande.html %}{% elsif t.ecran == "offres" %}{% include screens/offres.html %}{% elsif t.ecran == "historique" %}{% include screens/historique.html %}{% elsif t.ecran == "support" %}{% include screens/support.html %}{% elsif t.ecran == "compte" %}{% include screens/compte.html %}{% else %}{% include screens/pro-recue.html %}{% endif %}
-            </div>
-{%- endfor %}
-          </div></div>
-        </div></div><p class="secours-note mention-exemple">Exemple : noms, prix et notes fictifs</p></div>
-      </template>
-    </div>
-  </section>
-
-  <!-- ÉCRIRE À L'ÉQUIPE -->
-  <section class="section cta-band aide-fin" aria-labelledby="ecrire-title">
-    <div class="wrap">
-      <div>
-        <h2 id="ecrire-title">Vous ne trouvez pas votre réponse ?</h2>
-        <p>Dans l'app, ouvrez «&nbsp;Aide&nbsp;» pour parler à l'équipe. Ou écrivez-nous : nous répondons en général en moins de {{ site.data.chiffres.support_minutes }} minutes.</p>
-        <div class="cta-actions">
-          <a class="btn btn-ink btn-lg" href="mailto:equipe.fixnow@gmail.com">Écrire à l'équipe</a>
-          <a class="cta-link" href="/contact/">Tous nos contacts</a>
-        </div>
-      </div>
-{%- include bulles.html %}
-    </div>
-  </section>
+{%- include langue/textes.html -%}
+{% include pages/aide.html %}

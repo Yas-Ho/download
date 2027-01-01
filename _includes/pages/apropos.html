@@ -1,0 +1,162 @@
+{%- assign c = site.data.chiffres %}{% assign ex = c.exemple %}{% assign choisi = ex.offres | where: "id", ex.choisi | first %}{% assign bientot = site.data.metiers | where: "bientot", true %}{% assign besoin = X[ex.besoin] | default: ex.besoin %}{% assign choisi_nom = X[choisi.nom] | default: choisi.nom %}{% assign choisi_note = X[choisi.note] | default: choisi.note %}{% assign artisan = X[ex.artisan] | default: ex.artisan | downcase %}{% capture offres_lues %}{% for o in ex.offres %}{{ X[o.nom] | default: o.nom }} {{ o.prix }} {{ T.mots.dh }}{% unless forloop.last %}{{ T.mots.virgule }}{% endunless %}{% endfor %}{% endcapture %}
+  <!-- EN-TÊTE : le logo en relief suit le curseur (fixnowRelief, assets/js/refonte.js) -->
+  <section class="hero hero-page ap-hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <nav class="crumbs" aria-label="{{ T.apropos.fil_d_ariane }}">
+          <ol>
+            <li><a href="{{ U["/"] | default: "/" }}">{{ T.apropos.accueil }}</a></li>
+            <li aria-current="page">{{ page.breadcrumb }}</li>
+          </ol>
+        </nav>
+        <h1 id="hero-title">{{ page.h1 }}</h1>
+        <p class="hero-sub">{{ page.intro }}</p>
+      </div>
+      <div class="ap-logo" id="logo-3d" aria-hidden="true"><span class="garde-halo"></span><span class="halo-fondu"><i></i></span><div class="coeur"><div class="coeur-bloc"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span><svg><use href="#fx-mark"/></svg></span></div></div></div>
+      <dl class="ap-chiffres">
+        <div><dt>{{ T.apropos.prestataires_valides_decembre_2026 }}</dt><dd>+{{ c.prestataires }}</dd></div>
+        <div><dt>{{ T.apropos.metiers }}</dt><dd>{{ site.data.metiers.size | minus: bientot.size }}</dd></div>
+        <div><dt>{{ T.apropos.d_arrivee_en_general }}</dt><dd>{{ T.apropos.moins_de_arrivee_heures_h | replace: "[arrivee_heures]", c.arrivee_heures }}</dd></div>
+        <div><dt>{{ T.apropos.de_reponse_en_general }}</dt><dd>{{ T.apropos.moins_de_support_minutes_min | replace: "[support_minutes]", c.support_minutes }}</dd></div>
+      </dl>
+      <p class="ap-date">{{ T.apropos.derniere_mise_a_jour }} {% include maj.html %}</p>
+    </div>
+  </section>
+
+  <!-- FIXNOW ET SA MISSION : les réponses en désordre deviennent une demande, puis trois offres. Joue une fois, finit sur les offres -->
+  <section class="section" aria-label="{{ T.apropos.fixnow_et_sa_mission }}">
+    <div class="wrap ap-mission">
+      <div class="ap-textes">
+        <h2>{{ T.apropos.qu_est_ce_que_fixnow }}</h2>
+        <p>{{ T.apropos.fixnow_est_une_application_mobile_de_services }}</p>
+        <p>{{ T.apropos.en_decembre_2026_fixnow_compte_plus_de | replace: "[prestataires]", c.prestataires | replace: "[telechargements]", c.telechargements }}</p>
+        <h2>{{ T.apropos.notre_mission }}</h2>
+        <p>{{ T.apropos.trouver_un_pro_de_confiance_ne_devrait }}</p>
+        <div class="secours-note mention-exemple">{{ T.apropos.exemple_noms_prix_et_notes_fictifs }}</div>
+      </div>
+      <div class="ap-scene" id="mission" role="img" aria-label="{{ T.apropos.scene_alt | replace: "[besoin]", besoin | replace: "[offres]", offres_lues }}">
+        <div class="scene-corps" aria-hidden="true">
+          <p class="gris gris-1"><svg viewBox="0 0 24 24"><path d="M6 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4 5.7a2 2 0 0 1 2-2.2zM15.5 4l5 5M20.5 4l-5 5"/></svg>{{ T.apropos.appel_sans_reponse }}</p>
+          <p class="gris gris-2"><svg viewBox="0 0 24 24"><path d="M6 3h8.5L19 7.5V21H6zM9.5 12h6M9.5 16h4"/></svg>{{ T.apropos.devis_a_venir }}</p>
+          <p class="gris gris-3"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>{{ T.apropos.rappelez_demain }}</p>
+          <p class="une"><img src="/assets/img/fuite-lavabo.svg" alt="" width="160" height="160"><span>{{ T.apropos.besoin_une_seule_demande | replace: "[besoin]", besoin }}</span></p>
+          <ul class="trois">
+{%- for o in ex.offres %}
+            <li><img src="/assets/img/visage-{{ o.id }}.webp" alt="" width="144" height="144" loading="lazy"><span><b>{{ X[o.nom] | default: o.nom }}</b><small><svg viewBox="0 0 24 24"><path d="{{ c.etoile }}"/></svg>{{ X[o.note] | default: o.note }}</small></span><span class="trois-prix"><b>{{ T.apropos.prix_dh | replace: "[prix]", o.prix }}</b><small>{{ T.apropos.minutes_min | replace: "[minutes]", o.minutes }}</small></span></li>
+{%- endfor %}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMENT ÇA MARCHE : quatre étapes reliées, avec un morceau de l'app -->
+  <section class="section ap-etapes" id="etapes" aria-labelledby="etapes-title">
+    <div class="wrap">
+      <h2 id="etapes-title">{{ T.apropos.comment_ca_marche }}</h2>
+      <ol class="ap-fil">
+        <li>
+          <div class="morceau" aria-hidden="true"><div class="m-demande"><img src="/assets/img/fuite-lavabo.svg" alt="" width="160" height="160" loading="lazy"><b>{{ X[ex.besoin] | default: ex.besoin }}</b><p><i><svg viewBox="0 0 24 24"><path d="M9 4 7.5 6H4v13h16V6h-3.5L15 4z"/><circle cx="12" cy="12.3" r="3.4"/></svg></i><i><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></i></p></div></div>
+          <p>{{ T.apropos.vous_decrivez_votre_besoin_dans_l_application }}</p>
+        </li>
+        <li>
+          <div class="morceau" aria-hidden="true"><ul class="m-offres">{% for o in ex.offres %}<li><img src="/assets/img/visage-{{ o.id }}.webp" alt="" width="144" height="144" loading="lazy"><span>{{ X[o.nom] | default: o.nom }}</span><b>{{ T.apropos.prix_dh | replace: "[prix]", o.prix }}</b></li>{% endfor %}</ul></div>
+          <p>{{ T.apropos.vous_recevez_plusieurs_offres_chiffrees_de_prest }}</p>
+        </li>
+        <li>
+          <div class="morceau" aria-hidden="true"><div class="m-choix"><p><img src="/assets/img/visage-{{ choisi.id }}.webp" alt="" width="144" height="144" loading="lazy"><span><b>{{ X[choisi.nom] | default: choisi.nom }}</b><small><svg viewBox="0 0 24 24"><path d="{{ c.etoile }}"/></svg>{{ X[choisi.note] | default: choisi.note }}</small></span><span class="trois-prix"><b>{{ T.apropos.prix_dh | replace: "[prix]", choisi.prix }}</b><small>{{ T.apropos.minutes_min | replace: "[minutes]", choisi.minutes }}</small></span></p><u>{{ T.apropos.rejeter }}</u><u class="ap-oui">{{ T.apropos.accepter }}</u></div></div>
+          <p>{{ T.apropos.vous_comparez_les_offres_prix_note_delai }}</p>
+        </li>
+        <li>
+          <div class="morceau" aria-hidden="true"><div class="m-fin"><span class="m-visage"><img src="/assets/img/visage-{{ choisi.id }}.webp" alt="" width="144" height="144" loading="lazy"><i><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i></span><b>{{ T.apropos.service_termine }}</b><span class="m-etoiles">{% for e in (1..5) %}<svg viewBox="0 0 24 24"><path d="{{ c.etoile }}"/></svg>{% endfor %}</span></div></div>
+          <p>{{ T.apropos.le_prestataire_intervient_vous_le_payez_en }}</p>
+        </li>
+      </ol>
+      <p class="secours-note mention-exemple mention-etapes">{{ T.apropos.exemple_noms_prix_et_notes_fictifs }}</p>
+      <p class="ap-lien"><a class="cta-link" href="{{ U["/clients/"] | default: "/clients/" }}">{{ T.apropos.voir_le_parcours_en_images }}</a></p>
+    </div>
+  </section>
+
+  <!-- DES PRESTATAIRES VÉRIFIÉS : les quatre contrôles se cochent, puis « Profil vérifié ». Joue une fois -->
+  <section class="section lueur on-dark" aria-labelledby="verif-title">
+    {% include glow.html %}
+    <div class="wrap ap-verif">
+      <div>
+        <h2 id="verif-title">{{ T.apropos.des_prestataires_verifies }}</h2>
+        <p class="lueur-lead">{{ T.apropos.chaque_prestataire_envoie_sa_carte_nationale_son }}</p>
+        <p class="lueur-lead mention-exemple">{{ T.apropos.exemple_profil_et_note_fictifs }}</p>
+        <a class="cta-link" href="{{ U["/securite/"] | default: "/securite/" }}">{{ T.apropos.voir_la_page_securite }}</a>
+      </div>
+      <div class="fiche" id="verif" role="img" aria-label="{{ T.apropos.profil_de_nom_artisan_note_note_carte | replace: "[nom]", choisi_nom | replace: "[artisan]", artisan | replace: "[note]", choisi_note }}">
+        <div class="fiche-tete" aria-hidden="true"><img src="/assets/img/visage-{{ choisi.id }}-grand.webp" alt="" width="360" height="360" loading="lazy"><p><b>{{ X[choisi.nom] | default: choisi.nom }}</b>{{ X[ex.artisan] | default: ex.artisan }}<span><svg viewBox="0 0 24 24"><path d="{{ c.etoile }}"/></svg>{{ X[choisi.note] | default: choisi.note }}</span></p></div>
+        <ul class="fiche-controles" aria-hidden="true">{% for k in T.apropos.controles %}<li style="--d:{{ forloop.index0 | times: 0.45 | plus: 0.3 }}s"><i><svg viewBox="0 0 24 24"><path pathLength="24" d="m5 12.5 4.5 4.5L19 7.5"/></svg></i>{{ k }}</li>{% endfor %}</ul>
+        <p class="fiche-ok" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5 4.5 5.5v5.8c0 4.7 3.1 8.5 7.5 10.2 4.4-1.7 7.5-5.5 7.5-10.2V5.5z"/><path d="m8.5 12 2.5 2.5 4.8-5"/></svg>{{ T.apropos.profil_verifie }}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="metiers" aria-labelledby="metiers-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="metiers-title">{{ T.apropos.nos_metiers }}</h2>
+        <p>{{ T.apropos.choisissez_un_metier_pour_voir_les_besoins }}</p>
+      </div>
+      <ul class="grid">
+{% include service-tiles.html %}
+      </ul>
+    </div>
+  </section>
+
+  <!-- « Hay Mohammadi » passe au-dessus de son point, pour ne pas toucher « Sidi Moumen ». La carte de l'accueil garde son réglage (_data/zone.yml) -->
+  <!-- ZONE COUVERTE : les étiquettes allument le point du quartier sur la carte (assets/js/apropos.js). Sans JavaScript : de simples étiquettes -->
+  <section class="section ap-zone" id="zone" aria-labelledby="zone-title">
+    <div class="wrap zone-grille">
+      <div class="zone-texte">
+        <h2 id="zone-title">{{ T.apropos.zone_couverte }}</h2>
+        <p>{{ T.apropos.fixnow_est_disponible_a_casablanca_et_bouskoura }}</p>
+      </div>
+      <div class="zoom" id="zone-carte"><div class="zoom-plan">
+        <img src="/assets/img/carte-casablanca.webp" alt="{{ T.apropos.plan_de_casablanca_et_bouskoura_la_zone }}" width="1400" height="1223" loading="lazy">
+        <ul class="points" aria-hidden="true">
+{%- for q in site.data.zone.carte %}
+          <li class="lieu lieu-{% if q.nom == "Hay Mohammadi" %}h{% else %}{{ q.cote }}{% endif %}{% if q.cle %} lieu-cle{% endif %}{% if q.ville %} lieu-ville{% endif %}" style="left:{{ q.x }}%;top:{{ q.y }}%"><i></i><span>{{ X[q.nom] | default: q.nom }}</span></li>
+{%- endfor %}
+        </ul>
+        <div class="repere" aria-hidden="true" hidden><svg viewBox="0 0 24 24"><path d="M12 1.5a8 8 0 0 0-8 8C4 15.5 12 22.5 12 22.5s8-7 8-13a8 8 0 0 0-8-8z"/><circle cx="12" cy="9.5" r="3"/></svg></div>
+        <p class="bulle" aria-hidden="true" hidden><b></b>{{ T.apropos.couvert_par_fixnow }}</p>
+        <a class="plan-source" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">{{ T.apropos.openstreetmap }}</a>
+      </div></div>
+      <div class="zone-noms">
+        <p>{{ T.apropos.quartiers_couverts_notamment }}</p>
+        <ul class="quartiers">
+{%- for q in site.data.zone.quartiers %}
+          <li>{{ X[q] | default: q }}</li>
+{%- endfor %}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRESTATAIRES ET CONTACT -->
+  <section class="section ap-suite" aria-label="{{ T.apropos.devenir_prestataire_et_nous_contacter }}">
+    <div class="wrap duo-cartes">
+      <article class="ap-duo duo-pro">
+        <div class="duo-image" aria-hidden="true"><div class="d-demande">{% assign d = c.exemple_electricite.demandes[0] %}<p><i><svg><use href="#fx-mark"/></svg></i><span>{{ T.apropos.nouvelle_demande_de_service_demande_d_electricit }}</span></p><p class="d-besoin"><img src="/assets/img/prise-ampoule.svg" alt="" width="160" height="160" loading="lazy"><b>{{ X[d.besoin] | default: d.besoin }}</b></p><u>{{ T.apropos.faire_une_offre }}</u></div></div>
+        <p class="mention-exemple">{{ T.apropos.exemple_demande_fictive }}</p>
+        <h2>{{ T.apropos.vous_etes_artisan_ou_agence }}</h2>
+        <p>{{ T.apropos.artisans_independants_et_agences_de_services_uti }}</p>
+        <a class="btn btn-ink btn-lg" href="{{ U["/prestataires/"] | default: "/prestataires/" }}">{{ T.apropos.devenir_prestataire }}</a>
+      </article>
+      <article class="ap-duo duo-contact">
+        <div class="duo-image" aria-hidden="true"><ul class="d-chat"><li class="moi">{{ T.apropos.bonjour_je_peux_reserver_pour_demain }}</li><li>{{ T.apropos.bonjour_salma_oui_choisissez_plus_tard_dans }}</li></ul></div>
+        <p class="mention-exemple">{{ T.apropos.exemple_conversation_fictive }}</p>
+        <h2>{{ T.apropos.nous_contacter }}</h2>
+        <p>{{ T.apropos.une_question_une_suggestion_ou_un_probleme }}</p>
+        <p>{{ T.apropos.vous_pouvez_aussi_nous_suivre_et_nous }}</p>
+        <a class="btn btn-ink btn-lg" href="{{ U["/contact/"] | default: "/contact/" }}">{{ T.apropos.voir_tous_nos_contacts }}</a>
+      </article>
+    </div>
+  </section>
+
+{% include bloc-telecharger.html titre=T.apropos.telechargez_fixnow texte=T.apropos.l_application_est_gratuite_pour_les_clients %}
+  <script src="/assets/js/apropos.js?v=3" defer></script>

@@ -1,0 +1,46 @@
+  <!-- EN-TÊTE : comme page-hero.html, avec un livre ouvert en relief à la place du plan des rues. Styles : assets/css/guides.css -->
+  <section class="hero hero-page hero-text metier-hero guide-hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <nav class="crumbs" aria-label="{{ T.guides.fil_d_ariane }}">
+          <ol>
+            <li><a href="{{ U["/"] | default: "/" }}">{{ T.guides.accueil }}</a></li>
+            <li aria-current="page">{{ page.breadcrumb }}</li>
+          </ol>
+        </nav>
+        <h1 id="hero-title">{{ page.h1 }}</h1>
+        <p class="hero-sub">{{ page.intro }}</p>
+        <p class="updated">{{ T.guides.derniere_mise_a_jour }} {% include maj.html %}</p>
+      </div>
+{% include metier-3d.html livre=true %}
+    </div>
+  </section>
+
+  <!-- LISTE : icône du métier dans une tuile (icone_url du guide, _data/metiers.yml) -->
+  <section class="section guide-liste" id="guides" aria-label="{{ T.guides.liste_des_guides }}">
+    <div class="wrap">
+      <ul class="cards guide-cards">
+{%- assign guides = site.pages | where: "layout", "guide" | where_exp: "g", "g.langue == nil" | sort: "order" %}
+{%- for guide in guides %}{% assign metier = site.data.metiers | where: "url", guide.icone_url | first %}{% assign gt = guide %}{% if U %}{% assign gt = site.pages | where: "url", U[guide.url] | first %}{% endif %}{% if gt %}
+        <li class="card">
+          <span class="guide-icone" aria-hidden="true"><svg viewBox="0 0 24 24">{{ metier.icone }}</svg></span>
+          <h2><a class="card-link" href="{{ gt.url }}">{{ gt.h1 }}</a></h2>
+          <p>{{ gt.summary }}</p>
+          <p class="card-service">{{ T.guides.service_lie_service_name | replace: "[service_name]", gt.service_name }}</p>
+        </li>{% endif %}
+{%- endfor %}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section guide-pro" aria-labelledby="pro-title">
+    <div class="wrap">
+      <div class="guide-offre lueur on-dark">
+        {% include glow.html %}
+        <h2 id="pro-title">{{ T.guides.besoin_d_un_pro }}</h2>
+        <p>{{ T.guides.fixnow_est_une_application_marocaine_de_services }}</p>
+        <p>{{ T.guides.avec_maintenant_un_pro_arrive_en_general }}</p>
+      </div>
+    </div>
+  </section>
+{% include metier-relief.html %}

@@ -3,15 +3,15 @@
       <svg class="e-trajet" viewBox="0 0 411 700"><path d="M106 533 150 359 152 357 153 354 155 353 156 351 161 335 170 321 172 315 173 303 175 297 179 292 185 288 192 285 202 282 214 282 230 287 239 286 246 282 251 277 258 263 279 267 296 227 308 203 310 204 312 200"/></svg>
       <span class="e-moi" style="--ex:106;--ey:533"><svg viewBox="0 0 24 24"><path fill="#fff" d="m12 3 7 17-7-4-7 4z"/></svg></span>
       <span class="e-maison" style="--ex:312;--ey:200"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 3 3 10.5V21h6.5v-6h5v6H21V10.5z"/></svg></span>
-      <div class="p-notif p-ok"><span class="p-logo"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><p><b>Offre acceptée</b>{{ site.data.chiffres.exemple_electricite.prix }} DH, en espèces</p></div>
+      <div class="p-notif p-ok"><span class="p-logo"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><p>{{ T.ecrans.offre_acceptee_prix_dh_en_especes | replace: "[prix]", site.data.chiffres.exemple_electricite.prix }}</p></div>
       <div class="e-feuille e-suivi">
         <span class="e-prise"></span>
-        <p class="e-route"><b>En route vers le client</b><span>Le client suit votre trajet en direct</span></p>
-        <p class="e-min">{{ site.data.chiffres.exemple_electricite.minutes }} min</p>
+        <p class="e-route"><b>{{ T.ecrans.en_route_vers_le_client }}</b><span>{{ T.ecrans.le_client_suit_votre_trajet_en_direct }}</span></p>
+        <p class="e-min">{{ T.ecrans.minutes_min | replace: "[minutes]", site.data.chiffres.exemple_electricite.minutes }}</p>
         <span class="e-progres"><i></i></span>
         <div class="e-pro">
-          <span class="p-rond">S</span>
-          <p><span>Votre client</span><b>{{ site.data.chiffres.exemple_electricite.demandes[0].client }}</b></p>
+          <span class="p-rond">{{ T.ecrans.s }}</span>
+          <p><span>{{ T.ecrans.votre_client }}</span><b>{% assign client = site.data.chiffres.exemple_electricite.demandes[0].client %}{{ X[client] | default: client }}</b></p>
           <i class="e-rond"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm4 6.2a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8zm4 0a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8zm4 0a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8z"/></svg></i>
         </div>
         <span class="e-barre"></span>

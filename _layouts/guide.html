@@ -17,22 +17,23 @@
 # Données structurées : jsonld/guide.html (Article + BreadcrumbList + FAQPage).
 layout: base
 ---
+{%- include langue/textes.html -%}
   <!-- EN-TÊTE DU GUIDE : la réponse courte vient tout de suite -->
   <section class="hero hero-page hero-text metier-hero guide-hero" id="top" aria-labelledby="hero-title">
     <div class="wrap hero-inner">
       <div class="hero-copy">
-        <nav class="crumbs" aria-label="Fil d'Ariane">
+        <nav class="crumbs" aria-label="{{ T.guide.fil_d_ariane }}">
           <ol>
-            <li><a href="/">Accueil</a></li>
-            <li><a href="/guides/">Guides</a></li>
+            <li><a href="{{ U["/"] | default: "/" }}">{{ T.guide.accueil }}</a></li>
+            <li><a href="{{ U["/guides/"] | default: "/guides/" }}">{{ T.guide.guides }}</a></li>
             <li aria-current="page">{{ page.breadcrumb }}</li>
           </ol>
         </nav>
         <h1 id="hero-title">{{ page.h1 }}</h1>
         <p class="hero-sub">{{ page.intro }}</p>
-        <p class="updated">Dernière mise à jour : {% include maj.html %}</p>
+        <p class="updated">{{ T.guide.derniere_mise_a_jour }} {% include maj.html %}</p>
       </div>
-{% include metier-3d.html url=page.icone_url %}
+{% include metier-3d.html url=modele.icone_url %}
     </div>
   </section>
 
@@ -44,10 +45,10 @@ layout: base
         <p>{{ page.steps_intro }}</p>
       </div>
       <ol class="guide-steps">
-{%- for step in page.steps %}
-        <li{% if step.securite %} class="guide-securite"{% endif %}>
+{%- for step in page.steps %}{% assign securite = modele.steps[forloop.index0].securite %}
+        <li{% if securite %} class="guide-securite"{% endif %}>
           <h3>{{ step.t }}</h3>
-{%- if step.securite %}
+{%- if securite %}
           <svg class="guide-alerte" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.4M12 17.2v.01"/></svg>
 {%- endif %}
           <p>{{ step.p }}</p>
@@ -58,11 +59,11 @@ layout: base
   </section>
 
   <!-- ERREURS, QUAND APPELER UN PRO, ENCADRÉ FIXNOW -->
-  <section class="section guide-conseils" id="conseils" aria-label="Erreurs à éviter et quand appeler un pro">
+  <section class="section guide-conseils" id="conseils" aria-label="{{ T.guide.erreurs_a_eviter_et_quand_appeler_un }}">
     <div class="wrap">
       <div class="guide-duo">
         <div class="guide-carte guide-erreurs">
-          <h2>Les erreurs à éviter</h2>
+          <h2>{{ T.guide.les_erreurs_a_eviter }}</h2>
           <ul>
 {%- for item in page.mistakes %}
             <li>{{ item }}</li>
@@ -85,26 +86,26 @@ layout: base
 {%- if page.box_lead %}
         <p>{{ page.box_lead }}</p>
 {%- endif %}
-        <p>Sur FixNow, vous décrivez {{ page.need }} une fois dans l'app, avec une photo ou une note vocale si besoin. Plusieurs {{ page.pros }} vérifiés proches de chez vous vous envoient leur offre.</p>
+        <p>{{ T.guide.sur_fixnow_vous_decrivez_need_une_fois | replace: "[need]", page.need | replace: "[pros]", page.pros }}</p>
         <ul>
-          <li>Comparez les offres : prix, note et {% if page.delay == "urgent" %}délai d'arrivée{% else %}disponibilité{% endif %}.</li>
-          <li>Choisissez la meilleure, ou faites une contre-offre.</li>
-          <li>Payez {{ page.the_pro }} en espèces, une fois le travail terminé.</li>
-          <li>Avant d'activer un profil, nous contrôlons l'identité et le casier judiciaire : <a href="/securite/">voir tous les contrôles</a>.</li>
+          <li>{% if modele.delay == "urgent" %}{{ T.guide.comparez_les_offres_delai }}{% else %}{{ T.guide.comparez_les_offres_disponibilite }}{% endif %}</li>
+          <li>{{ T.guide.choisissez_la_meilleure_ou_faites_une_contre }}</li>
+          <li>{{ T.guide.payez_the_pro_en_especes_une_fois | replace: "[the_pro]", page.the_pro }}</li>
+          <li>{{ T.guide.avant_d_activer_un_profil_nous_controlons }}</li>
         </ul>
-        <p>{% if page.delay == "urgent" %}Avec «&nbsp;Maintenant&nbsp;», {{ page.the_pro }} arrive en général en moins d'une heure. Avec «&nbsp;Plus&nbsp;tard&nbsp;», vous choisissez le jour et l'heure.{% else %}Choisissez «&nbsp;Plus&nbsp;tard&nbsp;» pour fixer le jour et l'heure qui vous arrangent.{% if page.now_possible %} Avec «&nbsp;Maintenant&nbsp;», {{ page.the_pro }} arrive en général en moins d'une heure.{% endif %}{% endif %} FixNow est disponible à Casablanca et Bouskoura.</p>
+        <p>{% if modele.delay == "urgent" %}{{ T.guide.avec_maintenant_ou_plus_tard | replace: "[the_pro]", page.the_pro }}{% else %}{{ T.guide.choisissez_plus_tard }}{% if modele.now_possible %} {{ T.guide.avec_maintenant | replace: "[the_pro]", page.the_pro }}{% endif %}{% endif %} {{ T.guide.fixnow_est_disponible }}</p>
 {%- if page.box_note %}
         <p>{{ page.box_note }}</p>
 {%- endif %}
         <div class="cta-actions">
-          <a class="btn btn-yellow btn-lg" href="{{ page.service_url }}">{{ page.service_name }}</a>
-          <a class="cta-link" href="/download/">Télécharger FixNow</a>
+          <a class="btn btn-yellow btn-lg" href="{{ U[modele.service_url] | default: modele.service_url }}">{{ page.service_name }}</a>
+          <a class="cta-link" href="{{ U["/download/"] | default: "/download/" }}">{{ T.guide.telecharger_fixnow }}</a>
         </div>
       </aside>
 
       <div class="guide-note">
         <svg class="guide-alerte" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.4M12 17.2v.01"/></svg>
-        <p>Ces conseils sont généraux et ne remplacent pas l'intervention d'un professionnel. En cas de danger immédiat (incendie, personne blessée ou en danger), appelez la Protection civile au 15.</p>
+        <p>{{ T.guide.ces_conseils_sont_generaux_et_ne_remplacent }}</p>
       </div>
     </div>
   </section>
@@ -116,14 +117,14 @@ layout: base
   <section class="section steps-section" id="autres-guides" aria-labelledby="autres-guides-title">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="autres-guides-title">Autres guides pratiques</h2>
+        <h2 id="autres-guides-title">{{ T.guide.autres_guides_pratiques }}</h2>
       </div>
       <ul class="guide-liens">
-{%- for lien in page.lies %}{% assign guide = site.pages | where: "url", lien | first %}{% if guide %}{% assign metier = site.data.metiers | where: "url", guide.icone_url | first %}
-        <li><a href="{{ guide.url }}"><span class="guide-icone" aria-hidden="true"><svg viewBox="0 0 24 24">{{ metier.icone }}</svg></span>{{ guide.h1 }}</a></li>
+{%- for lien in modele.lies %}{% assign guide = site.pages | where: "url", lien | first %}{% assign gt = guide %}{% if U %}{% assign gt = site.pages | where: "url", U[lien] | first %}{% endif %}{% if gt %}{% assign metier = site.data.metiers | where: "url", guide.icone_url | first %}
+        <li><a href="{{ gt.url }}"><span class="guide-icone" aria-hidden="true"><svg viewBox="0 0 24 24">{{ metier.icone }}</svg></span>{{ gt.h1 }}</a></li>
 {%- endif %}{% endfor %}
       </ul>
-      <p class="guide-tous"><a class="cta-link" href="/guides/">Tous les guides</a></p>
+      <p class="guide-tous"><a class="cta-link" href="{{ U["/guides/"] | default: "/guides/" }}">{{ T.guide.tous_les_guides }}</a></p>
     </div>
   </section>
 {% include metier-relief.html %}

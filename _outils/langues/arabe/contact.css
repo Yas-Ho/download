@@ -1,0 +1,6 @@
+/* Fils entre le téléphone et les cartes : le tracé part de la carte, à droite */
+.canal-fil path { transform: scaleX(-1); transform-origin: 50% 50%; transform-box: view-box; }
+.env-ticket { white-space: nowrap; }
+.courriel-ligne > span { min-width: 72px; }
+/* Flèches des deux cartes du bas : vers la gauche, sens de lecture */
+.suite-fleche path { transform: scaleX(-1); transform-origin: 50% 50%; transform-box: view-box; }

@@ -1,0 +1,10 @@
+# Textes français : guides. Une ligne par texte. Chaque clé existe aussi dans en/guides.yml et ar/guides.yml.
+# [nom] : valeur mise par le modèle. Les liens internes d'un texte sont écrits dans sa langue.
+fil_d_ariane: "Fil d'Ariane"
+accueil: "Accueil"
+derniere_mise_a_jour: "Dernière mise à jour :"
+liste_des_guides: "Liste des guides"
+service_lie_service_name: "Service lié : [service_name]"
+besoin_d_un_pro: "Besoin d'un pro ?"
+fixnow_est_une_application_marocaine_de_services: "FixNow est une application marocaine de services à domicile, disponible à Casablanca et Bouskoura. Vous décrivez votre besoin une fois, et plusieurs <a href=\"/securite/\">prestataires vérifiés</a> vous envoient leur offre. Vous comparez prix, note et délai, puis vous choisissez la meilleure ou faites une contre-offre."
+avec_maintenant_un_pro_arrive_en_general: "Avec « Maintenant », un pro arrive en général en moins d'une heure. Vous payez en espèces, une fois le travail terminé. <a href=\"/#services\">Voir tous les services</a>"

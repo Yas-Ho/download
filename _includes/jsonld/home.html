@@ -1,11 +1,11 @@
     {
       "@type": "WebPage",
-      "@id": "https://fixnowapp.com/#webpage",
-      "url": "https://fixnowapp.com/",
+      "@id": "{{ site.url }}{{ page.url }}#webpage",
+      "url": "{{ site.url }}{{ page.url }}",
       "name": {{ page.title | jsonify }},
       "description": {{ page.description | jsonify }},
-      "inLanguage": "fr-MA",
-      "dateModified": {% assign modif = page.date_modified %}{% if page.a_publier %}{% assign modif = site.data.publication.date %}{% endif %}{{ modif | jsonify }},
+      "inLanguage": {{ T.jsonld.langue | jsonify }},
+      "dateModified": {{ modif | jsonify }},
       "isPartOf": { "@id": "https://fixnowapp.com/#website" },
       "about": { "@id": "https://fixnowapp.com/#organization" },
       "mainEntity": { "@id": "https://fixnowapp.com/#app" }

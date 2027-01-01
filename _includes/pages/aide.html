@@ -1,0 +1,81 @@
+  <!-- EN-TÊTE : la recherche et le point d'interrogation en relief. Les résultats s'ouvrent sous le champ, par-dessus le visuel (assets/js/aide.js) -->
+  <section class="hero hero-page aide-hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <nav class="crumbs" aria-label="{{ T.aide.fil_d_ariane }}">
+          <ol>
+            <li><a href="{{ U["/"] | default: "/" }}">{{ T.aide.accueil }}</a></li>
+            <li aria-current="page">{{ T.aide.aide }}</li>
+          </ol>
+        </nav>
+        <h1 id="hero-title">{{ T.aide.comment_pouvons_nous_vous_aider }}</h1>
+        <p class="hero-sub">{{ T.aide.fixnow_est_une_application_marocaine_de_services }}</p>
+        <noscript><style>.recherche { display: none; }</style></noscript>
+        <form class="recherche" id="aide-recherche" role="search">
+          <label class="invisible" for="aide-q">{{ T.aide.rechercher_dans_l_aide }}</label>
+          <div class="recherche-champ">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+            <input id="aide-q" type="text" placeholder="{{ T.aide.prix_annuler_recu }}" autocomplete="off" enterkeyhint="search" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="aide-resultats">
+            <ul class="resultats" id="aide-resultats" role="listbox" aria-label="{{ T.aide.reponses_trouvees }}" hidden></ul>
+          </div>
+          <p class="recherche-mots">{% for m in T.aide.mots_rapides %}<button type="button">{{ m }}</button> {% endfor %}</p>
+          <p class="invisible" id="aide-etat" role="status"></p>
+        </form>
+      </div>
+      {% include interrogation.html %}
+    </div>
+  </section>
+
+  <!-- LES 6 THÈMES : des cartes, les questions du thème et l'écran qui correspond. Avant tout clic, ils défilent seuls (assets/js/aide.js). Sans JavaScript : toutes les questions, en liste -->
+  <section class="section aide-corps" id="faq" aria-label="{{ T.aide.questions_par_theme }}">
+    <div class="wrap aide" id="aide-carte">
+      <nav class="themes" id="themes" aria-label="{{ T.aide.themes }}">
+{%- for t in modele.themes %}{% assign tt = page.themes[forloop.index0] %}
+        <a class="theme-carte" href="#{{ t.nom | slugify: "latin" }}"><svg viewBox="0 0 24 24" aria-hidden="true">{{ t.icone }}</svg><span>{{ tt.nom }}</span></a>
+{%- endfor %}
+      </nav>
+      <button type="button" class="visite-pause aide-pause" aria-label="{{ T.aide.mettre_la_demonstration_en_pause }}" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p-pause" d="M9 6v12M15 6v12"/><path class="p-lecture" d="M8.5 5.5v13l10-6.500z"/></svg></button>
+      <div class="aide-questions">
+{%- for t in modele.themes %}{% assign tt = page.themes[forloop.index0] %}
+{%- assign i = forloop.index %}
+        <section class="aide-theme" id="{{ t.nom | slugify: "latin" }}" aria-labelledby="t-{{ i }}">
+          <h2 id="t-{{ i }}">{{ tt.nom }}</h2>
+{%- assign premiere = true %}
+{%- for item in modele.faq %}{% if item.theme == t.nom %}{% assign it = page.faq[forloop.index0] %}{% assign lien = item.lien | split: "#" %}
+          <details class="aide-item" id="q-{{ item.q | slugify: "latin" }}" name="aide-{{ i }}"{% if it.mots %} data-mots="{{ it.mots }}"{% endif %}{% if premiere %} open{% endif %}>
+            <summary>{{ it.q | escape }}<span class="plus" aria-hidden="true"></span></summary>
+            <div class="faq-body"><p>{{ it.a | escape }}</p>{% if item.lien %}<p class="suite"><a href="{% assign page_lien = lien[0] %}{{ U[page_lien] | default: page_lien }}{% if lien[1] %}#{{ lien[1] }}{% endif %}">{{ it.texte }}</a></p>{% endif %}</div>
+          </details>{% assign premiere = false %}{% endif %}
+{%- endfor %}
+        </section>
+{%- endfor %}
+      </div>
+      <template id="aide-tel">
+        <div class="aide-tel"><div class="trio solo"><div class="tel tel-relief">
+          <span class="tel-tranche" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <div class="phone" role="img"><div class="screen" aria-hidden="true"><div class="island"></div>
+{%- for t in modele.themes %}{% assign tt = page.themes[forloop.index0] %}
+            <div class="aide-ecran" data-alt="{{ tt.alt | escape }}">
+{% if t.ecran == "demande" %}{% include screens/demande.html %}{% elsif t.ecran == "offres" %}{% include screens/offres.html %}{% elsif t.ecran == "historique" %}{% include screens/historique.html %}{% elsif t.ecran == "support" %}{% include screens/support.html %}{% elsif t.ecran == "compte" %}{% include screens/compte.html %}{% else %}{% include screens/pro-recue.html %}{% endif %}
+            </div>
+{%- endfor %}
+          </div></div>
+        </div></div><p class="secours-note mention-exemple">{{ T.aide.exemple_noms_prix_et_notes_fictifs }}</p></div>
+      </template>
+    </div>
+  </section>
+
+  <!-- ÉCRIRE À L'ÉQUIPE -->
+  <section class="section cta-band aide-fin" aria-labelledby="ecrire-title">
+    <div class="wrap">
+      <div>
+        <h2 id="ecrire-title">{{ T.aide.vous_ne_trouvez_pas_votre_reponse }}</h2>
+        <p>{{ T.aide.dans_l_app_ouvrez_aide_pour_parler | replace: "[support_minutes]", site.data.chiffres.support_minutes }}</p>
+        <div class="cta-actions">
+          <a class="btn btn-ink btn-lg" href="mailto:equipe.fixnow@gmail.com">{{ T.aide.ecrire_a_l_equipe }}</a>
+          <a class="cta-link" href="{{ U["/contact/"] | default: "/contact/" }}">{{ T.aide.tous_nos_contacts }}</a>
+        </div>
+      </div>
+{%- include bulles.html %}
+    </div>
+  </section>

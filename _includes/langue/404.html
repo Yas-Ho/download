@@ -1,0 +1,18 @@
+{%- comment -%} Contenu de la page 404 dans une langue. L2 : fr, en ou ar. {%- endcomment -%}
+{%- assign E = site.data.textes[include.langue].erreur404 -%}{%- assign V = site.data.liens[include.langue] %}
+    <p class="code" aria-hidden="true">404</p>
+    <h1>{{ E.titre }}</h1>
+    <p>{{ E.texte }}</p>
+    <div class="actions">
+      <a class="btn btn-ink" href="{{ V["/"] | default: "/" }}">{{ E.retour }}</a>
+      <a class="btn btn-line" href="{{ V["/download/"] | default: "/download/" }}">{{ E.telecharger }}</a>
+    </div>
+    <nav aria-label="{{ E.liens_utiles }}">
+      <ul>
+        <li><a href="{{ V["/"] | default: "/" }}#services">{{ E.services }}</a></li>
+        <li><a href="{{ V["/"] | default: "/" }}#comment-ca-marche">{{ E.comment_ca_marche }}</a></li>
+        <li><a href="{{ V["/prestataires/"] | default: "/prestataires/" }}">{{ E.devenir_prestataire }}</a></li>
+        <li><a href="{{ V["/"] | default: "/" }}#faq">{{ E.questions_frequentes }}</a></li>
+        <li><a href="{{ V["/contact/"] | default: "mailto:equipe.fixnow@gmail.com" }}">{{ E.contact }}</a></li>
+      </ul>
+    </nav>

@@ -1,0 +1,13 @@
+# Page 404 : un seul fichier pour le site, qui contient les trois langues (_includes/langue/404.html).
+titre_onglet: "Page introuvable · FixNow"
+accueil: "FixNow, page d'accueil"
+titre: "Cette page est introuvable"
+texte: "L'adresse a peut-être changé, ou elle contient une faute de frappe. Pas de souci, on vous ramène au bon endroit."
+retour: "Retour à l'accueil"
+telecharger: "Télécharger l'app"
+liens_utiles: "Liens utiles"
+services: "Services"
+comment_ca_marche: "Comment ça marche"
+devenir_prestataire: "Devenir prestataire"
+questions_frequentes: "Questions fréquentes"
+contact: "Contact"

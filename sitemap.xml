@@ -1,6 +1,7 @@
 ---
 layout: null
 ---
+{%- include langue/controle.html -%}
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
@@ -147,4 +148,11 @@ layout: null
     <loc>https://fixnowapp.com/guides/preparer-coiffure-a-domicile/</loc>
     <lastmod>2026-12-30</lastmod>
   </url>
+  {%- comment %} Pages anglaises et arabes (_data/liens.yml) : seulement celles qui existent et que Google peut indexer {% endcomment %}
+  {%- assign codes = "en,ar" | split: "," %}
+  {%- for code in codes %}{% for l in site.data.liens[code] %}{% assign p = site.pages | where: "url", l[1] | first %}{% if p %}{% assign m = site.pages | where: "url", l[0] | first %}{% unless p.noindex or m.noindex %}
+  <url>
+    <loc>{{ site.url }}{{ l[1] }}</loc>
+    <lastmod>{{ site.data.publication.langues }}</lastmod>
+  </url>{% endunless %}{% endif %}{% endfor %}{% endfor %}
 </urlset>

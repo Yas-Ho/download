@@ -2,14 +2,14 @@
       <img class="e-plan e-plan-fond" src="/assets/img/plan-telephone.svg" alt="" width="411" height="700">
       <div class="m-voile"></div>
       <div class="m-menu">
-        <div class="m-tete"><i>S</i><b>Salma T.</b><span>{% for e in (1..5) %}<svg viewBox="0 0 24 24"><path d="{{ site.data.chiffres.etoile }}"/></svg>{% endfor %}</span></div>
+        <div class="m-tete"><i>{{ T.ecrans.s }}</i><b>{{ T.ecrans.salma_t }}</b><span>{% for e in (1..5) %}<svg viewBox="0 0 24 24"><path d="{{ site.data.chiffres.etoile }}"/></svg>{% endfor %}</span></div>
         <ul>
-          <li class="m-ici"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5.5v-5.5h-5V20H4z"/></svg>Accueil</li>
-          <li><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.6-5.9L4 8.5M4 4v4.5h4.5M12 8v4.3l3 1.8"/></svg>Historique des réservations</li>
-          <li><svg viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15zM10 21h4"/></svg>Notifications</li>
-          <li><svg viewBox="0 0 24 24"><path d="M12 3 5 5.8v5.4c0 4.4 2.9 7.9 7 9.8 4.1-1.9 7-5.4 7-9.8V5.8z"/></svg>Sécurité</li>
-          <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.2 2.2M16.2 16.2l2.2 2.2M18.4 5.6l-2.2 2.2M7.8 16.2l-2.2 2.2"/></svg>Paramètres</li>
-          <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.3a2.8 2.8 0 1 1 4 2.6c-.8.4-1.3 1-1.3 1.9M12 16.8v.01"/></svg>Aide</li>
+          <li class="m-ici"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5.5v-5.5h-5V20H4z"/></svg>{{ T.ecrans.accueil }}</li>
+          <li><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.6-5.9L4 8.5M4 4v4.5h4.5M12 8v4.3l3 1.8"/></svg>{{ T.ecrans.historique_des_reservations }}</li>
+          <li><svg viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15zM10 21h4"/></svg>{{ T.ecrans.notifications }}</li>
+          <li><svg viewBox="0 0 24 24"><path d="M12 3 5 5.8v5.4c0 4.4 2.9 7.9 7 9.8 4.1-1.9 7-5.4 7-9.8V5.8z"/></svg>{{ T.ecrans.securite }}</li>
+          <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.2 2.2M16.2 16.2l2.2 2.2M18.4 5.6l-2.2 2.2M7.8 16.2l-2.2 2.2"/></svg>{{ T.ecrans.parametres }}</li>
+          <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.3a2.8 2.8 0 1 1 4 2.6c-.8.4-1.3 1-1.3 1.9M12 16.8v.01"/></svg>{{ T.ecrans.aide }}</li>
         </ul>
       </div>
       <span class="e-barre"></span>

@@ -1,0 +1,9 @@
+# Textes en arabe : guides. Mêmes clés que fr/guides.yml. [nom] : valeur mise par le modèle.
+fil_d_ariane: "مسار التصفح"
+accueil: "الرئيسية"
+derniere_mise_a_jour: "آخر تحديث:"
+liste_des_guides: "قائمة الأدلة"
+service_lie_service_name: "الخدمة المرتبطة: [service_name]"
+besoin_d_un_pro: "هل تحتاج إلى مهني؟"
+fixnow_est_une_application_marocaine_de_services: "FixNow تطبيق مغربي للخدمات المنزلية، متوفر في الدار البيضاء وبوسكورة. تصف حاجتك مرة واحدة، فيرسل لك عدة <a href=\"/ar/securite/\">مقدمي خدمات موثقين</a> عروضهم. تقارن السعر والتقييم ومدة الوصول، ثم تختار الأفضل أو تقدم عرضاً مضاداً."
+avec_maintenant_un_pro_arrive_en_general: "مع «الآن»، يصل المهني عموماً في أقل من ساعة. تدفع نقداً بعد انتهاء العمل. <a href=\"/ar/#services\">شاهد كل الخدمات</a>"

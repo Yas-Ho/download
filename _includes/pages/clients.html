@@ -1,0 +1,149 @@
+  <!-- EN-TÊTE : à gauche le texte, à droite une demande de lavage sur trois téléphones (mouvement : assets/js/trio.js) -->
+  <section class="hero hero-page parcours-hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <nav class="crumbs" aria-label="{{ T.clients.fil_d_ariane }}">
+          <ol>
+            <li><a href="{{ U["/"] | default: "/" }}">{{ T.clients.accueil }}</a></li>
+            <li aria-current="page">{{ T.clients.clients }}</li>
+          </ol>
+        </nav>
+        <h1 id="hero-title">{{ T.clients.demandez_un_pro_a_domicile_a_casablanca }}</h1>
+        <p class="hero-sub">{{ T.clients.fixnow_est_une_application_marocaine_de_services }}</p>
+        {% include stores.html id="telecharger" %}
+        <p class="secours-note mention-exemple">{{ T.clients.exemple_noms_prix_et_notes_fictifs }}</p>
+      </div>
+{%- assign lavage = site.data.chiffres.exemple_lavage %}
+      <ol class="trio parcours-trio" tabindex="0" aria-label="{{ T.clients.une_demande_de_lavage_de_voiture_en }}">
+        <li>
+          {% include phone.html ecran="lavage" relief=true alt=T.clients.ecran_de_l_app_lavage_de_voiture %}
+          <p class="etape"><span>1</span><b>{{ T.clients.lancez }}</b><span>{{ T.clients.tout_est_pret_1_clic_pour_rechercher }}</span></p>
+        </li>
+        <li>
+          <p class="slogan" aria-hidden="true">{{ T.clients.comparez_choisissez }}
+            <svg viewBox="0 0 46 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6c14-2 30 4 36 26"/><path d="M31 27l8 6 3-10"/></svg>
+          </p>
+          {% include phone.html ecran="offres" exemple=lavage relief=true alt=T.clients.ecran_de_l_app_trois_offres_anas %}
+          <p class="etape"><span>2</span><b>{{ T.clients.comparez }}</b><span>{{ T.clients.prix_note_et_temps_d_arrivee }}</span></p>
+        </li>
+        <li>
+          {% include phone.html ecran="suivi" exemple=lavage relief=true alt=T.clients.ecran_de_l_app_omar_k_est %}
+          <p class="etape"><span>3</span><b>{{ T.clients.suivez }}</b><span>{{ T.clients.votre_pro_arrive_en_direct_sur_la }}</span></p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- BIEN DÉCRIRE -->
+  <section class="section" aria-labelledby="decrire-title">
+    <div class="wrap duo">
+      <div>
+        <div class="section-head">
+          <h2 id="decrire-title">{{ T.clients.dites_ce_que_vous_voyez }}</h2>
+          <p class="cle"><strong>{{ T.clients.lavage_menage_coiffure_cochez_pour_le_reste }}</strong></p>
+          <p>{{ T.clients.pas_besoin_de_connaitre_la_panne_une }}</p>
+        </div>
+        <ul class="conseils conseils-icones">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 6h15M4.5 12h15M4.5 18h9"/></svg><div><strong>{{ T.clients.le_probleme }}</strong><span>{{ T.clients.ce_qui_est_bloque_casse_ou_bruyant }}</span></div></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6 10 4h4l1.5 2H19a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><circle cx="12" cy="12.8" r="3.6"/></svg><div><strong>{{ T.clients.une_photo_ou_une_video }}</strong><span>{{ T.clients.une_vue_de_pres_et_une_vue }}</span></div></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg><div><strong>{{ T.clients.une_note_vocale }}</strong><span>{{ T.clients.pratique_quand_c_est_plus_simple_a }}</span></div></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5.3l3.3 2"/></svg><div><strong>{{ T.clients.le_moment }}</strong><span>{{ T.clients.maintenant_pour_tout_de_suite_plus_tard }}</span></div></li>
+        </ul>
+      </div>
+      <div class="messages">
+        <div class="message">
+          <p>{{ T.clients.une_demande_trop_courte }}</p>
+          <blockquote>{{ T.clients.je_suis_bloque_dehors_vite }}</blockquote>
+        </div>
+        <div class="message message-plein">
+          <p>{{ T.clients.une_demande_claire }}</p>
+          <blockquote>{{ T.clients.porte_claquee_mes_cles }}
+            <span class="joint"><img src="/assets/img/serrure.svg" alt="" width="160" height="160" loading="lazy"><span>{{ T.clients.photo_de_la_serrure }}</span></span>
+            <span class="joint joint-vocal"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l10.5-6.5z"/></svg><svg aria-hidden="true" class="onde" viewBox="0 0 150 30" preserveAspectRatio="none"><path d="M3 12v6M9 8v14M15 11v8M21 4v22M27 9v12M33 2v26M39 7v16M45 12v6M51 6v18M57 3v24M63 10v10M69 5v20M75 12v6M81 8v14M87 2v26M93 7v16M99 11v8M105 5v20M111 9v12M117 12v6M123 7v16M129 10v10M135 4v22M141 11v8M147 13v4"/></svg><span>{{ T.clients.note_vocale_0_08 }}</span></span>
+          </blockquote>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPARER -->
+  <section class="section steps-section" aria-labelledby="comparer-title">
+    <div class="wrap compare-duo">
+      <div class="section-head">
+        <h2 id="comparer-title">{{ T.clients.trois_offres_trois_facons_de_choisir }}</h2>
+        <p>{{ T.clients.la_moins_chere_la_mieux_notee_ou }}</p>
+      </div>
+      <div class="compare">
+        <table>
+          <thead>
+            <tr><th scope="col">{{ T.clients.prestataire }}</th><th scope="col">{{ T.clients.prix }}</th><th scope="col">{{ T.clients.arrivee }}</th><th scope="col">{{ T.clients.note }}</th></tr>
+          </thead>
+          <tbody>
+{%- for o in lavage.offres %}
+            <tr>
+              <th scope="row"><img src="/assets/img/visage-{{ o.id }}.webp" alt="" width="144" height="144" loading="lazy">{{ X[o.nom] | default: o.nom }}</th>
+              <td{% if o.atout == "prix" %} class="fort"{% endif %}>{{ o.prix }} {{ T.mots.dh }}{% if o.atout == "prix" %}<small>{{ X[o.mot] | default: o.mot }}</small>{% endif %}</td>
+              <td{% if o.atout == "minutes" %} class="fort"{% endif %}>{{ o.minutes }} {{ T.mots.min }}{% if o.atout == "minutes" %}<small>{{ X[o.mot] | default: o.mot }}</small>{% endif %}</td>
+              <td{% if o.atout == "note" %} class="fort"{% endif %}>{{ X[o.note] | default: o.note }}{% if o.atout == "note" %}<small>{{ X[o.mot] | default: o.mot }}</small>{% endif %}</td>
+            </tr>
+{%- endfor %}
+          </tbody>
+        </table>
+        <p class="secours-note mention-exemple">{{ T.clients.exemple_noms_prix_et_notes_fictifs }}</p>
+        <p class="apres">{{ T.clients.un_prix_vous_semble_trop_haut_faites }}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAIEMENT, ANNULATION, REÇU -->
+  <section class="section lueur on-dark" aria-labelledby="paiement-title">
+    {% include glow.html %}
+    <div class="wrap paiement">
+      <div>
+        <h2 id="paiement-title">{{ T.clients.le_prix_est_connu_avant_vous_payez }}</h2>
+        <ul class="faits">
+          <li><h3>{{ T.clients.en_especes_une_fois_le_travail_termine }}</h3><p>{{ T.clients.vous_reglez_directement_le_prestataire_au_prix }}</p></li>
+          <li><h3>{{ T.clients.annulation_gratuite_a_tout_moment }}</h3><p>{{ T.clients.fixnow_ne_facture_aucun_frais_si_vous }}</p></li>
+          <li><h3>{{ T.clients.un_recu_a_imprimer_ou_a_partager }}</h3><p>{{ T.clients.chaque_intervention_est_enregistree_avec_son_num }}</p></li>
+        </ul>
+        <p class="lueur-lead mention-exemple">{{ T.clients.exemple_recu_fictif }}</p>
+      </div>
+      <div class="recu-scene papier" id="recu"><div class="papier-bloc"><i class="recu-fente"></i><div class="papier-feuilles">
+        <i class="papier-ombre"></i><i class="papier-tranche decoupe"></i><i class="papier-tranche decoupe"></i>
+        <div class="recu decoupe">
+        <p class="recu-tete">{{ T.clients.fixnow }}</p>
+        <dl>
+          <div><dt>{{ T.clients.reservation }}</dt><dd>{{ T.clients.fn_261228_7k4m }}</dd></div>
+          <div><dt>{{ T.clients.service }}</dt><dd>{{ X[lavage.metier] | default: lavage.metier }}</dd></div>
+          <div><dt>{{ T.clients.demande }}</dt><dd>{{ T.clients.n_1_voiture_complet }}</dd></div>
+          <div><dt>{{ T.clients.prestataire }}</dt><dd>{{ T.clients.omar_k }}</dd></div>
+          <div><dt>{{ T.clients.paiement }}</dt><dd>{{ T.clients.especes }}</dd></div>
+          <div class="total"><dt>{{ T.clients.total_paye }}</dt><dd>{{ T.clients.n_65_dh }}</dd></div>
+        </dl>
+        </div>
+      </div></div></div>
+    </div>
+  </section>
+
+  <!-- RENVOI SÉCURITÉ -->
+  <section class="section" aria-labelledby="renvoi-title">
+    <div class="wrap">
+      <div class="renvoi">
+        <img src="/assets/img/illustrations/visage.webp" alt="" width="426" height="428" loading="lazy">
+        <div>
+          <h2 id="renvoi-title">{{ T.clients.vous_connaissez_le_visage_a_attendre }}</h2>
+          <p>{{ T.clients.documents_controles_verification_en_direct_photo }}</p>
+        </div>
+        <a class="btn btn-ink" href="{{ U["/securite/"] | default: "/securite/" }}">{{ T.clients.voir_la_securite }}</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="faq-large steps-section">
+{% include faq.html title=T.clients.questions_de_clients %}
+  </div>
+
+{% include bloc-telecharger.html titre=T.clients.decrivez_votre_besoin_les_pros_vous_repondent texte=T.clients.l_application_est_gratuite_pour_les_clients %}
+
+  <script src="/assets/js/trio.js?v=1" defer></script>
+  <script src="/assets/js/clients.js?v=2" defer></script>

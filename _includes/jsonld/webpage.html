@@ -1,14 +1,14 @@
     {
-      "@type": {{ page.webpage_type | default: "WebPage" | jsonify }},
+      "@type": {{ modele.webpage_type | default: "WebPage" | jsonify }},
       "@id": "{{ site.url }}{{ page.url }}#webpage",
       "url": "{{ site.url }}{{ page.url }}",
       "name": {{ page.title | jsonify }},
       "description": {{ page.description | jsonify }},
-      "inLanguage": "fr-MA",{% assign modif = page.date_modified %}{% if page.a_publier %}{% assign modif = site.data.publication.date %}{% endif %}{% if modif %}
+      "inLanguage": {{ T.jsonld.langue | jsonify }},{% if modif %}
       "dateModified": {{ modif | jsonify }},{% endif %}
       "isPartOf": { "@id": "https://fixnowapp.com/#website" },
-      "about": { "@id": "https://fixnowapp.com/#organization" },{% if page.webpage_type == "AboutPage" or page.webpage_type == "ContactPage" %}
-      "mainEntity": { "@id": "https://fixnowapp.com/#organization" },{% elsif page.webpage_type == "CollectionPage" %}
+      "about": { "@id": "https://fixnowapp.com/#organization" },{% if modele.webpage_type == "AboutPage" or modele.webpage_type == "ContactPage" %}
+      "mainEntity": { "@id": "https://fixnowapp.com/#organization" },{% elsif modele.webpage_type == "CollectionPage" %}
       "mainEntity": { "@id": "{{ site.url }}{{ page.url }}#liste" },{% endif %}{% if page.audience %}
       "audience": { "@type": "Audience", "audienceType": {{ page.audience | jsonify }} },{% endif %}
       "breadcrumb": { "@id": "{{ site.url }}{{ page.url }}#breadcrumb" }
@@ -17,7 +17,7 @@
       "@type": "BreadcrumbList",
       "@id": "{{ site.url }}{{ page.url }}#breadcrumb",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://fixnowapp.com/" },
+        { "@type": "ListItem", "position": 1, "name": {{ T.jsonld.accueil | jsonify }}, "item": "{{ site.url }}{{ accueil }}" },
         { "@type": "ListItem", "position": 2, "name": {{ page.breadcrumb | jsonify }}, "item": "{{ site.url }}{{ page.url }}" }
       ]
     }{% if page.faq %},

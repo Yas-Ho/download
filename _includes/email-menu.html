@@ -2,12 +2,12 @@
 <style>
   .mail-menu {
     position: absolute; z-index: 90; width: 232px; padding: 6px; border: 1px solid #E2E2E2; border-radius: 14px;
-    background: #FFFFFF; color: #0A0A0A; box-shadow: 0 16px 32px -12px rgba(0,0,0,.45); text-align: left;
+    background: #FFFFFF; color: #0A0A0A; box-shadow: 0 16px 32px -12px rgba(0,0,0,.45); text-align: {% if L == "ar" %}right{% else %}left{% endif %};
   }
   .mail-menu a, .mail-menu button {
     display: flex; align-items: center; width: 100%; min-height: 44px; margin: 0; padding: 0 12px; border: 0; border-radius: 9px;
     background: none; color: inherit; font: 700 .9375rem/1.2 "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    text-align: left; text-decoration: none; cursor: pointer;
+    text-align: {% if L == "ar" %}right{% else %}left{% endif %}; text-decoration: none; cursor: pointer;
   }
   .mail-menu a:hover, .mail-menu button:hover { background: #F2F2F2; }
   .mail-menu a:focus-visible, .mail-menu button:focus-visible { outline: 3px solid #0A0A0A; outline-offset: -3px; border-radius: 9px; }
@@ -58,25 +58,25 @@
     box = document.createElement("div");
     box.className = "mail-menu";
     box.setAttribute("role", "menu");
-    box.setAttribute("aria-label", "Écrire à " + address);
+    box.setAttribute("aria-label", {{ T.commun.ecrire_a | append: " " | jsonify }} + address);
 
-    var gmail = item("a", "Ouvrir dans Gmail");
+    var gmail = item("a", {{ T.commun.ouvrir_dans_gmail | jsonify }});
     gmail.href = "https://mail.google.com/mail/?view=cm&fs=1&to=" + address;
     gmail.target = "_blank";
     gmail.rel = "noopener";
     gmail.addEventListener("click", function () { close(true); });
 
-    var other = item("a", "Autre messagerie");
+    var other = item("a", {{ T.commun.autre_messagerie | jsonify }});
     other.href = link.href;
     other.addEventListener("click", function () { close(true); });
 
-    var copy = item("button", "Copier l'adresse");
+    var copy = item("button", {{ T.commun.copier_l_adresse | jsonify }});
     copy.type = "button";
     copy.addEventListener("click", function () {
       var current = box;
       var done = function (ok) {
         if (box !== current) return; // menu fermé entre-temps
-        copy.textContent = status.textContent = ok ? "Adresse copiée" : "Copie impossible";
+        copy.textContent = status.textContent = ok ? {{ T.commun.adresse_copiee | jsonify }} : {{ T.commun.copie_impossible | jsonify }};
         copy.focus();
         clearTimeout(timer);
         timer = setTimeout(function () { close(current.contains(document.activeElement)); }, 2000);
@@ -91,7 +91,7 @@
     var r = link.getBoundingClientRect(), width = document.documentElement.clientWidth;
     var below = r.bottom + 8 + box.offsetHeight <= innerHeight || r.top < box.offsetHeight + 8;
     box.style.top = (below ? r.bottom + 8 : r.top - 8 - box.offsetHeight) + pageYOffset + "px";
-    box.style.left = Math.max(8, Math.min(r.left, width - box.offsetWidth - 8)) + pageXOffset + "px";
+    box.style.left = Math.max(8, Math.min({% if L == "ar" %}r.right - box.offsetWidth{% else %}r.left{% endif %}, width - box.offsetWidth - 8)) + pageXOffset + "px";
 
     link.setAttribute("aria-expanded", "true");
     gmail.focus({ preventScroll: true });

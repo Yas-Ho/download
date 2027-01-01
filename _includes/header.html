@@ -1,25 +1,27 @@
-<a class="skip" href="#contenu">Aller au contenu</a>
+<a class="skip" href="#contenu">{{ T.commun.aller_au_contenu }}</a>
 
 <header class="nav" id="nav">
   <div class="wrap nav-inner">
-    <a class="brand" href="{{ home }}#top" aria-label="FixNow, retour en haut de page">
-      <span class="brand-tile"><svg class="brand-mark" aria-hidden="true"><use href="#fx-mark"/></svg></span>FixNow
+    <a class="brand" href="{{ home }}#top" aria-label="{{ T.commun.fixnow_retour_en_haut_de_page }}">
+      <span class="brand-tile"><svg class="brand-mark" aria-hidden="true"><use href="#fx-mark"/></svg></span>{{ T.commun.fixnow }}
     </a>
-    <nav class="nav-links" aria-label="Navigation principale">
+    <nav class="nav-links" aria-label="{{ T.commun.navigation_principale }}">
 {%- for l in site.data.menu %}
-      <a href="{{ l.url }}"{% if page.url == l.url %} aria-current="page"{% endif %}>{{ l.nom }}</a>
+      <a href="{{ U[l.url] | default: l.url }}"{% if cle == l.url %} aria-current="page"{% endif %}>{{ X[l.nom] | default: l.nom }}</a>
 {%- endfor %}
     </nav>
     <div class="nav-actions">
-      <a class="btn btn-ink" href="/download/" data-store="auto">Télécharger</a>
+{%- include langue/selecteur.html classe="langues-haut" %}
+      <a class="btn btn-ink" href="{{ U["/download/"] | default: "/download/" }}" data-store="auto">{{ T.commun.telecharger }}</a>
       <!-- Menu sous 960 px : <details> s'ouvre au doigt et au clavier, même sans JavaScript -->
       <details class="menu" id="menu">
-        <summary><span class="menu-label">Menu</span><span class="menu-bars" aria-hidden="true"></span></summary>
-        <nav class="menu-panel" aria-label="Menu">
+        <summary><span class="menu-label">{{ T.commun.menu }}</span><span class="menu-bars" aria-hidden="true"></span></summary>
+        <nav class="menu-panel" aria-label="{{ T.commun.menu }}">
 {%- for l in site.data.menu %}
-          <a href="{{ l.url }}"{% if page.url == l.url %} aria-current="page"{% endif %}>{{ l.nom }}</a>
+          <a href="{{ U[l.url] | default: l.url }}"{% if cle == l.url %} aria-current="page"{% endif %}>{{ X[l.nom] | default: l.nom }}</a>
 {%- endfor %}
-          <a href="/guides/"{% if page.url == "/guides/" %} aria-current="page"{% endif %}>Guides</a>
+          <a href="{{ U["/guides/"] | default: "/guides/" }}"{% if cle == "/guides/" %} aria-current="page"{% endif %}>{{ T.commun.guides }}</a>
+{%- include langue/selecteur.html classe="langues-menu" %}
         </nav>
       </details>
     </div>

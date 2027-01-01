@@ -4,11 +4,11 @@
 {%- endcomment -%}
 <dialog class="modale" id="modale-telecharger" aria-labelledby="modale-titre">
   <div class="modale-corps">
-    <form method="dialog"><button class="modale-fermer" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form>
-    <p class="modale-titre" id="modale-titre">Téléchargez FixNow</p>
+    <form method="dialog"><button class="modale-fermer" aria-label="{{ T.commun.fermer }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form>
+    <p class="modale-titre" id="modale-titre">{{ T.commun.telechargez_fixnow }}</p>
     <div class="modale-qr">
-      <img src="/assets/img/qr-telecharger.svg" alt="QR code vers fixnowapp.com/download" width="190" height="190" loading="lazy">
-      <p>Scannez ce code avec l'appareil photo de votre téléphone : le bon store s'ouvre tout seul.</p>
+      <img src="/assets/img/qr-telecharger.svg" alt="{{ T.commun.qr_code_vers_fixnowapp_com_download }}" width="190" height="190" loading="lazy">
+      <p>{{ T.commun.scannez_ce_code_avec_l_appareil_photo }}</p>
     </div>
     {% include stores.html %}
   </div>
