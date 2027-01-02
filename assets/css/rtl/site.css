@@ -645,3 +645,8 @@ video.screen-map { height: 63%; object-fit: cover; object-position: center top; 
 .brand { direction: ltr; letter-spacing: -0.035em; margin-left: .21em; }
 .dock-text { order: -1; flex: 0 1 auto; direction: ltr; }
 .dock .btn { margin-right: auto; }
+
+/* Logos des stores et des réseaux : à gauche du nom latin. L'e-mail, écrit en arabe, garde son icône à droite. */
+.store { direction: ltr; padding: 0 18px 0 14px; }
+@media (max-width: 370px) { .store { padding: 0 12px 0 10px; } }
+.footer-liens a[data-social] { direction: ltr; }
