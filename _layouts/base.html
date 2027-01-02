@@ -56,13 +56,13 @@
 }
 </script>
 
-{%- comment %} Pages arabes : les mêmes feuilles, retournées de droite à gauche par _outils/langues/miroir.cjs {% endcomment %}
-{%- assign css = "/assets/css/" %}{% if L == "ar" %}{% assign css = "/assets/css/rtl/" %}{% endif %}
-<link rel="stylesheet" href="{{ css }}site.css?v=9">
+{%- comment %} Pages arabes : les mêmes feuilles, retournées de droite à gauche par _outils/langues/miroir.cjs. va : version propre à l'arabe, à changer si seules les règles arabes changent {% endcomment %}
+{%- assign css = "/assets/css/" %}{% assign va = "" %}{% if L == "ar" %}{% assign css = "/assets/css/rtl/" %}{% assign va = "a" %}{% endif %}
+<link rel="stylesheet" href="{{ css }}site.css?v=9{{ va }}">
 {%- comment %} script (front matter) : fichier de assets/js/ qui cache une partie du haut de page, pour l'animer. Le premier affichage l'attend (blocking) : rien ne clignote. S'il ne charge pas, tout reste affiché ; la classe sans-js cache les formulaires sans effet. {% endcomment %}
 {%- if modele.refonte %}
 <link rel="stylesheet" href="{{ css }}refonte.css?v=23">{% if modele.style %}
-<link rel="stylesheet" href="{{ css }}{{ modele.style }}.css?v={{ modele.style_v | default: 2 }}">{% endif %}
+<link rel="stylesheet" href="{{ css }}{{ modele.style }}.css?v={{ modele.style_v | default: 2 }}{{ va }}">{% endif %}
 <script src="/assets/js/refonte.js?v=6" defer onerror="document.documentElement.classList.add('sans-js')"></script>{% if modele.script %}
 <script src="/assets/js/{{ modele.script }}" defer blocking="render" onerror="document.documentElement.classList.add('sans-js')"></script>{% endif %}
 {%- elsif page.layout == "service" %}

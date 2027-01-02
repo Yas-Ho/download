@@ -223,10 +223,10 @@ General, safe advice on what to do while you wait for the pro, each linked to th
 - [تسرب الماء: ماذا تفعل في انتظار السباك؟](https://fixnowapp.com/ar/guides/fuite-d-eau-que-faire/): قطع الماء، تأمين الكهرباء، الحد من الأضرار
 - [غسيل السيارة في المنزل بالدار البيضاء: كيف يتم؟](https://fixnowapp.com/ar/guides/lavage-auto-domicile-casablanca/): تجهيز السيارة، صيغ الغسيل الخارجي أو الداخلي أو الكامل، عدد مرات الغسيل
 - [انقطاع الكهرباء: ماذا تفعل أولاً؟](https://fixnowapp.com/ar/guides/panne-de-courant-reflexes/): انقطاع في الحي أو في المنزل، لوحة الكهرباء، متى تتصل بكهربائي
-- [المكيف لا يبرد: ماذا تفعل؟](https://fixnowapp.com/ar/guides/climatiseur-ne-refroidit-plus/): فحوص بلا خطر، الفلاتر، الصيانة قبل الصيف، متى تتصل بمهني
+- [المكيف لا يبرد: ماذا تفعل؟](https://fixnowapp.com/ar/guides/climatiseur-ne-refroidit-plus/): فحوص بلا خطر، المرشحات، الصيانة قبل الصيف، متى تتصل بمهني
 - [انغلق الباب: ماذا تفعل في انتظار صانع الأقفال؟](https://fixnowapp.com/ar/guides/porte-claquee-que-faire/): نسخة ثانية من المفاتيح، مخاطر يجب تجنبها، الاستعداد لوصول صانع الأقفال
 - [كيف تستعد للرحيل إلى منزل جديد في الدار البيضاء](https://fixnowapp.com/ar/guides/preparer-demenagement-casablanca/): الفرز، الصناديق، السنديك، المداخل، يوم الرحيل
-- [تعطلت الغسالة: ماذا تفعل؟](https://fixnowapp.com/ar/guides/machine-a-laver-en-panne/): فحوص بلا خطر، فلتر التصريف، متى تتصل بمصلح
+- [تعطلت الغسالة: ماذا تفعل؟](https://fixnowapp.com/ar/guides/machine-a-laver-en-panne/): فحوص بلا خطر، مرشح التصريف، متى تتصل بمصلح
 - [سخان الماء لا يعطي ماءً ساخناً: ماذا تفعل؟](https://fixnowapp.com/ar/guides/chauffe-eau-plus-d-eau-chaude/): سخان بالغاز أو بالكهرباء، فحوص بلا خطر، ماذا تفعل عند وجود رائحة غاز
 - [السيارة لا تشتغل: ماذا تفعل؟](https://fixnowapp.com/ar/guides/voiture-ne-demarre-plus/): البطارية، الأضواء، الوقود، الصوت عند التشغيل، متى تتصل بميكانيكي
 - [كيف تجهز منزلك قبل وصول الصباغ](https://fixnowapp.com/ar/guides/preparer-logement-avant-peintre/): وصف الجدران، اختيار الألوان، إفراغ الغرفة وحمايتها، التهوية

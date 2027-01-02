@@ -226,3 +226,5 @@
 .courriel-ligne > span { min-width: 72px; }
 /* Flèches des deux cartes du bas : vers la gauche, sens de lecture */
 .suite-fleche path { transform: scaleX(-1); transform-origin: 50% 50%; transform-box: view-box; }
+/* Logos Instagram, Facebook et LinkedIn à gauche du nom latin ; l'e-mail garde le sien à droite */
+.canaux a:not([href^="mailto"]), .voie-reseaux a { direction: ltr; }
