@@ -4,3 +4,5 @@
 date: "2026-12-30"
 # Jour de mise en ligne des pages anglaises et arabes : à mettre au vrai jour de publication. Même usage que « date ».
 langues: "2027-01-01"
+# Dernière mise à jour de la politique de confidentialité, dans les 3 langues (phrase sur les polices) : à mettre au vrai jour de publication.
+confidentialite: "2027-01-02"

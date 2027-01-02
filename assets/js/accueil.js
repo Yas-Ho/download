@@ -52,15 +52,22 @@
   (function () {
     var visible = true, arrete = false, minuteur, echange, actif = 0, section = $("#top"), pause = $("#hero-pause");
     // Carte 3D : l'image fixe (poster) d'abord. La vidéo est téléchargée après la page, dans un moment libre, et seulement si elle est à l'écran.
-    // Jamais si le visiteur réduit les animations ou économise ses données : l'image fixe reste. Hors écran, elle est en pause.
-    var carte = $("#hero-map"), jouer = null;
-    if (!CALME && IO && !(navigator.connection && navigator.connection.saveData)) {
+    // Jamais si le visiteur réduit les animations, économise ses données ou a un réseau lent (2G, 3G) : l'image fixe reste. Réseau inconnu (Safari) : la vidéo est gardée.
+    // Deux fichiers pour la même vidéo : AV1, plus léger, si le navigateur sait le lire ; sinon, ou en cas d'erreur, le MP4 H.264. Hors écran, elle est en pause.
+    var carte = $("#hero-map"), jouer = null, reseau = navigator.connection || {};
+    if (!CALME && IO && !reseau.saveData && !/2g|3g/.test(reseau.effectiveType || "")) {
+      var source = carte.canPlayType('video/mp4; codecs="av01.0.04M.08"') === "probably" ? carte.dataset.av1 : carte.dataset.src;
+      carte.addEventListener("error", function () {
+        if (source === carte.dataset.src) return;
+        source = carte.src = carte.dataset.src;
+        if (!arrete) jouer();
+      });
       jouer = function () { var p = carte.play(); if (p && p.catch) p.catch(function () {}); };
       var suivreCarte = function () {
         suivre(carte, .1, function (vue) {
           if (!vue) { if (carte.src) carte.pause(); return; }
           if (arrete) return;
-          if (!carte.src) carte.src = carte.dataset.src;
+          if (!carte.src) carte.src = source;
           jouer();
         });
       };
@@ -96,7 +103,7 @@
     pause.addEventListener("click", function () {
       arrete = section.classList.toggle("en-pause");
       pause.setAttribute("aria-label", fixnowT(arrete ? "Relancer le téléphone" : "Mettre le téléphone en pause"));
-      if (arrete) carte.pause(); else if (jouer) { if (!carte.src) carte.src = carte.dataset.src; jouer(); }
+      if (arrete) carte.pause(); else if (jouer) { if (!carte.src) carte.src = source; jouer(); }
       relancer();
     });
   })();

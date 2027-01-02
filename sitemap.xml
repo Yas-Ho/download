@@ -82,7 +82,7 @@ layout: null
   </url>
   <url>
     <loc>https://fixnowapp.com/confidentialite/</loc>
-    <lastmod>{{ site.data.publication.date }}</lastmod>
+    <lastmod>{{ site.data.publication.confidentialite }}</lastmod>
   </url>
   <url>
     <loc>https://fixnowapp.com/cgu/</loc>
@@ -153,6 +153,6 @@ layout: null
   {%- for code in codes %}{% for l in site.data.liens[code] %}{% assign p = site.pages | where: "url", l[1] | first %}{% if p %}{% assign m = site.pages | where: "url", l[0] | first %}{% unless p.noindex or m.noindex %}
   <url>
     <loc>{{ site.url }}{{ l[1] }}</loc>
-    <lastmod>{{ site.data.publication.langues }}</lastmod>
+    <lastmod>{% if l[0] == "/confidentialite/" %}{{ site.data.publication.confidentialite }}{% else %}{{ site.data.publication.langues }}{% endif %}</lastmod>
   </url>{% endunless %}{% endif %}{% endfor %}{% endfor %}
 </urlset>
