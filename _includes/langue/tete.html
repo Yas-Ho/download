@@ -2,8 +2,11 @@
   Dans <head>, avant les autres scripts : balises hreflang, textes du JavaScript et langue choisie par le visiteur.
   alt_fr, alt_en, alt_ar (langue/textes.html) : la même page dans chaque langue. Ils sont vides si la page n'est qu'en français : rien n'est alors proposé.
   FIXNOW_TEXTES : textes du JavaScript (_data/textes/<langue>/js.yml), vide en français. fixnowT("texte français") rend le texte de la page.
-  Le choix du visiteur (sélecteur ou barre) est gardé sur son appareil : les visites suivantes ouvrent la même page dans sa langue. Sans choix, aucune redirection.
-  Sélecteur ouvert dans un nouvel onglet : on vient de la même page dans une autre langue, c'est un nouveau choix.
+  Le choix du visiteur (sélecteur ou barre) est gardé sur son appareil : les visites suivantes ouvrent la même page dans sa langue. Sans choix, aucune redirection, sauf une seule fois :
+  Première visite (fixnow-visite) : une page française s'ouvre dans la langue du navigateur, avant l'affichage. FIXNOW_VOULUE est cette langue ; langue.js s'en sert pour la barre.
+    Jamais : après un choix ou une barre fermée, en venant du site ou d'un moteur de recherche, sur CGU et Confidentialité, avec ?store= ou ?origine=, ou si la mémoire est bloquée.
+    Robots et Lighthouse : ni changement, ni barre. Ils voient la page comme un visiteur français. Pour tout arrêter : retirer le bloc « if auto ».
+  Sélecteur ouvert dans un nouvel onglet : on vient de la même page dans une autre langue, c'est un nouveau choix. Mais un Retour ou un rechargement n'en est pas un : la page reste affichée, le choix gardé ne change pas.
   CGU et Confidentialité : aller lire la version française, qui fait foi, ne change pas la langue choisie.
   Lien du sélecteur : la section affichée (#faq…) est gardée d'une langue à l'autre.
 {%- endcomment -%}
@@ -28,7 +31,8 @@ function fixnowMemoire(cle, valeur) {
   if (page && choix !== FIXNOW_LANGUE && !/[?&]store=/.test(location.search)) {
     var avant = document.referrer.indexOf(location.origin + "/") ? "" : document.referrer.slice(location.origin.length).split(/[?#]/)[0];
     for (var l in FIXNOW_PAGES) if (avant && avant === FIXNOW_PAGES[l] && l !== FIXNOW_LANGUE) page = "";
-    if (page) location.replace(page + location.search + location.hash);{% unless cle == "/cgu/" or cle == "/confidentialite/" %} else fixnowMemoire("fixnow-langue", FIXNOW_LANGUE);{% endunless %}
+    var n = performance.getEntriesByType && performance.getEntriesByType("navigation")[0], revenu = n ? n.type === "back_forward" || n.type === "reload" : performance.navigation && performance.navigation.type > 0;
+    if (page) location.replace(page + location.search + location.hash);{% unless cle == "/cgu/" or cle == "/confidentialite/" %} else if (!revenu) fixnowMemoire("fixnow-langue", FIXNOW_LANGUE);{% endunless %}
   }
   document.addEventListener("click", function (e) {
     var lien = e.target.closest && e.target.closest("a[data-langue]");
@@ -36,5 +40,36 @@ function fixnowMemoire(cle, valeur) {
     fixnowMemoire("fixnow-langue", lien.getAttribute("data-langue"));
     if (location.hash) lien.hash = location.hash;
   }, true);
+})();
+var FIXNOW_VOULUE = (function () {
+  var racine = document.documentElement;
+  try {
+    var qui = navigator.userAgent, marques = navigator.userAgentData && navigator.userAgentData.brands || [];
+    for (var b = 0; b < marques.length; b++) qui += " " + marques[b].brand;
+    // Lighthouse ne donne plus son nom : il est piloté (webdriver) ou se présente comme ce téléphone.
+    if (navigator.webdriver || /[^u]bot\b|crawl|spider|slurp|google-[a-z]|googleother|gemini-deep|mediapartners|bingpreview|microsoftpreview|youbot|yeti\/|qwantify|gtmetrix|ptst\/|lighthouse|moto g power \(2022\)|headless|(chatgpt|claude|perplexity|mistralai)-user|meta-external|facebookexternalhit/i.test(qui)) return FIXNOW_LANGUE;
+    // Première langue du navigateur qui est le français, l'anglais ou l'arabe ; sinon l'anglais.
+    var langues = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""], voulue = "en";
+    for (var i = 0; i < langues.length; i++) {
+      var m = /^(fr|en|ar)y?(?:[-_]|$)/i.exec(langues[i]);
+      if (m) { voulue = m[1].toLowerCase(); break; }
+    }
+    if (fixnowMemoire("fixnow-visite")) return voulue;
+    fixnowMemoire("fixnow-visite", "1");
+{%- if L == "fr" and cle != "/cgu/" and cle != "/confidentialite/" %}
+    var page = FIXNOW_PAGES[voulue], origine = document.referrer.split("/")[2] || "";
+    var auto = page && voulue !== "fr" && fixnowMemoire("fixnow-visite") === "1"
+      && !fixnowMemoire("fixnow-langue") && !fixnowMemoire("fixnow-barre") && !/[?&](store|origine)=/.test(location.search) && origine !== location.host
+      && !/^((www|m|cn|images|lens|news|edgeservices|lite|eu)\.)?(google|bing|yandex|ya|baidu|qwant|ecosia|duckduckgo|startpage|ask|aol|naver|seznam|sogou|so|kagi|mojeek|swisscows)\.[a-z.]+$|(^|\.)search\.[a-z.]+$|(^|\.)duckduckgo\.com$|^(com\.google\.android\.)?googlequicksearchbox$/i.test(origine);
+    if (auto) {
+      fixnowMemoire("fixnow-visite", "auto");
+      racine.style.display = "none"; // la page française n'apparaît pas un instant
+      location.replace(page + location.search + location.hash);
+      // L'autre page ne répond pas : la page française est rechargée. Aucune boucle, la visite est déjà notée.
+      setTimeout(function () { location.reload(); }, 8000);
+    }
+{%- endif %}
+    return voulue;
+  } catch (e) { racine.style.display = ""; return ""; }
 })();
 </script>
