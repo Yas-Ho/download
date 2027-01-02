@@ -234,6 +234,8 @@
 /* Téléphone du haut de page : droit et de face au repos, il ne tourne que pour suivre le curseur.
    Finition : cadre en métal, boutons sur les côtés, reflet de verre et ombre au sol. Proportions communes à tous les téléphones : hauteur = 2,06 x largeur, contour = 3,4 % de la largeur. */
 .vedette { --l: 298px; --tx: 0; --ty: 0; --a: 0deg; position: relative; width: var(--l); margin-bottom: 40px; perspective: calc(var(--l) * 6); }
+/* Très petits écrans : le téléphone garde la marge de la page, et avec lui toute la colonne */
+@media (max-width: 337px) { .vedette { --l: calc(100vw - 40px); } }
 .vedette .tel { --e: calc(var(--l) * .0165); position: relative; width: var(--l); transform-style: preserve-3d; transform: rotate3d(calc(var(--ty) * -1), var(--tx), 0, var(--a)); }
 .vedette .tel .phone { height: calc(var(--l) * 2.06); padding: calc(var(--l) * .034); border-radius: calc(var(--l) * .165); background: linear-gradient(104deg, #B9B9B9, #5A5A5A 5%, #2C2C2C 24%, #484848 52%, #262626 78%, #7A7A7A 97%, #D2D2D2); box-shadow: inset 0 0 0 .75px rgba(255,255,255,.34); }
 .vedette .phone::before { content: ""; position: absolute; inset: calc(var(--l) * .011); border-radius: calc(var(--l) * .154); background: #050505; box-shadow: 0 0 0 .75px #000; }
@@ -430,6 +432,7 @@
 .lueur-carte .gains-net { margin-top: 12px; color: var(--paper); font-size: 1.125rem; font-weight: 600; }
 .lueur-carte .gains-net output { display: block; }
 .gains-net output { font-size: clamp(2.9rem, 13.4vw, 4.75rem); font-weight: 800; letter-spacing: -.055em; line-height: 1; white-space: nowrap; }
+@media (max-width: 347px) { .gains-net output { font-size: 13.4vw; } }
 /* En anglais, « 10,096 DH » est plus large qu'en français : il dépassait de la carte entre 960 et 1000 px */
 @media (min-width: 960px) and (max-width: 1009px) { :lang(en) > body .gains-net output { font-size: 4.4rem; } }
 /* « ≈ » manque dans Plus Jakarta Sans : il vient de la police du système, pas de la police d'attente */
@@ -451,6 +454,11 @@
 .maroc-bientot { position: absolute; left: 102%; top: 26%; width: min(150px, calc(100vw - 234px)); font-size: clamp(.9375rem, 4.1vw, 1rem); line-height: 1.4; color: var(--gray); }
 .maroc-bientot b { display: block; color: var(--ink); }
 .maroc { z-index: 1; }
+/* Très petits écrans : la carte laisse à côté d'elle la place du mot « progressivement. » */
+@media (max-width: 347px) {
+  .maroc { width: calc(100vw - 174px); }
+  .maroc-bientot { width: calc(100vw - 40px - 102%); }
+}
 .faisceau { display: none; }
 .zoom { position: relative; z-index: 2; }
 .zoom-plan { position: relative; border: 3px solid var(--ink); border-radius: 24px; overflow: hidden; background: #E9E6DF; -webkit-user-select: none; user-select: none; }
@@ -467,6 +475,8 @@
 .lieu-h span { top: -14px; left: 0; transform: translate(-50%, -50%); }
 .lieu-ville i { left: -7px; top: -7px; width: 14px; height: 14px; }
 .lieu-ville span { left: 13px; font-size: 1rem; }
+/* Très petits écrans : les noms tiennent dans la carte */
+@media (max-width: 347px) { .lieu:not(.lieu-ville) span { font-size: .6875rem; } }
 .lieu:is(.actif, .couvert) span { visibility: hidden; }
 .repere { position: absolute; z-index: 3; width: 0; height: 0; pointer-events: none; }
 .repere svg { position: absolute; left: -23px; top: -44px; width: 46px; height: 46px; fill: var(--yellow); stroke: var(--ink); stroke-width: 1.6; filter: drop-shadow(0 4px 4px rgba(0,0,0,.3)); }
@@ -737,6 +747,7 @@
 .preparer { display: grid; grid-template-columns: 1fr 110px; align-items: center; gap: 0 12px; padding: 26px 22px; border-radius: 24px; background: var(--pale); }
 .preparer img { grid-column: 2; grid-row: 1; width: 110px; height: auto; }
 .preparer h2 { grid-column: 1; font-size: clamp(1.75rem, 6vw, 2.25rem); }
+@media (max-width: 347px) { .preparer { column-gap: 6px; } }
 .preparer ul { grid-column: 1 / -1; margin-top: 18px; }
 .preparer li { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid rgba(10,10,10,.18); font-weight: 700; font-size: 1.125rem; line-height: 1.3; }
 .preparer li::before { content: ""; flex: none; width: 24px; height: 24px; border-radius: 7px; background: var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E") center / 18px no-repeat; }
@@ -776,6 +787,7 @@
 .noeud a { --t: 62px; position: relative; display: grid; justify-items: center; align-content: center; gap: 5px; min-height: 118px; padding: 4px 0; color: var(--ink); font-weight: 700; font-size: .875rem; letter-spacing: -.02em; line-height: 1.2; text-align: center; text-decoration: none; -webkit-tap-highlight-color: transparent; }
 .t-g a { --t: 72px; } .t-p a { --t: 54px; }
 .noeud-icone { position: relative; display: grid; place-items: center; width: var(--t); height: var(--t); transition: transform .3s cubic-bezier(.2,.9,.25,1.3); }
+@media (max-width: 347px) { .noeud a { font-size: .75rem; } } /* « Électroménager » tient dans sa colonne */
 .noeud-icone::before { content: ""; position: absolute; inset: 0; background: var(--pale); clip-path: polygon(6% 14%, 92% 2%, 100% 86%, 12% 98%); transition: background .2s ease; }
 .noeud:nth-child(3n) .noeud-icone::before { clip-path: polygon(0 4%, 88% 12%, 96% 100%, 8% 90%); }
 .noeud:nth-child(3n + 1) .noeud-icone::before { clip-path: polygon(12% 0, 100% 16%, 90% 94%, 0 100%); }
@@ -842,6 +854,14 @@
 @media (max-width: 370px) {
   .compare th, .compare td { padding-left: 7px; padding-right: 7px; }
   .compare td { font-size: 1rem; }
+}
+/* Le tableau garde ses 4 colonnes dans l'écran, même avec « cheapest » en anglais */
+@media (max-width: 347px) {
+  .compare th, .compare td { padding-left: 4px; padding-right: 4px; }
+  .compare th:first-child { padding-left: 12px; }
+  .compare td, .compare tbody th { font-size: .9375rem; }
+  .compare thead th { font-size: .8125rem; }
+  .compare .fort small { font-size: .75rem; }
 }
 @media (min-width: 600px) {
   .faits { max-width: 34rem; }

@@ -13,4 +13,5 @@
 /* Logos des stores et des réseaux : à gauche du nom latin. L'e-mail, écrit en arabe, garde son icône à droite. */
 .store { direction: ltr; padding: 0 18px 0 14px; }
 @media (max-width: 370px) { .store { padding: 0 12px 0 10px; } }
+@media (max-width: 340px) { .store { padding: 0 8px; } }
 .footer-liens a[data-social] { direction: ltr; }

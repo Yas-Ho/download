@@ -108,6 +108,11 @@
 .suite-fleche { flex: none; width: 28px; height: 28px; margin-left: auto; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .suites a:hover strong { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .suites .suite-pro { background: var(--ink); color: var(--paper); }
+/* Très petits écrans : « tradesperson? » tient à côté de l'icône et de la flèche */
+@media (max-width: 347px) {
+  .suites a { gap: 10px; padding: 22px 16px; }
+  .suites a > svg:first-child { width: 50px; height: 50px; padding: 12px; }
+}
 
 /* mobile : le téléphone est coupé par le bas de la section jaune, sous le deuxième message ; cartes plus compactes */
 @media (max-width: 767px) {

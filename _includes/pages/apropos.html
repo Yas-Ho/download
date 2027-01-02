@@ -116,7 +116,7 @@
         <p>{{ T.apropos.fixnow_est_disponible_a_casablanca_et_bouskoura }}</p>
       </div>
       <div class="zoom" id="zone-carte"><div class="zoom-plan">
-        <img src="/assets/img/carte-casablanca.webp" alt="{{ T.apropos.plan_de_casablanca_et_bouskoura_la_zone }}" width="1400" height="1223" loading="lazy">
+        <picture><source media="(max-width: 767px)" srcset="/assets/img/carte-casablanca-mobile.webp" type="image/webp"><img src="/assets/img/carte-casablanca.webp" alt="{{ T.apropos.plan_de_casablanca_et_bouskoura_la_zone }}" width="1400" height="1223" loading="lazy"></picture>
         <ul class="points" aria-hidden="true">
 {%- for q in site.data.zone.carte %}
           <li class="lieu lieu-{% if q.nom == "Hay Mohammadi" %}h{% else %}{{ q.cote }}{% endif %}{% if q.cle %} lieu-cle{% endif %}{% if q.ville %} lieu-ville{% endif %}" style="left:{{ q.x }}%;top:{{ q.y }}%"><i></i><span>{{ X[q.nom] | default: q.nom }}</span></li>

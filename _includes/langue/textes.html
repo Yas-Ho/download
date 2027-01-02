@@ -22,4 +22,4 @@
 {%- if alt_en or alt_ar -%}{%- assign alt_fr = cle -%}{%- else -%}{%- assign alt_fr = nil -%}{%- endif -%}
 {%- assign credit_affiche = X[site.data.chiffres.credit_affiche] | default: site.data.chiffres.credit_affiche -%}
 {%- assign travaux_affiche = X[site.data.chiffres.travaux_affiche] | default: site.data.chiffres.travaux_affiche -%}
-{%- assign modif = page.date_modified -%}{%- if page.a_publier -%}{%- assign modif = site.data.publication.date -%}{%- endif -%}{%- if page.langue -%}{%- assign modif = site.data.publication.langues -%}{%- endif -%}
+{%- assign modif = page.date_modified -%}{%- if page.a_publier -%}{%- assign modif = site.data.publication.date -%}{%- endif -%}{%- if page.langue -%}{%- assign modif = site.data.publication.langues -%}{%- endif -%}{%- if cle == "/confidentialite/" -%}{%- assign modif = site.data.publication.confidentialite -%}{%- endif -%}

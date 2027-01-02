@@ -34,16 +34,6 @@
 <!-- Favicons en fichiers (Google n'utilise pas les icônes en data-URI dans ses résultats) -->
 {% include favicons.html %}
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
-{%- if L == "ar" %}
-<link rel="preload" href="/assets/fonts/plex-arabe-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/plex-arabe-500.woff2" as="font" type="font/woff2" crossorigin>
-{%- else %}
-<!-- Police du slogan de l'app, chargée uniquement pour les lettres du slogan -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Covered+By+Your+Grace&display=swap&text=comparez%2Cchois%20">
-{%- endif %}
 
 <!-- Données structurées. La FAQPage doit rester identique, mot pour mot, aux questions visibles de la section #faq. -->
 <script type="application/ld+json">
@@ -58,10 +48,10 @@
 
 {%- comment %} Pages arabes : les mêmes feuilles, retournées de droite à gauche par _outils/langues/miroir.cjs. va : version propre à l'arabe, à changer si seules les règles arabes changent {% endcomment %}
 {%- assign css = "/assets/css/" %}{% assign va = "" %}{% if L == "ar" %}{% assign css = "/assets/css/rtl/" %}{% assign va = "a" %}{% endif %}
-<link rel="stylesheet" href="{{ css }}site.css?v=9{{ va }}">
+<link rel="stylesheet" href="{{ css }}site.css?v=10{{ va }}">
 {%- comment %} script (front matter) : fichier de assets/js/ qui cache une partie du haut de page, pour l'animer. Le premier affichage l'attend (blocking) : rien ne clignote. S'il ne charge pas, tout reste affiché ; la classe sans-js cache les formulaires sans effet. {% endcomment %}
 {%- if modele.refonte %}
-<link rel="stylesheet" href="{{ css }}refonte.css?v=23">{% if modele.style %}
+<link rel="stylesheet" href="{{ css }}refonte.css?v=24">{% if modele.style %}
 <link rel="stylesheet" href="{{ css }}{{ modele.style }}.css?v={{ modele.style_v | default: 2 }}{{ va }}">{% endif %}
 <script src="/assets/js/refonte.js?v=6" defer onerror="document.documentElement.classList.add('sans-js')"></script>{% if modele.script %}
 <script src="/assets/js/{{ modele.script }}" defer blocking="render" onerror="document.documentElement.classList.add('sans-js')"></script>{% endif %}
@@ -71,11 +61,25 @@
 <link rel="stylesheet" href="{{ css }}guides.css?v=1">
 <script src="/assets/js/refonte.js?v=6" defer></script>
 {%- endif %}
+{%- if cle == "/" %}
+<!-- Image du haut de page, en priorité, après les feuilles de style pour ne pas les ralentir -->
+<link rel="preload" href="/hero-map.webp?v=2" as="image" type="image/webp" fetchpriority="high">
+{%- endif %}
 {%- if alt_fr %}
 <script src="/assets/js/langue.js?v=2" defer></script>
 {%- endif %}
 </head>
 <body>
+{%- comment %} Polices du haut de page seulement. Ici et pas dans <head> : là-bas, Chrome retarde le premier affichage jusqu'à leur arrivée. Les polices sont déclarées dans assets/css/site.css {% endcomment %}
+{%- if L == "ar" %}
+<link rel="preload" href="/assets/fonts/plex-arabe-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plex-arabe-500.woff2" as="font" type="font/woff2" crossorigin>
+{%- else %}
+<link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+{%- if cle == "/" %}
+<link rel="preload" href="/assets/fonts/covered-by-your-grace-slogan.woff2" as="font" type="font/woff2" crossorigin>
+{%- endif %}
+{%- endif %}
 
 {% include sprite.html %}
 
